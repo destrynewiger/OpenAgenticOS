@@ -223,7 +223,7 @@
       "label": "Kenna",
       "scope": "BDR, healthcare and medical plays only",
       "identity_home": [
-        "proposed (PC-11): her own iPhone running Muse with her own LinkedIn login, self-operated; no fleet device and no shared session; integration with the queue through an approval-inbox export in phase 3"
+        "Victus HP (Windows, Tailscale 100.118.58.35, hostname DestryPC): Kenna's own Google and LinkedIn sessions already signed in; OpenCLI 1.8.7 with her profile verified as public_id mckennashade on 2026-09-13; Hermes gateway on 8642 with the mckenna-linkedin-sdr skill; Muse account to be created for her there (PC-11). Alex's Chrome/LinkedIn session also present on that box and should be removed so only her identity lives there."
       ],
       "channels": [
         {

@@ -73,10 +73,10 @@ Nothing in this file has been executed. Each item names the gate it touches so A
 - Before John or Scott can be executed: enable the extension in their Chrome profiles and assign aliases; do not probe the unnamed MacBook contexts, since that machine also holds Rootly profiles.
 - Rollback: `opencli daemon stop`; nothing else changes.
 
-## PC-11: Kenna operates her own LinkedIn through her own Muse
+## PC-11: Kenna operates her own LinkedIn through her own Muse on the Victus (updated 2026-09-15: Victus, not an iPhone)
 
 - Gate: principal authority and the phase 5 device decision; Alex confirms.
-- Proposal: Kenna installs Muse on her own iPhone, signs in with her own account and her own LinkedIn login, and operates only her own session, with drafts reviewed before anything sends. This resolves the device question without a Byteport-owned Mac and without the Rippling-managed MacBook.
+- Proposal (Alex's decision 2026-09-15): the Victus HP is Kenna's device. Her Google and LinkedIn sessions are already signed in there and OpenCLI verified her profile as `mckennashade` on 2026-09-13. Alex creates a Muse account for her on that machine and pastes the operator prompt; Muse operates only her session, drafts reviewed before anything sends. One operator per identity: the existing Hermes `mckenna-linkedin-sdr` skill on Victus stays dormant while Muse is the operator, so no double outreach. Alex's own Chrome and LinkedIn session on Victus is removed so only Kenna's identity lives on that box. The Victus SSH repair (`~/.buzz/VICTUS_SSH_REPAIR_20260914/`, MacBook controller key VlGA...) becomes optional maintenance, not a prerequisite.
 - Rejected: Muse's option of mounting a Kenna OpenCLI profile into a cloud container. The bridge has no mountable profile, and moving a LinkedIn session to a cloud host is the cookie-export pattern that gets accounts restricted.
 - Integration: until phase 3, dedup runs through the shared prospect sheet; phase 3 adds an approval-inbox export so her queue comes from the control plane rather than a spreadsheet.
 
