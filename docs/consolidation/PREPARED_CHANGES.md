@@ -80,3 +80,10 @@ Nothing in this file has been executed. Each item names the gate it touches so A
 - Rejected: Muse's option of mounting a Kenna OpenCLI profile into a cloud container. The bridge has no mountable profile, and moving a LinkedIn session to a cloud host is the cookie-export pattern that gets accounts restricted.
 - Integration: until phase 3, dedup runs through the shared prospect sheet; phase 3 adds an approval-inbox export so her queue comes from the control plane rather than a spreadsheet.
 
+## PC-12: let the control plane reach the Oakland mini directly over Tailscale (transport path only)
+
+- Gate: routing transport for one node; pinned-certificate authentication is unchanged, no new exposure. Prepared, not applied.
+- Evidence 2026-09-15: this mini holds Oakland's pin and its `member` entry in the same cluster; Oakland pins every peer; from this mini Oakland answers on 14318 (node info), 14322 (control) and 11434 (Ollama) over Tailscale. The router still reports Oakland offline and untrusted with `Verified MacBook LAN relay is unavailable`, because `pair-cluster-client.js` forces Oakland through a nested MacBook LAN relay written when Oakland sat at its login window.
+- Change: allow the direct Tailscale overlay for Oakland when the relay is unavailable, keeping `pinnedAgent` verification; add a transport test. Low priority: Oakland is not an inference node in the target design and executors do not use PAIR.
+- Rollback: git revert in prospecting-assembly-line.
+

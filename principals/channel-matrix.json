@@ -116,7 +116,7 @@
         "Chrome profile 'John' on Alex-Agent-Mini and on the MacBook Pro",
         "Hermes profile john-bacchi on the MacBook Pro",
         "John's iPhone (415 line), location known to Alex",
-        "No OpenCLI Browser Bridge profile is connected for John on any Mac yet; his Chrome profile exists on Alex-Agent-Mini and the MacBook Pro and needs the extension enabled and an alias assigned before any executor use"
+        "OpenCLI Browser Bridge on the Oakland mini: profile alias 'john-linkedin' (context c63yt8fb) connected; a 'rootly-ops' profile is also bridged there and is never used for Byteport work; Chrome profiles John Bacchi, Katherine Kane, Scott N and Alex Byteport exist on that mini"
       ],
       "channels": [
         {
@@ -130,8 +130,8 @@
           "id": "linkedin_connections_message",
           "channel": "linkedin",
           "mode": "connections_message",
-          "availability": "prepared",
-          "readiness_evidence": "exact profile URL registered; Hermes LI jobs exist but are disabled on the MacBook Pro"
+          "availability": "verified",
+          "readiness_evidence": "2026-09-15 read-only identity readback through the OpenCLI Browser Bridge profile 'john-linkedin' on the Oakland mini: linkedin.com/in/me resolved to /in/john-bacchi-42a15172/ with isSelfProfile=true and no login form (STATUS.md)"
         },
         {
           "id": "x",

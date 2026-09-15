@@ -83,3 +83,23 @@ Rollback rule for any retirement: the plist is moved, never deleted, to `~/Libra
 | MacBook Pro | 45 | 7 | 13 | 10 | 12 |
 
 Counts group the dns-sd entries individually; Hermes cron jobs are listed but not counted as agents. No scheduler was changed in phase 0.
+
+## Oakland mini (Alexs-Mac-mini, personal hub for several lanes; inventoried 2026-09-15)
+
+This machine hosts Byteport, Gradient (John's day job), Rootly and personal automation side by side, so most of what runs there is OUT for this project by lane, not by quality.
+
+| Scheduler | Cadence | What it does | Category | Disposition |
+|---|---|---|---|---|
+| ai.hermes.gateway, ai.hermes.gateway-john-bacchi, ai.hermes.gateway-byteport-events | keepalive | Hermes gateways: root, John, Byteport events | agent runtime | REVIEW (phase 2) |
+| Hermes root cron: byteport-daily-pipeline-delta, byteport-protected-thread-monitor, jayram-byteport-ceo-icp-research-monitor, katherine-founding-engineer-network-monitor | daily / 30 min / 6 h | Byteport monitors | duplicate scheduler | REPLACE after phase 2 |
+| Hermes root cron: alexgpt-buzz-autonomy-dispatcher (every 1 min), agentos-recursive-operator-cycle (4 h), at-mac-presence-queue-watch (2 min), warehouse-proactive-work-finder, Destry local safe-task worker (15 min), scheduler-reliability-watchdog, cron-delivery-firewall, notification gateway | minutes to hours | generic dispatchers and watchdogs | duplicate scheduler | REPLACE after phase 2 |
+| Hermes root and profile cron: john-gradient-* (production email executor `b62c024c272c`, network signal managers, reply monitor, pipeline delta), gradient profile engines, Gradient pipeline watch coordinator | business and off hours | John's Gradient lane; the email executor fails every run on a missing `claude-haiku-4-5` model route | other lane | OUT, never touched; reported to Alex |
+| Hermes profile cron: byteport-events (daily action brief, monthly goal review, sourced discovery, draft queue) | daily / weekly | events profile jobs | principal automation | REPLACE after phase 2 |
+| Hermes root cron: memory-wiki-sync, Grok Bot identity and roster health, grokbot-daemon-health, Evening wind-down, open-loops-weekly, oakland-weekly-disk-cleanup, agent-stack-safety-audit | various | personal and bot upkeep | personal | OUT |
+| com.destry.cloudflared-hermes, com.destry.remote-worker-tunnel | keepalive | public tunnels toward Hermes | network exposure | REVIEW with Alex (owner decision) |
+| com.destrynewiger.rootly-gtm-bridge, com.rootly-bdr-agent | various | Rootly lane | other employer | OUT, never touched |
+| com.byteport.opencli-daemon (profiles john-linkedin, rootly-ops; saved alex-linkedin, alex-crm) | keepalive | Browser Bridge; John's LinkedIn executor home | executor | KEEP |
+| com.byteport.keep-awake, com.ollama.ollama, com.alex.inference.ollama, com.alex.pair.*, com.alex.switchyard.* | keepalive / 60 s | keep-awake, two Ollama instances (nothing loaded), PAIR fabric | infrastructure | KEEP; Ollama duplicate REVIEW (PC-8 pattern) |
+| com.destry.bluebubbles, com.destry.iphone-mic, com.destry.grok-bot-identity-audit, com.destry.hermes.model-schedule, com.destry.hermes-sync-from-macbook, com.destry.agent-command-center, com.destrynewiger.n8n-agent-os, com.local.n8n, com.odysseus.*, com.pluely.*, com.agent-stack.*, com.alex.openwebui.hermes, com.alex.meeting-prep-calendar-blocks, Handy, Pluely, com.jcode.hotkey, com.hermes.clawx-browser, com.local.gog-env, com.openagenticos.gtm-dashboard | various | personal tooling and experiments | personal | OUT |
+| Archived 2026-09-15 into `~/Library/LaunchAgents/retired/2026-09-15/` (never loaded): ai.openclaw.clawx-browser.plist.disabled, ai.openclaw.node.plist.disabled, com.alex.keepawake.plist.disabled, com.alex.hermes.gateway.plist.disabled-20260522-102549, backups-keepalive-20260908, backups-opencli-20260908, disabled; plus `Hermes-Setup-Stub.app.bak` moved to Trash | none | inert leftovers | tidy | done, reversible by moving back |
+
