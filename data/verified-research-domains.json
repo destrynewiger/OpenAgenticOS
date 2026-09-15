@@ -1,0 +1,109 @@
+{
+  "schema_version": "byteport.verified-research-domains.v1",
+  "mappings": [
+    {
+      "account_id": 621,
+      "account_name": "Groq",
+      "domain": "groq.com",
+      "source_url": "https://groq.com/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Groq delivers fast, reliable inference close to users around the world."
+    },
+    {
+      "account_id": 622,
+      "account_name": "Weights & Biases",
+      "domain": "wandb.ai",
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "At Weights & Biases our mission is to build the best tools for AI developers."
+    },
+    {
+      "account_id": 623,
+      "account_name": "Astranis",
+      "domain": "astranis.com",
+      "source_url": "https://www.astranis.com/media",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Astranis builds advanced satellites for high orbits, expanding humanity’s reach into the solar system"
+    },
+    {
+      "account_id": 624,
+      "account_name": "Redpanda",
+      "domain": "redpanda.com",
+      "source_url": "https://www.redpanda.com/press/redpanda-continues-strong-momentum-reports-record-q2-performance",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Redpanda builds the data infrastructure that many businesses already run on"
+    },
+    {
+      "account_id": 625,
+      "account_name": "Together AI",
+      "domain": "together.ai",
+      "source_url": "https://www.together.ai/blog/introducing-together-ai-new-look",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Together AI is the AI Native Cloud and exists to be the perfect backend for AI-native builders"
+    },
+    {
+      "account_id": 626,
+      "account_name": "Harvey",
+      "domain": "harvey.ai",
+      "source_url": "https://www.harvey.ai/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Harvey is domain-specific AI for legal and professional services."
+    },
+    {
+      "account_id": 629,
+      "account_name": "Kapwing",
+      "domain": "kapwing.com",
+      "source_url": "https://www.kapwing.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Kapwing is an online video editor built for fast, non-linear editing."
+    },
+    {
+      "account_id": 631,
+      "account_name": "Kino AI",
+      "domain": "kino.ai",
+      "source_url": "https://kino.ai/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "When local files are available, Kino scrubs them instantly. Otherwise, teammates stream remote proxies."
+    },
+    {
+      "account_id": 632,
+      "account_name": "TwelveLabs",
+      "domain": "twelvelabs.io",
+      "source_url": "https://www.twelvelabs.io/about-us",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "TwelveLabs, Inc. All Rights Reserved"
+    },
+    {
+      "account_id": 633,
+      "account_name": "Sieve",
+      "domain": "sieve.ai",
+      "source_url": "https://www.sieve.ai/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Sieve builds the data and environments frontier AI labs use to train the next generation of multimodal systems."
+    },
+    {
+      "account_id": 634,
+      "account_name": "Mux",
+      "domain": "mux.com",
+      "source_url": "https://www.mux.com/team",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "The Mux team has created some of the most respected products and communities in video today."
+    },
+    {
+      "account_id": 630,
+      "account_name": "Descript",
+      "domain": "descript.com",
+      "source_url": "https://www.descript.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Descript is a video editing app that does it all."
+    },
+    {
+      "account_id": 489,
+      "account_name": "CrowdStrike",
+      "domain": "crowdstrike.com",
+      "source_url": "https://www.crowdstrike.com/en-us/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "CrowdStrike secures the most critical areas of risk – endpoints and cloud workloads, identity, and data"
+    }
+  ]
+}

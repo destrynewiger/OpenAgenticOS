@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# local environment and credentials
+.env
+.env.*
+!.env.example
+data/provider-keys.json
+data/provider-keys.*.json
+*.pem
+*.key
+*.p12
+*.p8
+
+# local databases, backups, generated exports
+.gtm.db
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+data/*.db
+data/*.db-*
+data/backups/
+data/exports/
+
+# runtime logs and local tool state
+logs/
+*.log
+.claude/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# --- consolidation phase 0 (2026-09-14): reviewed exclusions ---
+# live state, receipts and evidence stay on disk and out of version control
+data/execution-results/
+data/source-evidence/
+data/pair-routing.json
+data/conversion-evidence.json
+data/engine.log
+data/engine-error.log
+# coordination scratch, locks and sqlite snapshots from other agents
+.unlazy/
+# generated code map
+.base-ast/

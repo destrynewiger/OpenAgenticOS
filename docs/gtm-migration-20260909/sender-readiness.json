@@ -1,0 +1,210 @@
+{
+  "schema_version": "byteport.sender-readiness-audit.v1",
+  "observed_at": "2026-09-10T00:04:31.184430+00:00",
+  "state": "HELD",
+  "freshness_max_seconds": 3600,
+  "principals": [
+    {
+      "owner_id": "alex-newiger",
+      "canonical_sender_id": "alex",
+      "identity_mapping_verified": true,
+      "configured_route": {
+        "target_device": "alex-byteport",
+        "intended_account": "Byteport / Alex",
+        "executor_actor": "alex-byteport-executor",
+        "capability_lane": "byteport-commercial-operator"
+      },
+      "configured_sender_state": "blocked_action_surface",
+      "sender_readiness": "unknown",
+      "sender_available_slots": null,
+      "pending_outreach_queue": null,
+      "reason": "No fresh authenticated sender/action readiness receipt or native outbound queue evidence in checked sources.",
+      "local_preparation_status_counts": {
+        "pending": 219,
+        "prepared": 3486
+      },
+      "historical_assignment_status_counts": {
+        "held_by_assignee": 7,
+        "done": 2
+      },
+      "dispatches_checked": 9,
+      "latest_dispatch": {
+        "path": "/Users/alex-byteport/.byteport-human-job-router/dispatches/human-job-452d6cadb68e043e.json",
+        "status": "HELD",
+        "completed_at": "2026-09-09T15:45:10.003Z",
+        "age_seconds": 29961,
+        "fresh_under_60_minutes": false,
+        "evidence": "fleet-submit: fleet is paused: Operator hold: job-56ce687c9c65f73f retired without replay by Alex; remote outcome remains unverified. Dispatch stays disabled pending separate authorization.",
+        "external_actions_performed": 0
+      }
+    },
+    {
+      "owner_id": "katherine-talent",
+      "canonical_sender_id": "maggie-sanchez",
+      "identity_mapping_verified": false,
+      "configured_route": {
+        "target_device": "byteport-backup",
+        "intended_account": "Katherine",
+        "executor_actor": "katherine-talent-executor",
+        "capability_lane": "recruiting-and-talent"
+      },
+      "configured_sender_state": "blocked_account_and_action_surface",
+      "sender_readiness": "unknown",
+      "sender_available_slots": null,
+      "pending_outreach_queue": null,
+      "reason": "No fresh authenticated sender/action readiness receipt or native outbound queue evidence in checked sources.",
+      "local_preparation_status_counts": {
+        "prepared": 8
+      },
+      "historical_assignment_status_counts": {
+        "held_by_assignee": 2,
+        "done": 1
+      },
+      "dispatches_checked": 3,
+      "latest_dispatch": {
+        "path": "/Users/alex-byteport/.byteport-human-job-router/dispatches/human-job-484830c69581858a.json",
+        "status": "DONE",
+        "completed_at": "2026-09-02T20:14:56.867Z",
+        "age_seconds": 618574,
+        "fresh_under_60_minutes": false,
+        "evidence": "Opened and read back assignment human-job-484830c69581858a in the Katherine executor route. Local hostname command returned Byteports-Mac-mini.local, the registered hostname for target_device byteport-backup. The assignment intended_account is Katherine. No provider was opened and no external action was performed.",
+        "external_actions_performed": 0
+      }
+    },
+    {
+      "owner_id": "scott-n",
+      "canonical_sender_id": "scott-n",
+      "identity_mapping_verified": true,
+      "configured_route": {
+        "target_device": "destryhp",
+        "intended_account": "Scott LinkedIn",
+        "executor_actor": "scott-network-executor",
+        "capability_lane": "network-and-events"
+      },
+      "configured_sender_state": "ready_for_directive_but_blocked_authorization_and_action_surface",
+      "sender_readiness": "unknown",
+      "sender_available_slots": null,
+      "pending_outreach_queue": null,
+      "reason": "No fresh authenticated sender/action readiness receipt or native outbound queue evidence in checked sources.",
+      "local_preparation_status_counts": {
+        "prepared": 6
+      },
+      "historical_assignment_status_counts": {
+        "done": 1,
+        "held_by_assignee": 2
+      },
+      "dispatches_checked": 3,
+      "latest_dispatch": {
+        "path": "/Users/alex-byteport/.byteport-human-job-router/dispatches/human-job-ce11a4c04a0030ae.json",
+        "status": "DONE",
+        "completed_at": "2026-09-02T20:15:09.770Z",
+        "age_seconds": 618561,
+        "fresh_under_60_minutes": false,
+        "evidence": "Observed hostname 'DestrysHP' via local hostname command (exit 0), matching assignment target_device 'destryhp' (DestrysHP / destry-desktop-hp.tail1b1137.ts.net). Intended account 'Scott LinkedIn' is the account permanently assigned to this device. Envelope included intended_account, requested_action, and completion_condition as required. No provider opened, no browser used, no external action taken. Assignment human-job-ce11a4c04a0030ae, job job-edfc4bc316b37b61.",
+        "external_actions_performed": 0
+      }
+    },
+    {
+      "owner_id": "john-bacchi",
+      "canonical_sender_id": "john-bacchi",
+      "identity_mapping_verified": true,
+      "configured_route": {
+        "target_device": "oakland",
+        "intended_account": "John LinkedIn",
+        "executor_actor": "john-gradient-executor",
+        "capability_lane": "gradient-network"
+      },
+      "configured_sender_state": "blocked_identity_authorization_and_action_surface",
+      "sender_readiness": "unknown",
+      "sender_available_slots": null,
+      "pending_outreach_queue": null,
+      "reason": "No fresh authenticated sender/action readiness receipt or native outbound queue evidence in checked sources.",
+      "local_preparation_status_counts": {},
+      "historical_assignment_status_counts": {
+        "held_by_assignee": 2,
+        "done": 1,
+        "held_notification_destination_missing": 1,
+        "notified": 1
+      },
+      "dispatches_checked": 3,
+      "latest_dispatch": {
+        "path": "/Users/alex-byteport/.byteport-human-job-router/dispatches/human-job-6fe3ab893bee722c.json",
+        "status": "HELD",
+        "completed_at": "2026-09-02T20:14:25.428Z",
+        "age_seconds": 618606,
+        "fresh_under_60_minutes": false,
+        "evidence": "target oakland already has active work; dispatch was not started",
+        "external_actions_performed": 0
+      }
+    }
+  ],
+  "local_app_health": {
+    "ok": true
+  },
+  "fleet_telemetry": {
+    "source": "http://127.0.0.1:4100/api/routing/status",
+    "state": "running",
+    "checked_at": "2026-09-10T00:04:16.406Z",
+    "stale": false,
+    "scope": "Inference/device telemetry only; does not attest sender accounts",
+    "nodes": [
+      {
+        "id": "6d59e220-e735-4fb3-9969-541bd5adf350",
+        "name": "Alex-Agent-Mini",
+        "online": true,
+        "trusted": true,
+        "checked_at": "2026-09-10T00:04:09.942Z",
+        "error": null,
+        "pending": 0
+      },
+      {
+        "id": "3130ccbe-db33-4eab-be38-e0c93f98c91a",
+        "name": "Oakland",
+        "online": false,
+        "trusted": false,
+        "checked_at": "2026-09-10T00:04:09.946Z",
+        "error": "Tailscale node info timeout",
+        "pending": 0
+      },
+      {
+        "id": "c7f53a30-2eea-4b85-b4d0-5198f34918a5",
+        "name": "MacBook Pro",
+        "online": true,
+        "trusted": true,
+        "checked_at": "2026-09-10T00:04:09.949Z",
+        "error": null,
+        "pending": 0
+      },
+      {
+        "id": "800e5b73-51e9-4ee6-93ed-ea9e52c09e1b",
+        "name": "Byteport backup",
+        "online": true,
+        "trusted": true,
+        "checked_at": "2026-09-10T00:04:09.950Z",
+        "error": null,
+        "pending": 0
+      },
+      {
+        "id": "9e851979-744d-4650-a192-e13da170c74b",
+        "name": "Destry HP",
+        "online": true,
+        "trusted": false,
+        "checked_at": "2026-09-10T00:04:09.953Z",
+        "error": "PAIR authenticated request failed",
+        "pending": 0
+      },
+      {
+        "id": "e810af08-8f3d-4a2d-8fea-4f78fae5f80f",
+        "name": "Victus",
+        "online": true,
+        "trusted": true,
+        "checked_at": "2026-09-10T00:04:09.954Z",
+        "error": null,
+        "pending": 0
+      }
+    ]
+  },
+  "external_actions": 0,
+  "provider_mutations": 0,
+  "source_window": "All 20 local assignment files and all 18 local dispatch files; current local runtime response; current native preparation queue counts. No remote executor or LinkedIn account inspection."
+}

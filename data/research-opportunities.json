@@ -1,0 +1,48 @@
+{
+  "schema_version": "byteport.research-opportunities.v1",
+  "observed_at": "2026-09-10T00:40:00.000Z",
+  "source": "Alex's direct instruction in the owning GTM thread; partner and event details not independently verified",
+  "priority": "Prefer a relevant verified event invitation unless stronger current intent justifies another play",
+  "execution_scope": "research_and_proposed_handoffs_only",
+  "external_actions_authorized": false,
+  "opportunities": [
+    {
+      "id": "toronto-executive-event",
+      "city": "Toronto",
+      "partner_leads": ["SpaceX", "Lovable", "Cursor"],
+      "status": "unverified_candidate",
+      "coordinating_owner": "Existing Hermes task on MacBook; check its result before creating another event",
+      "next_action": "Find the existing event plan or Luma listing; verify named host, date, venue, capacity, partner commitment and local buyer fit",
+      "luma_url": null,
+      "outreach_ready": false
+    },
+    {
+      "id": "philadelphia-executive-dinner",
+      "city": "Philadelphia",
+      "partner_leads": ["Anthropic executive-dinner contact"],
+      "status": "unverified_candidate",
+      "coordinating_owner": "Existing Hermes task on MacBook",
+      "next_action": "Resolve the contact and existing dinner plan, then verify event readiness and eligible local executives",
+      "luma_url": null,
+      "outreach_ready": false
+    },
+    {
+      "id": "san-francisco-executive-dinner",
+      "city": "San Francisco",
+      "partner_leads": ["SpaceX executive contact", "Stripe executive contact"],
+      "possible_partner_leads": ["Waymo contact, explicitly uncertain"],
+      "status": "unverified_candidate",
+      "coordinating_owner": "Existing Hermes task on MacBook",
+      "next_action": "Reconcile the existing dinner and contacts before finding local executives; do not treat partner employment as sponsorship",
+      "luma_url": null,
+      "outreach_ready": false
+    }
+  ],
+  "guards": [
+    "No partner commitment, date, venue, capacity, live publication or invitation is inferred from this note",
+    "Do not duplicate the MacBook Hermes task or publish before its native readback",
+    "Use only exact approved sender profiles; being logged in does not grant authority to act as another person",
+    "New outreach batches require prepared recipients, prior-contact and suppression checks, then action-time approval",
+    "Cancelled Halo is not an available invitation play"
+  ]
+}
