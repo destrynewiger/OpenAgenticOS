@@ -110,3 +110,44 @@ The Victus Hermes (home `C:\Users\Destry\AppData\Local\hermes`) already ran a fr
 
 Alex asked for every machine to be able to talk. `prospecting-assembly-line/pair-cluster-client.js` now lets Oakland fall back to the pinned Tailscale netstack transport when no MacBook LAN relay hint exists; a malformed relay hint still fails closed inside the nested builder, and destination pins are unchanged. `tests/pair-nested-transport.test.js` asserts the new fallback and the preserved fail-closed path (4 of 4 pass). Backups: `pair-cluster-client.js.bak-pc12-<stamp>` and the test's `.bak-pc12-<stamp>`. The engine was restarted while idle; the router now reports Alex-Agent-Mini, Oakland, MacBook Pro, Byteport backup and Victus online and trusted. Destry HP remains offline to the router (node-info timeout) and has no role.
 
+
+## PC-15 applied, 2026-09-15 15:08 PDT: Kenna's Victus in Agent Screens on both controllers
+
+- What: the Hermes desktop plugin `~/.hermes/desktop-plugins/agent-screens` (fixed device table `devices.py`, service on 127.0.0.1:8766) on the MacBook Pro and on Alex-Agent-Mini now lists the Victus as source `mckenna` (agent McKenna, device "HP Victus", capture `ssh_windows` over the `victus` SSH alias, takeover `preview_only`).
+- Evidence: the MacBook already carried exactly that entry since 2026-09-13 22:40 (not written by this session). The duplicate `kenna` entry this session had added there was removed again and the MacBook file is byte-identical to its pre-edit backup; the Alex-Agent-Mini entry was renamed to the same definition so both controllers agree. Backups: mini `devices.py.bak-kenna-20260915T14513` (pre-edit) and `devices.py.bak-mckenna-20260915T150835`; MacBook `devices.py.bak-kenna-20260915T145145` (pre-edit) and `devices.py.bak-dedup-20260915T150840`. Both services restarted with `launchctl kickstart -k gui/$(id -u)/com.byteport.hermes-agent-screens.local`; `/status?source=mckenna` answers ok on both.
+- Known limit: `/frame?source=mckenna` returns 503 `frame_unavailable` on both controllers. The plugin's Windows capture runs `Get-Command cua-driver` and `cua-driver call get_desktop_state` on the target, and the Victus has no driver daemon in Kenna's logon session (PC-15b). Take-control for any Windows device other than Scott's HP is not implemented in `launcher.py` (`route_unavailable`), so `preview_only` is the honest label.
+- Rollback: copy the pre-edit backup over `devices.py` on the controller and kickstart the same label.
+
+## PC-15b: start the screen-capture driver in Kenna's logon session on the Victus (prepared; Alex approves, Kenna should be told)
+
+- Gate: this makes Kenna's desktop viewable by the two controllers whenever she is logged in, over the SSH keys installed on 2026-09-15. That is an exposure decision for Alex, and a courtesy notice for Kenna; nothing here was applied.
+- Evidence: the Victus already holds cua-driver 0.28.1 at `C:\Users\Destry\.cua-driver\packages\releases\0.28.1-x86_64-pc-windows-msvc\cua-driver.exe` (installed 2026-09-12; `AppData\Local\Programs\Cua\cua-driver\bin` is an empty leftover and nothing is on PATH). From the SSH session (Windows session 0) `cua-driver call get_desktop_state` answers "Cua Driver daemon is not running on \\.\pipe\cua-driver". Destry's HP, whose preview works, runs the daemon from the logon task `\cua-driver-serve` (principal destr, interactive, hidden `Start-Process cua-driver.exe serve`, MultipleInstances IgnoreNew, no time limit) and has the release directory on the user PATH.
+- Change, in a PowerShell window on the Victus as Destry (Hermes there can run it under Alex's direction):
+
+```powershell
+$exe = "C:\Users\Destry\.cua-driver\packages\releases\0.28.1-x86_64-pc-windows-msvc\cua-driver.exe"
+$cmd = "Start-Process -FilePath '$exe' -ArgumentList 'serve' -WindowStyle Hidden -WorkingDirectory 'C:\Users\Destry'"
+$action   = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -NonInteractive -Command `"$cmd`""
+$trigger  = New-ScheduledTaskTrigger -AtLogOn -User "Destry"
+$settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+Register-ScheduledTask -TaskName "cua-driver-serve" -Action $action -Trigger $trigger -Settings $settings -User "Destry" -RunLevel Limited
+Start-ScheduledTask -TaskName "cua-driver-serve"
+[Environment]::SetEnvironmentVariable("PATH", ([Environment]::GetEnvironmentVariable("PATH","User") + ";" + (Split-Path $exe)), "User")
+```
+
+- Note: the HP task runs at `RunLevel Highest`; screen preview does not need it, so this proposal uses `Limited`.
+- Verify from either controller: `ssh victus powershell -NoProfile -Command "cua-driver status"` reports running, then `curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8766/frame?source=mckenna'` returns 200 on the MacBook and on this mini.
+- Rollback: `Unregister-ScheduledTask -TaskName cua-driver-serve -Confirm:$false`, `& $exe stop`, and remove the PATH segment again.
+
+## PC-16: one supervisor for the OpenCLI daemon on the Oakland mini (prepared; cutover on John's lane)
+
+- Gate: supervisor swap on a live executor host; a few seconds of bridge outage while the Chrome extension reconnects. Do it when John's lane is idle. Nothing applied.
+- Evidence 2026-09-15: launchd job `com.byteport.opencli-daemon` (KeepAlive, RunAtLoad) runs `~/.hermes/node/bin/node ~/.local/lib/node_modules/@jackwener/opencli/dist/src/daemon.js`, but 127.0.0.1:19825 is held by an orphaned daemon (pid 1537, started 2026-09-09 21:55, re-parented to launchd after whatever spawned it exited) running the second copy under `~/.npm-global/lib/node_modules/@jackwener/opencli`. Both copies are v1.8.7. The job retries about every 10 s and dies with EADDRINUSE: 96,338 failures so far, `~/Library/Logs/opencli-daemon.err.log` at 32 MB. The bridge itself works (John's identity readback verified 2026-09-15). `com.agent-stack.opencli-env` only sets `OPENCLI_WINDOW=background`; `com.hermes.clawx-browser` is a separate service.
+- Change: `kill 1537`; within 10 s the launchd job takes the port. Verify with `opencli profile list` (john-linkedin and rootly-ops connected) and the john-linkedin identity readback; then `: > ~/Library/Logs/opencli-daemon.err.log`. Later, remove whichever copy the job does not reference.
+- Rollback: `launchctl bootout gui/$(id -u)/com.byteport.opencli-daemon` and start the npm-global copy by hand with the same node binary.
+
+## PC-17: Oakland mini disk pressure (report; deletions are Alex's call)
+
+- Evidence 2026-09-15 15:30 PDT: the Data volume has 2.3 GB free of 228 GB. Largest consumers: `~/hermes-workspace` 16 G (projects 10 G, .git 2.3 G), `~/.hermes` 13 G (`state.db` 5.5 GB, hermes-agent 3.8 G, profiles 1.7 G, fleet-repair-backups 936 M), `~/Library` 15 G (Application Support 11 G: Google 4.0 G, Claude 1.7 G, Buzz 1.0 G; Caches 2.9 G, of which two ShipIt update caches hold 1.2 G), `~/.colima` 11 G with colima not running, `~/Developer` 10 G, `~/.openclaw` 7.4 G, `~/Documents` 7 G, `/Applications` 15 G, `/opt` 8.3 G, `/private/var/folders` 5.1 G, three local Time Machine snapshots.
+- Why it matters: below a few GB macOS and SQLite writers (Hermes state, receipts) start failing in ways that look like application bugs.
+- Reversible candidates, nothing done: `rm -rf ~/Library/Caches/com.anthropic.claudefordesktop.ShipIt ~/Library/Caches/com.anysphere.sand.ShipIt` (1.2 G, update staging), `hermes sessions optimize` and `hermes sessions prune` for `state.db`, `tmutil thinlocalsnapshots / 20000000000 4`, and `colima delete` if Docker on Oakland is unused (11 G).

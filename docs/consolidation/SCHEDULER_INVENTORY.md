@@ -103,3 +103,11 @@ This machine hosts Byteport, Gradient (John's day job), Rootly and personal auto
 | com.destry.bluebubbles, com.destry.iphone-mic, com.destry.grok-bot-identity-audit, com.destry.hermes.model-schedule, com.destry.hermes-sync-from-macbook, com.destry.agent-command-center, com.destrynewiger.n8n-agent-os, com.local.n8n, com.odysseus.*, com.pluely.*, com.agent-stack.*, com.alex.openwebui.hermes, com.alex.meeting-prep-calendar-blocks, Handy, Pluely, com.jcode.hotkey, com.hermes.clawx-browser, com.local.gog-env, com.openagenticos.gtm-dashboard | various | personal tooling and experiments | personal | OUT |
 | Archived 2026-09-15 into `~/Library/LaunchAgents/retired/2026-09-15/` (never loaded): ai.openclaw.clawx-browser.plist.disabled, ai.openclaw.node.plist.disabled, com.alex.keepawake.plist.disabled, com.alex.hermes.gateway.plist.disabled-20260522-102549, backups-keepalive-20260908, backups-opencli-20260908, disabled; plus `Hermes-Setup-Stub.app.bak` moved to Trash | none | inert leftovers | tidy | done, reversible by moving back |
 
+
+### Oakland notes, 2026-09-15 15:30 PDT
+
+- `com.byteport.opencli-daemon` is loaded but crash-looping: an orphaned daemon (pid 1537, started 2026-09-09, the `~/.npm-global` copy of OpenCLI 1.8.7) holds 19825, so the launchd job (the `~/.local` copy, also 1.8.7) fails with EADDRINUSE every ~10 s; 96,338 failures logged. Bridge works. Cutover prepared as PC-16.
+- `com.agent-stack.opencli-env` only exports `OPENCLI_WINDOW=background`; `com.hermes.clawx-browser` runs `~/.local/bin/hermes-clawx-browser-service`.
+- Hermes gateway (`ai.hermes.gateway`, pid 7017; profile byteport-events pid 7026) answers 200 on 127.0.0.1:8646 and on the tailnet address 100.118.142.13:8377; `hermes gateway status` notes the launchd definition is stale relative to the current install (refresh with `hermes gateway start`, not done).
+- Ollama: PAIR.app's `ollama-proxy` listens on *:11434 while Ollama.app's `ollama serve` (pid 2084) sits on 127.0.0.1:11434 and a second `ollama serve` (pid 1849) on 127.0.0.1:11536. Left as found.
+- Disk: 2.3 GB free on the Data volume (PC-17).

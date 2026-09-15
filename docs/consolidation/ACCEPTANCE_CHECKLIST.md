@@ -52,6 +52,6 @@ Legend: [x] closed with evidence, [ ] open, [~] prepared and waiting for Alex's 
 
 ## Phase 5: owner decisions
 
-- [ ] Kenna's Byteport-owned device chosen and set up.
+- [x] Kenna's device chosen and set up: the Victus (Alex's decision 2026-09-15; SSH from both controllers, Tailscale unattended, keep-awake, OpenCLI alias `kenna` with identity readback `mckennashade`, Hermes free chain). Open: screen preview needs PC-15b; the Muse prospect sheet exists in Alex's Drive and needs sharing with Kenna's Google account.
 - [ ] John's 415 line bound on the Oakland mini with John present for sign-in.
 - [ ] Provider keys decision for Sumble or Amplemarket.
