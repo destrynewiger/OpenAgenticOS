@@ -87,3 +87,9 @@ Nothing in this file has been executed. Each item names the gate it touches so A
 - Change: allow the direct Tailscale overlay for Oakland when the relay is unavailable, keeping `pinnedAgent` verification; add a transport test. Low priority: Oakland is not an inference node in the target design and executors do not use PAIR.
 - Rollback: git revert in prospecting-assembly-line.
 
+### PC-11 amendment, 2026-09-15 15:10 PDT: Muse drafts, the Victus executes
+
+Alex's decision: Muse is Kenna's research and drafting assistant on its own credits; it never opens LinkedIn, never logs into any account, never sends. The only thing that touches LinkedIn is Kenna's own session on the Victus, driven locally by Hermes with the OpenCLI Browser Bridge, after Kenna approves each row. The handoff between the two is the shared prospect sheet, which is the phase 2 queue for this lane until the control plane export exists.
+
+Sheet contract (one row per person): `person_ref, name, title, company, linkedin_url, sector, sector_evidence_url, owner, status, draft_note, draft_message, approved_by, approved_at, sent_at, receipt, notes`. Status values: `new`, `qualified`, `draft_ready`, `approved`, `sent`, `accepted`, `messaged`, `skipped`. Muse writes only `sector`, `sector_evidence_url`, `draft_note`, `draft_message`, `notes` and moves `new` to `qualified` or `draft_ready`. Kenna alone sets `approved`. The Victus executor acts only on `approved` rows, writes `sent_at` and `receipt`, and moves to `sent`, later `accepted` when observed; Muse then drafts `draft_message` for `accepted` rows. Nobody edits a row past `approved` except the executor. Rows with `owner` other than `kenna` are read-only to Muse.
+
