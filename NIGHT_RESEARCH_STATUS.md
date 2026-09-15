@@ -11,6 +11,10 @@ verified: true
 ---
 # Overnight local research
 
+## 2026-09-15 06:32 America/Los_Angeles: first full window after the recovery policy
+
+The queue drained to zero before the 07:00 close: 172 starts, 102 completed (197 to 299), 70 categorized holds (369 to 439), zero unknown receipts, engine PID unchanged all night. Sam's Club (account 259) completed on attempt 2 at 21:41 PDT with attempt 1 preserved as lost. Effective pace was about one start every six minutes; the largest new hold category was source_quote_validation_failed (27 new). Both are recorded as phase 1 tuning candidates in docs/consolidation; nothing was changed during the window.
+
 ## 2026-09-14 16:52 America/Los_Angeles: controlled recovery for lost inference attempts
 
 **DONE.** The global research reservation held by the Sam's Club job (`night-research-account-259`, attempt 1) was closed as `lost` and the queue is released for tonight's 21:00 window. Nothing was relabeled as completed, no inference was replayed, and no CRM, provider, outbound or spend effect occurred.

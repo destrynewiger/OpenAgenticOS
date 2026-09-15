@@ -31,7 +31,7 @@ Legend: [x] closed with evidence, [ ] open, [~] prepared and waiting for Alex's 
 - [~] PC-2 approved and applied: Ollama daemon bound to the backup's Tailscale address, models resident.
 - [ ] Routing policy prefers the backup mini; `POST /api/routing/decision` for a bounded job returns READY on it with memory headroom above the reserve.
 - [ ] One forced research job completes on the backup mini via `POST /api/research-queue/run-one`.
-- [ ] Night window runs with zero `unknown` receipts older than the lost policy age.
+- [x] Night window runs with zero `unknown` receipts older than the lost policy age. Evidence: window of 2026-09-14 21:00 to 2026-09-15 06:32 PDT drained 172 starts, 102 completed, 70 holds, 0 unknown, engine never restarted (STATUS.md readback).
 
 ## Phase 2: queue and hands
 
