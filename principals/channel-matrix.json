@@ -223,15 +223,15 @@
       "label": "Kenna",
       "scope": "BDR, healthcare and medical plays only",
       "identity_home": [
-        "Victus HP (Windows, Tailscale 100.118.58.35, hostname DestryPC): Kenna's own Google and LinkedIn sessions already signed in; OpenCLI 1.8.7 with her profile verified as public_id mckennashade on 2026-09-13; Hermes gateway on 8642 with the mckenna-linkedin-sdr skill; Muse account to be created for her there (PC-11). Alex's Chrome/LinkedIn session also present on that box and should be removed so only her identity lives there."
+        "Victus HP (Windows 11 Home, hostname DestryPC, user Destry, Tailscale 100.118.58.35): Kenna's own Google and LinkedIn sessions; OpenCLI Browser Bridge profile alias 'kenna' (context c6b6sypp); Hermes desktop app present with no LinkedIn cron jobs; Muse account for drafting only. Alex's Chrome/LinkedIn session on that box to be removed so only her identity lives there."
       ],
       "channels": [
         {
           "id": "linkedin_connections_message",
           "channel": "linkedin",
           "mode": "connections_message",
-          "availability": "prepared",
-          "readiness_evidence": "route kenna-healthcare-linkedin in outbound-routing-engine.json; executor_verification annotations HELD; device pending"
+          "availability": "verified",
+          "readiness_evidence": "2026-09-15 read-only identity readback through the OpenCLI Browser Bridge profile 'kenna' on the Victus: linkedin.com/in/me resolved to /in/mckennashade/ with isSelfProfile=true, title 'McKenna Shade | LinkedIn', no login page, tab released (Victus Claude session report recorded in STATUS.md)"
         }
       ]
     }
