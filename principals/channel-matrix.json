@@ -8,13 +8,42 @@
     "verified": "live readback evidence recorded at the path in readiness_evidence"
   },
   "provenance": [
-    {"kind": "owner_statement", "when": "2026-09-14", "where": "Claude desktop session on Alex-Agent-Mini", "what": "channel lists per principal confirmed; John's 415 iPhone lives at the Oakland apartment with John's consent; Retell and John's iPhone are separate channels; Kenna's device undecided"},
-    {"kind": "notebook_photo", "when": "2026-09-14", "what": "hand-drawn GTM architecture page listing channels per principal"},
-    {"kind": "config", "path": "principals/sources/shared/outbound-routing-engine.json", "what": "principals, channel_routes, provider_gateway (Linki) route definitions"},
-    {"kind": "config", "path": "principals/sources/shared/principal-authorization-registry.json", "what": "principal authorization states"},
-    {"kind": "config", "path": "principals/sources/shared/retell-calling-policy.json", "what": "Retell caller personas including john_bacchi_agent"},
-    {"kind": "doc", "path": "principals/sources/shared/GTM_CHANNEL_ROUTES.md", "what": "channel route descriptions and browser recovery notes"},
-    {"kind": "inventory", "when": "2026-09-14", "what": "read-only fleet inventory: Apple ID, Chrome profiles, Hermes profiles and launchd services per Mac (docs/consolidation/SCHEDULER_INVENTORY.md)"}
+    {
+      "kind": "owner_statement",
+      "when": "2026-09-14",
+      "where": "Claude desktop session on Alex-Agent-Mini",
+      "what": "channel lists per principal confirmed; John's 415 iPhone is available with John's consent at a location known to Alex; Retell and John's iPhone are separate channels; Kenna's device undecided"
+    },
+    {
+      "kind": "notebook_photo",
+      "when": "2026-09-14",
+      "what": "hand-drawn GTM architecture page listing channels per principal"
+    },
+    {
+      "kind": "config",
+      "path": "principals/sources/shared/outbound-routing-engine.json",
+      "what": "principals, channel_routes, provider_gateway (Linki) route definitions"
+    },
+    {
+      "kind": "config",
+      "path": "principals/sources/shared/principal-authorization-registry.json",
+      "what": "principal authorization states"
+    },
+    {
+      "kind": "config",
+      "path": "principals/sources/shared/retell-calling-policy.json",
+      "what": "Retell caller personas including john_bacchi_agent"
+    },
+    {
+      "kind": "doc",
+      "path": "principals/sources/shared/GTM_CHANNEL_ROUTES.md",
+      "what": "channel route descriptions and browser recovery notes"
+    },
+    {
+      "kind": "inventory",
+      "when": "2026-09-14",
+      "what": "read-only fleet inventory: Apple ID, Chrome profiles, Hermes profiles and launchd services per Mac (docs/consolidation/SCHEDULER_INVENTORY.md)"
+    }
   ],
   "rules": [
     "X is a free channel for every principal.",
@@ -27,52 +56,177 @@
   ],
   "principals": {
     "alex": {
-      "label": "Alex Newiger", "scope": "outbound, events, partnerships",
-      "identity_home": ["Alex-Agent-Mini: Chrome profiles 'Person 1' (byteport.com) and 'Alex'; Messages on Destry's Apple ID"],
+      "label": "Alex Newiger",
+      "scope": "outbound, events, partnerships",
+      "identity_home": [
+        "Alex-Agent-Mini: Chrome profiles 'Person 1' (byteport.com) and 'Alex'; Messages on Destry's Apple ID"
+      ],
       "channels": [
-        {"id": "call_retell", "channel": "call", "provider": "retell", "availability": "prepared", "readiness_evidence": "principals/sources/shared/retell-calling-policy.json; production ramp recorded in August notes; not re-verified live in phase 0"},
-        {"id": "email", "channel": "email", "provider": "gmail (byteport.com mailbox)", "availability": "prepared", "readiness_evidence": "Chrome profile signed in on Alex-Agent-Mini; sender readiness marked blocked in outbound-routing-engine.json"},
-        {"id": "linkedin", "channel": "linkedin", "mode": "inmail, sales_navigator, connections_message", "availability": "intended"},
-        {"id": "text_imessage", "channel": "imessage", "identity": "Destry Apple ID handles (email and the 650-784 line)", "availability": "prepared", "readiness_evidence": "MacBook Pro com.byteport.messages-worker sends from this Apple ID; scoped worker authorized in commit 864004e of prospecting-assembly-line"},
-        {"id": "x", "channel": "x", "availability": "intended"},
-        {"id": "slack", "channel": "slack", "availability": "intended"},
-        {"id": "instagram", "channel": "instagram", "availability": "intended"}
+        {
+          "id": "call_retell",
+          "channel": "call",
+          "provider": "retell",
+          "availability": "prepared",
+          "readiness_evidence": "principals/sources/shared/retell-calling-policy.json; production ramp recorded in August notes; not re-verified live in phase 0"
+        },
+        {
+          "id": "email",
+          "channel": "email",
+          "provider": "gmail (byteport.com mailbox)",
+          "availability": "prepared",
+          "readiness_evidence": "Chrome profile signed in on Alex-Agent-Mini; sender readiness marked blocked in outbound-routing-engine.json"
+        },
+        {
+          "id": "linkedin",
+          "channel": "linkedin",
+          "mode": "inmail, sales_navigator, connections_message",
+          "availability": "intended"
+        },
+        {
+          "id": "text_imessage",
+          "channel": "imessage",
+          "identity": "Destry Apple ID handles (email and the 650-784 line)",
+          "availability": "prepared",
+          "readiness_evidence": "MacBook Pro com.byteport.messages-worker sends from this Apple ID; scoped worker authorized in commit 864004e of prospecting-assembly-line"
+        },
+        {
+          "id": "x",
+          "channel": "x",
+          "availability": "intended"
+        },
+        {
+          "id": "slack",
+          "channel": "slack",
+          "availability": "intended"
+        },
+        {
+          "id": "instagram",
+          "channel": "instagram",
+          "availability": "intended"
+        }
       ]
     },
     "john": {
-      "label": "John Bacchi", "scope": "external support, founder introductions only",
-      "identity_home": ["Chrome profile 'John' on Alex-Agent-Mini and on the MacBook Pro", "Hermes profile john-bacchi on the MacBook Pro", "John's iPhone (415 line) at the Oakland apartment"],
+      "label": "John Bacchi",
+      "scope": "external support, founder introductions only",
+      "identity_home": [
+        "Chrome profile 'John' on Alex-Agent-Mini and on the MacBook Pro",
+        "Hermes profile john-bacchi on the MacBook Pro",
+        "John's iPhone (415 line), location known to Alex"
+      ],
       "channels": [
-        {"id": "email", "channel": "email", "provider": "john-outlook-email route", "availability": "prepared", "readiness_evidence": "channel route in principals/sources/shared/outbound-routing-engine.json; 19 intake candidates proposed on it, none cleared"},
-        {"id": "linkedin_connections_message", "channel": "linkedin", "mode": "connections_message", "availability": "prepared", "readiness_evidence": "exact profile URL registered; Hermes LI jobs exist but are disabled on the MacBook Pro"},
-        {"id": "x", "channel": "x", "availability": "intended"},
-        {"id": "text_imessage_john_iphone", "channel": "imessage", "identity": "John's own Apple ID, 415 line", "device": "John's iPhone, Oakland apartment", "executor_home": "Oakland mini after a logged-in session exists", "availability": "intended", "consent": "John lets Byteport use the phone in this capacity (owner statement 2026-09-14)", "readiness_evidence": null},
-        {"id": "call_retell_john_ea_persona", "channel": "call", "provider": "retell persona john_bacchi_agent from the Byteport 415 Retell number", "availability": "prepared", "note": "separate from John's iPhone; requires AI disclosure opener and Attio logging under Alex with the (John Bacchi Agent) tag", "readiness_evidence": "principals/sources/shared/retell-calling-policy.json"}
+        {
+          "id": "email",
+          "channel": "email",
+          "provider": "john-outlook-email route",
+          "availability": "prepared",
+          "readiness_evidence": "channel route in principals/sources/shared/outbound-routing-engine.json; 19 intake candidates proposed on it, none cleared"
+        },
+        {
+          "id": "linkedin_connections_message",
+          "channel": "linkedin",
+          "mode": "connections_message",
+          "availability": "prepared",
+          "readiness_evidence": "exact profile URL registered; Hermes LI jobs exist but are disabled on the MacBook Pro"
+        },
+        {
+          "id": "x",
+          "channel": "x",
+          "availability": "intended"
+        },
+        {
+          "id": "text_imessage_john_iphone",
+          "channel": "imessage",
+          "identity": "John's own Apple ID, 415 line",
+          "device": "John's iPhone, location known to Alex",
+          "executor_home": "Oakland mini after a logged-in session exists",
+          "availability": "intended",
+          "consent": "John lets Byteport use the phone in this capacity (owner statement 2026-09-14)",
+          "readiness_evidence": null
+        },
+        {
+          "id": "call_retell_john_ea_persona",
+          "channel": "call",
+          "provider": "retell persona john_bacchi_agent from the Byteport 415 Retell number",
+          "availability": "prepared",
+          "note": "separate from John's iPhone; requires AI disclosure opener and Attio logging under Alex with the (John Bacchi Agent) tag",
+          "readiness_evidence": "principals/sources/shared/retell-calling-policy.json"
+        }
       ]
     },
     "katherine": {
-      "label": "Katherine", "scope": "talent, events", "registry_ids_seen": ["katherine-talent", "maggie-sanchez (Linki recruiting route account label Katherine)"],
-      "identity_home": ["Byteport backup mini: Hermes profile katherine (listener 100.108.229.31:8378) and Chrome profile 'Katherine'", "MacBook Pro: duplicate Hermes profile katherine and Chrome profile 'Katherine'"],
+      "label": "Katherine",
+      "scope": "talent, events",
+      "registry_ids_seen": [
+        "katherine-talent",
+        "maggie-sanchez (Linki recruiting route account label Katherine)"
+      ],
+      "identity_home": [
+        "Byteport backup mini: Hermes profile katherine (listener 100.108.229.31:8378) and Chrome profile 'Katherine'",
+        "MacBook Pro: duplicate Hermes profile katherine and Chrome profile 'Katherine'"
+      ],
       "channels": [
-        {"id": "linkedin_connections_message", "channel": "linkedin", "mode": "connections_message", "availability": "prepared", "readiness_evidence": "Hermes cron jobs 'Katherine LinkedIn events & strategic network' run four times daily on the backup mini root cron"},
-        {"id": "x", "channel": "x", "availability": "prepared", "readiness_evidence": "Hermes cron 'Katherine Byteport X hiring and events publisher' and 'X events & buyer network' jobs enabled on the backup mini"},
-        {"id": "text_imessage", "channel": "imessage", "identity": "Destry Apple ID 650-784 line", "availability": "intended"},
-        {"id": "luma_invitations", "channel": "luma", "availability": "intended"}
+        {
+          "id": "linkedin_connections_message",
+          "channel": "linkedin",
+          "mode": "connections_message",
+          "availability": "prepared",
+          "readiness_evidence": "Hermes cron jobs 'Katherine LinkedIn events & strategic network' run four times daily on the backup mini root cron"
+        },
+        {
+          "id": "x",
+          "channel": "x",
+          "availability": "prepared",
+          "readiness_evidence": "Hermes cron 'Katherine Byteport X hiring and events publisher' and 'X events & buyer network' jobs enabled on the backup mini"
+        },
+        {
+          "id": "text_imessage",
+          "channel": "imessage",
+          "identity": "Destry Apple ID 650-784 line",
+          "availability": "intended"
+        },
+        {
+          "id": "luma_invitations",
+          "channel": "luma",
+          "availability": "intended"
+        }
       ]
     },
     "scott": {
-      "label": "Scott", "scope": "executive and VC network",
-      "identity_home": ["Chrome profile 'Scott' on Alex-Agent-Mini and on the backup mini"],
+      "label": "Scott",
+      "scope": "executive and VC network",
+      "identity_home": [
+        "Chrome profile 'Scott' on Alex-Agent-Mini and on the backup mini"
+      ],
       "channels": [
-        {"id": "linkedin_connections_message", "channel": "linkedin", "mode": "connections_message", "availability": "prepared", "readiness_evidence": "Linki scott_exact_directive route, default dormant, in outbound-routing-engine.json"},
-        {"id": "x", "channel": "x", "availability": "intended"}
+        {
+          "id": "linkedin_connections_message",
+          "channel": "linkedin",
+          "mode": "connections_message",
+          "availability": "prepared",
+          "readiness_evidence": "Linki scott_exact_directive route, default dormant, in outbound-routing-engine.json"
+        },
+        {
+          "id": "x",
+          "channel": "x",
+          "availability": "intended"
+        }
       ]
     },
     "kenna": {
-      "label": "Kenna", "scope": "BDR, healthcare and medical plays only",
-      "identity_home": ["undecided; a Byteport-owned device is required, the Rippling-managed MacBook Pro is excluded"],
+      "label": "Kenna",
+      "scope": "BDR, healthcare and medical plays only",
+      "identity_home": [
+        "undecided; a Byteport-owned device is required, the Rippling-managed MacBook Pro is excluded"
+      ],
       "channels": [
-        {"id": "linkedin_connections_message", "channel": "linkedin", "mode": "connections_message", "availability": "prepared", "readiness_evidence": "route kenna-healthcare-linkedin in outbound-routing-engine.json; executor_verification annotations HELD; device pending"}
+        {
+          "id": "linkedin_connections_message",
+          "channel": "linkedin",
+          "mode": "connections_message",
+          "availability": "prepared",
+          "readiness_evidence": "route kenna-healthcare-linkedin in outbound-routing-engine.json; executor_verification annotations HELD; device pending"
+        }
       ]
     }
   }

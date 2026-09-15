@@ -21,8 +21,8 @@ Legend: [x] closed with evidence, [ ] open, [~] prepared and waiting for Alex's 
 - [x] Scheduler inventory with replacement and rollback requirements. Evidence: `docs/consolidation/SCHEDULER_INVENTORY.md`.
 - [x] Worker routes discovered with provider, auth and data class before use. Evidence: `docs/consolidation/WORKER_ROUTES.md`.
 - [x] Prepared approval-gated changes written, none executed. Evidence: `docs/consolidation/PREPARED_CHANGES.md`.
-- [ ] Independent secret audit of tracked files returns no confirmed problem (dispatched to a Claude subagent; result recorded in STATUS.md).
-- [ ] Test suite green after phase 0 files. Command: `cd ~/gtm-command-center && npm test`.
+- [x] Independent secret audit of tracked files. Evidence: Claude subagent audit 2026-09-14 19:13 PDT found no credentials, keys, cookies, databases, receipts or binaries; every email, phone and URL in code is a test fixture; one judgment call (prospect names in tracked status prose) accepted while the repo stays local, and a pre-push hook now refuses remote pushes.
+- [x] Test suite green after phase 0 files. Evidence: `npm test` 288 passed, 0 failed, 2026-09-14 19:00 PDT.
 - [ ] Codex verification of the artifact paths listed in STATUS.md.
 
 ## Phase 1: inference node

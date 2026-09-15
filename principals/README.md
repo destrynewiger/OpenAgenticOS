@@ -20,3 +20,5 @@ Single place for who may act, through which channel, in whose voice. Nothing her
 Deliberately not exported: Hermes `auth.json` and `channel_directory.json`, Buzz signing fields (`pubkey`, `auth_tag`), Chrome profiles, Messages data, and any credential. Those stay on their devices.
 
 One writer per file: this directory is maintained by the consolidation owner; other agents propose changes through the status file rather than editing here.
+
+This repository is local-only. Tracked status documents name prospects and deal state, and this directory names staff identities; do not add a remote or push without a review of that content. A local pre-push hook refuses pushes as a guard.
