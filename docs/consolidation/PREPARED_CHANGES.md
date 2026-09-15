@@ -102,3 +102,7 @@ Sheet contract (one row per person): `person_ref, name, title, company, linkedin
 - Privacy note for Alex: free OpenRouter routes may use providers that retain or train on prompts; set the OpenRouter account privacy option to exclude such providers, or keep prospect-bearing profiles on Nous. The routing policy for the research engine is unchanged and still bars confidential inputs from free cloud routes.
 - Rollback per profile: copy the `.bak-freefirst-<stamp>` file back over `config.yaml` and `launchctl kickstart -k gui/$(id -u)/<gateway label>`.
 
+### PC-14 update, Victus, 2026-09-15 15:05 PDT
+
+The Victus Hermes (home `C:\Users\Destry\AppData\Local\hermes`) already ran a free primary, `meituan/longcat-2.0:free` on Nous, with an empty fallback chain. Over the new SSH link the free chain (four OpenRouter free models, then Nous GLM-5.2) was written into its config with a `config.yaml.bak-freefirst-<stamp>` backup; the primary was left as is. Hermes launchers on that box refuse non-interactive SSH sessions, so the gateway restart and the `hermes fallback list` confirmation happen in the desktop app. Its `.env` holds the OpenRouter key.
+
