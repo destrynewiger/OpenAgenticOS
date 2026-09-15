@@ -1,0 +1,161 @@
+{
+  "schema_version": "byteport.recruiting-and-introductions.v1",
+  "updated_at": "2026-08-04T19:45:30.000Z",
+  "operating_mode": "internal_planning_and_approval_packets_only",
+  "platform_policy": {
+    "verified_linkedin_identity": "https://www.linkedin.com/in/alexandernewiger",
+    "verified_linkedin_principal": "alex",
+    "current_linkedin_connection_request_capability": "unavailable",
+    "current_linkedin_direct_message_capability": "unavailable",
+    "unauthorized_linkedin_automation": "prohibited",
+    "calendar_identity": "alex@byteport.com",
+    "calendar_timezone": "America/Los_Angeles",
+    "calendar_create_requires_exact_one_time_approval": true,
+    "external_action_cap": 0
+  },
+  "roles": [
+    {
+      "role_id": "protocol-transport-engineer",
+      "title": "Protocol / Transport Engineer — Residency or Work Trial",
+      "status": "internal_working_brief",
+      "location": "Remote-first with at least four working hours overlapping 09:00–17:00 America/Los_Angeles; San Francisco, Chicago, and London offices are optional work locations.",
+      "engagement": {
+        "student_track": "Twelve-week paid internship at USD 40–55 per hour, subject to local payroll and employment review.",
+        "experienced_track": "Four-week paid, scoped work trial at USD 75–125 per hour for 20–30 hours per week, followed by a separate conversion decision.",
+        "full_time_conversion_range": "USD 150,000–200,000 base plus equity for a US hire, adjusted for level and geography.",
+        "unpaid_work": "prohibited"
+      },
+      "mission": "Improve the measured speed, reliability, observability, and deployability of Byteport's accelerated file-transfer protocol and transport layer.",
+      "must_have_evidence": [
+        "Strong systems programming in C, C++, Rust, or an equivalent low-level language",
+        "Hands-on Linux networking and debugging",
+        "Understanding of UDP, TCP, congestion control, loss recovery, ordering, and flow control",
+        "Reproducible benchmarking, profiling, and performance analysis",
+        "Ability to turn ambiguous failures into tests, measurements, and reviewed changes"
+      ],
+      "nice_to_have_evidence": [
+        "Distributed systems or storage data paths",
+        "Kernel, eBPF, DPDK, QUIC, RDMA, satellite, robotics, or constrained-network experience",
+        "Cross-platform networking or SDK experience"
+      ],
+      "work_trial_outcomes": [
+        "Reproduce one canonical transfer benchmark and document the environment",
+        "Identify one material bottleneck or reliability failure mode using evidence",
+        "Ship one reviewed improvement, test harness, or observability change",
+        "Document tradeoffs, regression checks, and the next recommended experiment"
+      ],
+      "interview_plan": [
+        "Maggie: 30-minute role and motivation screen using the approved scorecard",
+        "Alex: 30-minute operating-style and mission conversation",
+        "Jayram or delegated protocol owner: 60-minute technical deep dive",
+        "Paid work trial; no unpaid take-home project"
+      ],
+      "application_url": "https://forms.gle/3iEPh9LS4KCz3NDk7"
+    },
+    {
+      "role_id": "senior-product-security-engineer",
+      "title": "Senior Product Security Engineer — Protocol & Infrastructure",
+      "status": "internal_working_brief",
+      "location": "Remote-first with at least four working hours overlapping 09:00–17:00 America/Los_Angeles; US and UK employment feasibility must be confirmed before offer.",
+      "engagement": {
+        "initial": "Six-week paid contract-to-hire engagement at USD 125–175 per hour for 20–30 hours per week.",
+        "full_time_conversion_range": "USD 175,000–225,000 base plus equity for a US hire, adjusted for level and geography.",
+        "unpaid_work": "prohibited"
+      },
+      "mission": "Own product and infrastructure security engineering, adversarial testing, vulnerability remediation, and practical incident readiness; commission independent third-party penetration tests when external assurance is required.",
+      "scope_allocation": {
+        "product_and_infrastructure_security_percent": 60,
+        "adversarial_testing_percent": 25,
+        "security_operations_and_compliance_support_percent": 15
+      },
+      "must_have_evidence": [
+        "Senior hands-on product, application, cloud, infrastructure, or network security work",
+        "Threat modeling and secure design review",
+        "Manual testing beyond scanner output, with clear remediation guidance",
+        "Linux, cloud, network, API, authentication, secrets, and software-supply-chain security",
+        "Incident triage, vulnerability management, and concise technical reporting"
+      ],
+      "nice_to_have_evidence": [
+        "Protocol fuzzing, cryptography implementation review, or binary analysis",
+        "Security work in air-gapped, defense, satellite, robotics, or high-throughput data environments",
+        "OSCP, OSWE, CREST, CISSP, or equivalent evidence; certifications are not required"
+      ],
+      "first_90_day_outcomes": [
+        "Produce a reviewed threat model for the protocol, APIs, relay, CLI, SDKs, and deployment surfaces",
+        "Establish a prioritized vulnerability and remediation ledger with severity and service-level targets",
+        "Run one bounded lab-based adversarial assessment and verify the highest-priority fixes",
+        "Create an incident-response and disclosure runbook with escalation ownership",
+        "Define the scope and selection criteria for an independent external penetration test"
+      ],
+      "on_call": "Business-hours ownership plus severity-one escalation during the initial engagement; no solo 24x7 rotation.",
+      "interview_plan": [
+        "Maggie: 30-minute role and motivation screen using the approved scorecard",
+        "Alex: 30-minute operating-style, trust, and communication conversation",
+        "Jayram or delegated technical owner: 60-minute architecture and threat-model deep dive",
+        "Paid four-to-six-hour lab work sample; never test Byteport production or third-party systems"
+      ],
+      "application_url": null
+    }
+  ],
+  "principal_lanes": [
+    {
+      "principal_id": "maggie-sanchez",
+      "purpose": "Recruiting outreach for the two approved Byteport role briefs",
+      "state": "blocked_pending_identity_account_authorization",
+      "required_before_linkedin_access": [
+        "Exact Maggie Sanchez LinkedIn profile URL",
+        "Authenticated account profile URL matches exactly",
+        "Maggie's explicit authorization record names connection requests and recruiting messages",
+        "A LinkedIn-approved action surface supports the requested operations",
+        "Revocation method and low-volume canary limits are recorded"
+      ]
+    },
+    {
+      "principal_id": "scott-n",
+      "purpose": "Explicit Byteport network assignments plus selected Katherine reshares and verified public-event amplification",
+      "state": "identity_verified_actions_blocked_pending_alias_authorization_and_surface",
+      "required_before_linkedin_access": [
+        "Use only verified profile https://www.linkedin.com/in/scott-n-64668a79 and connection ca_YMa2bcnLFICA",
+        "Bind the existing connection to exact alias scott-n-linkedin without relinking or default-account selection",
+        "Scott's explicit authorization record defines recipients, message types, duration, and revocation",
+        "A LinkedIn-approved action surface supports the requested operations",
+        "Each network, reshare, or event action passes identity, source receipt, event eligibility, and exact-action review"
+      ]
+    }
+  ],
+  "calendar_gate": {
+    "principal_id": "alex",
+    "organizer": "alex@byteport.com",
+    "purpose": "Send truthful Jayram meeting invitations after recruiting or investor-introduction interest is confirmed.",
+    "required_event_fields": [
+      "originating_workflow_id",
+      "originating_principal_id",
+      "exact attendee names and email addresses",
+      "Jayram attendee address",
+      "exact start and end in an IANA timezone",
+      "truthful title and purpose",
+      "Google Meet preference",
+      "free-busy receipt",
+      "duplicate-search receipt",
+      "one-time Alex approval and idempotency key"
+    ],
+    "automatic_without_exact_event_approval": false,
+    "retry_on_unknown_provider_result": false
+  },
+  "candidate_policy": {
+    "job_related_evidence_only": true,
+    "sensitive_traits_prohibited": [
+      "age",
+      "race or ethnicity",
+      "religion",
+      "sex, gender identity, or sexual orientation",
+      "disability or medical information",
+      "pregnancy or family status",
+      "genetic information",
+      "political affiliation",
+      "other protected or highly sensitive traits"
+    ],
+    "unknown_identity_or_crm_state": "hold",
+    "candidate_external_actions": "blocked"
+  }
+}

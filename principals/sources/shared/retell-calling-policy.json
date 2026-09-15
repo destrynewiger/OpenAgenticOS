@@ -1,0 +1,114 @@
+{
+  "schema_version": "byteport.retell-calling-policy.v2",
+  "principal": "Alex",
+  "organization": "Byteport",
+  "workflow_id": "retell-one-call-v1",
+  "trigger_owner": "buzz.call-operations-steward",
+  "action_executor": "composio.retellai",
+  "action": "calling.outbound.call",
+  "action_class_authorized": true,
+  "action_class_authorization_reference": "codex-task://019fc049-d3fd-7061-9fdb-0850cdc8267c/permission-to-dial/2026-08-07",
+  "production_authorization_reference": "claude-code-chat://2026-08-13/alex-production-directive (owner: all call classes, agent intake, queue + execute + monitor in Buzz, 25/day doubling weekly to 200)",
+  "authorization_scope": "Retell may dial one exact canonically-resolved recipient per validated queue entry, across classes prospect_outreach, meeting_set, event_invite, recruiting, founder_intro, and assistant_errand, after that entry's gates pass and within the effective daily limit.",
+  "intake_routes": [
+    "owner_direct",
+    "agent_submitted"
+  ],
+  "call_classes": [
+    "prospect_outreach",
+    "meeting_set",
+    "event_invite",
+    "recruiting",
+    "founder_intro",
+    "assistant_errand"
+  ],
+  "activation_state": "connected_production",
+  "activation_verified_at": "2026-08-13T01:40:00.000Z",
+  "provider_account_alias": "retellai_llyn-sutor",
+  "provider_account_logical_alias": "byteport-retell-alex",
+  "provider_account_selector_note": "provider_account_alias is the exact Composio --account selector (the connection word_id). The linked account carries no custom alias, so the friendly name byteport-retell-alex is retained as provider_account_logical_alias for audit continuity only.",
+  "provider_connection_reference": "composio-connected-account://retellai_llyn-sutor",
+  "provider_connection_verified": {
+    "toolkit": "retellai",
+    "status": "ACTIVE",
+    "outbound_number_area_code": 415,
+    "bound_agent_id": "agent_43b2c9874b29844da579612546",
+    "binding_matches_policy_agent": true,
+    "verification_method": "read-only RETELLAI_LIST_ALL_PHONE_NUMBERS; no sensitive values retained"
+  },
+  "retell_workspace_reference": "retell-workspace://byteport",
+  "retell_agent_reference": "retell-agent://apollo-outbound-intro-caller",
+  "retell_agent_id": "agent_43b2c9874b29844da579612546",
+  "retell_agent_version": 1,
+  "caller_identity_reference": "retell-phone://byteport-primary-outbound",
+  "live_provider_verified": true,
+  "live_provider_evidence": {
+    "observed_at": "2026-08-07T23:35:00.000Z",
+    "workspace": "byteport",
+    "principal": "alex@byteport.com",
+    "agent_name": "Apollo Outbound Intro Caller",
+    "published_version_name": "Transparent researched outreach",
+    "caller_binding": "latest_published",
+    "prior_live_calls_observed": true,
+    "sensitive_values_retained": false
+  },
+  "required_environment": "byteport",
+  "required_connection_state": "verified",
+  "required_tool": "RETELLAI_CREATE_A_NEW_OUTBOUND_PHONE_CALL",
+  "daily_limit_schedule": [
+    {
+      "effective_from": "2026-08-13",
+      "daily_call_limit": 25
+    },
+    {
+      "effective_from": "2026-08-20",
+      "daily_call_limit": 50
+    },
+    {
+      "effective_from": "2026-08-27",
+      "daily_call_limit": 100
+    },
+    {
+      "effective_from": "2026-09-03",
+      "daily_call_limit": 200
+    }
+  ],
+  "maximum_attempts_per_call": 1,
+  "uncertain_result_policy": "consume_authority_and_reconcile_never_retry",
+  "queue_path": ".runtime/calling/call-queue.json",
+  "private_execution_ledger": ".runtime/calling/retell-execution-ledger.json",
+  "ops_channel": "call-operations",
+  "buzz_private_data_policy": "Use canonical record references only. Never post phone numbers, raw provider output, transcripts, audio, credentials, or private execution packets in Buzz.",
+  "payment_policy": "No payment data may ever be spoken, collected, or entered on any call; charges and account credentials route back to Alex.",
+  "legacy_stack": {
+    "components": [
+      "Daily",
+      "Pipecat",
+      "Deepgram",
+      "Anthropic",
+      "ElevenLabs"
+    ],
+    "state": "preserved_inactive_for_retell-one-call-v1",
+    "may_execute_same_workflow": false
+  },
+  "unresolved_activation_fields": [],
+  "new_charges_authorized": false,
+  "caller_personas": {
+    "byteport_default": {
+      "caller": "Byteport Apollo Outbound Intro Caller (published transparent AI caller)",
+      "retell_agent_id": "agent_43b2c9874b29844da579612546",
+      "disclosure": "Transparent AI caller for Byteport."
+    },
+    "john_bacchi_agent": {
+      "caller": "Agent assuming the role of John Bacchi's AI executive assistant (Gradient), following up from John's outreach.",
+      "authorized_principal": "john-bacchi",
+      "authorization_reference": "alex-chat://2026-08-13/calling-on-john-behalf",
+      "required_opener": "This is the AI assistant of John from Gradient and is not a sales pitch.",
+      "purpose": "Follow up on John's outreach to introduce the prospect to the YC company he supports (Byteport). Collaborative, feedback-oriented; not a sales pitch.",
+      "target": "Byteport-designated target prospects/accounts only (from John's outreach). Never Rootly/personal.",
+      "attio_activity_logging": "Log the call activity to Attio under Alex, appended with the suffix tag: (John Bacchi Agent).",
+      "retell_caller_config_note": "Uses the Byteport 415 number + published caller. CONFIRM whether the John-EA framing should ride the existing agent's script/dynamic variables or a dedicated Retell agent/version.",
+      "prospect_source_required": "A designated Byteport target-prospect list (canonical Attio/Apollo records) with verified business phones. Not yet supplied."
+    }
+  }
+}

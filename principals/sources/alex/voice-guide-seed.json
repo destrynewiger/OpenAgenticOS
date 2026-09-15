@@ -1,0 +1,209 @@
+{
+  "schema_version": "byteport.alex-voice-guide-seed.v1",
+  "source_mode": "live_verified",
+  "run_id": "run-alex-voice-guide-initial",
+  "correlation_id": "correlation-alex-voice-guide-initial",
+  "idempotency_key": "voice-guide:alex-social:v1",
+  "guide_core": {
+    "guide_id": "alex-social-voice",
+    "version": "alex-social-voice-v1",
+    "supersedes_version": "obsidian-voice-guide-0.1",
+    "status": "proposed",
+    "identity": "alex-newiger",
+    "scope": "alex-social-writing",
+    "observed_at": "2026-07-30T23:32:42.000Z",
+    "applicable_channels": ["linkedin", "email"],
+    "observed_patterns": [
+      {
+        "rule_id": "rule-people-first-specificity",
+        "category": "structure",
+        "rule": "Ground praise or opinion in specific observed behavior before giving the broader endorsement.",
+        "sample_ids": ["linkedin-recommendation-001", "linkedin-recommendation-004"],
+        "confidence": 0.82
+      },
+      {
+        "rule_id": "rule-team-impact",
+        "category": "topic",
+        "rule": "Connect individual performance to the effect that person has on teammates, culture, or the wider organization.",
+        "sample_ids": ["linkedin-recommendation-001", "linkedin-recommendation-006", "linkedin-recommendation-009"],
+        "confidence": 0.88
+      },
+      {
+        "rule_id": "rule-energetic-plain-language",
+        "category": "vocabulary",
+        "rule": "Use energetic, plain language and concrete verbs instead of abstract corporate phrasing.",
+        "sample_ids": ["linkedin-recommendation-001", "linkedin-recommendation-008"],
+        "confidence": 0.77
+      },
+      {
+        "rule_id": "rule-care-and-standards",
+        "category": "positioning",
+        "rule": "Treat care for people and high performance standards as reinforcing values rather than opposites.",
+        "sample_ids": ["linkedin-recommendation-001", "linkedin-recommendation-006", "linkedin-recommendation-010"],
+        "confidence": 0.86
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "hypothesis-operator-over-commentator",
+        "statement": "Alex's current LinkedIn posts should lead with firsthand operating lessons rather than general commentary.",
+        "sample_ids": [],
+        "confidence": 0.55,
+        "status": "unverified"
+      },
+      {
+        "hypothesis_id": "hypothesis-self-aware-humor",
+        "statement": "Selective self-aware humor may make technical GTM material feel more recognizably Alex without becoming performative.",
+        "sample_ids": [],
+        "confidence": 0.4,
+        "status": "unverified"
+      }
+    ],
+    "positioning": {
+      "audiences": ["Sales and RevOps practitioners", "GTM engineers", "Early-stage founders and operators", "Practical AI builders"],
+      "content_pillars": [
+        {
+          "pillar_id": "supervised-agents",
+          "belief": "Agent autonomy should be earned one verified capability at a time.",
+          "audience_value": "A practical model for adopting agents without losing evidence, ownership, or control.",
+          "allowed_claim_ids": ["claim-supervised-agents", "claim-agent-receipts"]
+        },
+        {
+          "pillar_id": "sales-craft",
+          "belief": "Good outbound systems preserve sales judgment instead of hiding it behind automation.",
+          "audience_value": "Concrete lessons on cold calling, pipeline quality, SDR leadership, and seller workflow.",
+          "allowed_claim_ids": ["claim-sales-experience", "claim-pipeline-quality"]
+        },
+        {
+          "pillar_id": "gtm-engineering",
+          "belief": "Useful GTM automation connects systems through explicit contracts, receipts, and failure handling.",
+          "audience_value": "Implementation lessons that make revenue automation observable and safer to operate.",
+          "allowed_claim_ids": ["claim-gtm-systems", "claim-workflow-evidence"]
+        },
+        {
+          "pillar_id": "byteport-building",
+          "belief": "Early-stage operating is a sequence of experiments whose constraints and failures are worth sharing honestly.",
+          "audience_value": "A grounded view of building GTM systems inside an early-stage company.",
+          "allowed_claim_ids": ["claim-byteport-role", "claim-approved-byteport-positioning", "claim:byteport:50x-tcp-file-transfer", "claim:byteport:named-customers-wasabi-backblaze", "claim:byteport:wasabi-backblaze-50x-transfer", "claim:byteport:us-military-contract", "claim:byteport:us-military-contract-land-transfer-record", "claim:jayram:cern-background"]
+        }
+      ],
+      "approved_byteport_vocabulary": {
+        "product_line": "Byteport can move files anywhere on the internet 50× faster than standard TCP.",
+        "customer_credibility": "Wasabi and Backblaze are Byteport customers.",
+        "customer_performance": "Byteport customers like Wasabi and Backblaze are transferring data 50× faster than standard TCP.",
+        "us_military_contract": "Byteport has a contract with the U.S. military.",
+        "us_military_land_transfer_record": "Byteport has a U.S. military contract aimed at setting the fastest recorded land data transfer.",
+        "founder_origin": "Jay left a career as a distributed-computing engineer at CERN, where he moved petabytes of collider data to physicists around the world.",
+        "combined": "Jay left a career as a distributed-computing engineer at CERN, where he moved petabytes of collider data to physicists around the world. He went on to develop the architecture behind Byteport, which can move files anywhere on the internet 50× faster than standard TCP.",
+        "usage": "For first outbound emails, lead with the prospect signal and relevance question, follow with the approved Wasabi, Backblaze, and U.S. military proof when relevant, then use one approved low-pressure meeting ask. Use the product line elsewhere when Byteport needs explaining. Add the founder origin when context and space permit. Do not force these claims into scheduling or logistical replies.",
+        "claim_ids": ["claim:byteport:50x-tcp-file-transfer", "claim:byteport:named-customers-wasabi-backblaze", "claim:byteport:wasabi-backblaze-50x-transfer", "claim:byteport:us-military-contract", "claim:byteport:us-military-contract-land-transfer-record", "claim:jayram:cern-background"]
+      },
+      "proof_boundaries": [
+        "Use only approved Byteport facts, Alex's verified experience, and reconciled operating results.",
+        "The owner-approved 50× claim compares Byteport with standard TCP, not a named competitor, and is not a guaranteed result for every route.",
+        "Wasabi and Backblaze may be named as Byteport customers transferring data 50× faster than standard TCP; do not add other customer outcomes or make this a guarantee for the recipient.",
+        "The U.S. military contract may be named directly. The land-transfer record is a future objective; do not claim it is already achieved or that the work is deployed.",
+        "CERN is Jay's origin story, not a current Byteport customer relationship.",
+        "Describe unfinished or supervised systems as unfinished or supervised.",
+        "Frame Alex as a GTM operator working at the sales-and-systems boundary, not as an unsupported software engineer."
+      ],
+      "prohibited_claims": [
+        "Do not claim unverified Byteport customer outcomes, speed beyond the approved 50× standard-TCP line, security, protocol, pricing, or commercial results.",
+        "Do not invent customer stories, private conversations, metrics, technical expertise, or fully autonomous operation."
+      ]
+    },
+    "outbound_message_controls": {
+      "opening_rules": [
+        "Start with a specific verified observation, direct question, or relational connection; do not start by congratulating a title change.",
+        "Do not start follow-ups with the recipient's first name followed by a canned transition.",
+        "Never use quick as filler in a subject, opener, transition, meeting ask, or sign-off."
+      ],
+      "forbidden_openings_and_transitions": ["congrats on", "one reason I asked", "quick question", "quick note", "quick correction", "correction check", "last one from me", "closing the loop", "just circling back", "wanted to follow up", "bumping this", "from your seat", "thought it’d be good to connect", "swap a quick note", "less glamorous plumbing"],
+      "approved_meeting_asks": ["Open to connect ?", "Open to chat ?", "Would it make sense to grab some time to discuss ?", "Would you be open to a conversation ?", "Is it worth a conversation ?"],
+      "meeting_ask_rule": "Use one approved meeting ask verbatim. Do not invent a substitute, add a calendar link, offer to swap a note, or label a message as a breakup.",
+      "final_punctuation_rule": "In outbound email and LinkedIn copy, preserve one intentional space before the final punctuation mark of the last sentence, as shown in the approved meeting asks."
+    },
+    "style": {
+      "required_rules": [
+        "Lead with a useful observation, tension, or firsthand lesson.",
+        "Use concrete operating details and state uncertainty honestly.",
+        "Make technical ideas understandable to sales and GTM readers.",
+        "Use short readable paragraphs without excessive one-line fragmentation.",
+        "Never use quick as filler or begin with a canned follow-up transition.",
+        "Use only the owner-approved closed list of meeting asks in outbound copy.",
+        "Preserve one intentional space before the final punctuation mark of the last sentence in outbound email and LinkedIn copy."
+      ],
+      "forbidden_phrases": ["in today's fast-paced world", "game-changer", "revolutionary", "unlock", "delve", "here's the secret", "congrats on", "one reason I asked", "quick question", "quick note", "quick correction", "correction check", "last one from me", "closing the loop", "just circling back", "wanted to follow up", "bumping this", "swap a quick note", "from your seat", "less glamorous plumbing"],
+      "formatting_rules": [
+        "Keep one main lesson per post.",
+        "Use lists only when they improve comprehension.",
+        "Use zero to three hashtags and avoid empty engagement bait.",
+        "Default to 100–220 words until current post evidence supports another range."
+      ],
+      "links_allowed": false
+    },
+    "privacy_boundaries": [
+      "Do not expose confidential Byteport information, customer details, private messages, personal contact information, precise locations, credentials, or another person's private notes."
+    ],
+    "unresolved_questions": [
+      "Which three recent published posts feel most like Alex?",
+      "Which three posts or styles does Alex dislike?",
+      "What is the ranked primary outcome for LinkedIn: audience, recruiting, pipeline, or founder network?",
+      "Which Byteport subjects require founder approval before publication?"
+    ],
+    "wizard_handoff": {
+      "guide_version": "alex-social-voice-v1",
+      "applicable_channels": ["linkedin"],
+      "required_rule_ids": ["rule-people-first-specificity", "rule-team-impact", "rule-energetic-plain-language", "rule-care-and-standards"],
+      "prohibited_claims": [
+        "Do not claim unverified Byteport customer outcomes, speed beyond the approved 50× standard-TCP line, security, protocol, pricing, or commercial results.",
+        "Do not invent customer stories, private conversations, metrics, technical expertise, or fully autonomous operation."
+      ]
+    },
+    "outbound_handoff": {
+      "sender_id": "alex-byteport",
+      "scope": "alex-outbound-sales",
+      "applicable_channels": ["email", "linkedin"],
+      "required_rules": [
+        "Lead with a useful observation, tension, or firsthand lesson.",
+        "Use concrete operating details and state uncertainty honestly.",
+        "Make technical ideas understandable to sales and GTM readers.",
+        "Use short readable paragraphs without excessive one-line fragmentation.",
+        "Never use quick as filler or begin with a canned follow-up transition.",
+        "Use only the owner-approved closed list of meeting asks in outbound copy.",
+        "Preserve one intentional space before the final punctuation mark of the last sentence in outbound email and LinkedIn copy."
+      ],
+      "forbidden_phrases": ["in today's fast-paced world", "game-changer", "revolutionary", "unlock", "delve", "here's the secret", "congrats on", "one reason I asked", "quick question", "quick note", "quick correction", "correction check", "last one from me", "closing the loop", "just circling back", "wanted to follow up", "bumping this", "swap a quick note", "from your seat", "less glamorous plumbing"],
+      "links_allowed": false,
+      "confidence": 0.77
+    },
+    "change_log": [
+      {
+        "changed_at": "2026-07-30T23:32:42.000Z",
+        "summary": "Translated the provisional Obsidian guide and public recommendation evidence into a machine-verifiable proposal seed.",
+        "evidence_sample_ids": ["linkedin-recommendation-001", "linkedin-recommendation-002", "linkedin-recommendation-003", "linkedin-recommendation-004", "linkedin-recommendation-005", "linkedin-recommendation-006", "linkedin-recommendation-007", "linkedin-recommendation-008", "linkedin-recommendation-009", "linkedin-recommendation-010"]
+      },
+      {
+        "changed_at": "2026-08-13T01:56:48.000Z",
+        "summary": "Added Alex's owner-approved 50× standard-TCP positioning and Jay CERN origin story to email and LinkedIn vocabulary.",
+        "evidence_sample_ids": []
+      },
+      {
+        "changed_at": "2026-08-18T20:16:20.000Z",
+        "summary": "Added Alex's owner-approved Wasabi and Backblaze customer credibility and U.S. Navy Phase I language to outbound vocabulary.",
+        "evidence_sample_ids": []
+      },
+      {
+        "changed_at": "2026-08-18T22:12:43.000Z",
+        "summary": "Added Alex's owner-approved customer-specific 50× proof, Navy land-transfer record objective, and signal-proof-meeting first-email formula.",
+        "evidence_sample_ids": []
+      },
+      {
+        "changed_at": "2026-08-26T22:39:05.000Z",
+        "summary": "Approved U.S. military contract wording, removed canned AI-signaling transitions, fixed the meeting-ask allowlist, and preserved Alex's intentional final-punctuation spacing.",
+        "evidence_sample_ids": []
+      }
+    ]
+  },
+  "proposed_external_actions": []
+}

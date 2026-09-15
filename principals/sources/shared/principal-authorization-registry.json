@@ -1,0 +1,423 @@
+{
+  "schema_version": "byteport.principal-authorization-registry.v1",
+  "policy_version": "byteport-principal-authorization-v1",
+  "updated_at": "2026-09-14T18:58:20Z",
+  "principals": [
+    {
+      "principal_id": "alex",
+      "display_name": "Alex Newiger",
+      "isolation_key": "principal:alex",
+      "status": "active",
+      "accounts": [
+        {
+          "surface": "buzz",
+          "account_ref": "buzz:byteport:alex-owner",
+          "exact_account": "workspace=byteport;actor=alex-owner",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-02T02:20:00.000Z",
+          "permitted_actions": [
+            "buzz.audit.record",
+            "buzz.workflow.schedule.internal",
+            "buzz.agent.configure.internal"
+          ],
+          "data_boundaries": [
+            "byteport-workspace"
+          ],
+          "revocation_method": "Disable the exact Buzz workflow or agent and mark this account authorization revoked."
+        },
+        {
+          "surface": "attio",
+          "account_ref": "composio:attio:byteport",
+          "exact_account": "workspace=Byteport;workspace_id=753961c8-8d49-48c0-9a2f-f9a0d84d23de;composio_org=destrynewiger_workspace",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-07T00:44:26.000Z",
+          "permitted_actions": [
+            "attio.identity.read",
+            "attio.records.read",
+            "attio.records.write"
+          ],
+          "data_boundaries": [
+            "byteport-workspace",
+            "byteport-commercial-icp-crm-records",
+            "exclude-byteport-recruiting-from-sumble-account-note-workflow",
+            "exclude-other-company-and-non-byteport-work"
+          ],
+          "scoped_authorizations": [
+            "alex-sumble-top-1000-attio-notes-2026-08-06"
+          ],
+          "revocation_method": "Pause sumble-attio-tam-enrichment, remove destrynewiger_workspace from the bounded scope, and disconnect only the verified Byteport Attio account if desired."
+        },
+        {
+          "surface": "gmail",
+          "account_ref": "composio:gmail:alex-byteport",
+          "exact_account": "alex@byteport.com",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-02T02:47:00.000Z",
+          "permitted_actions": [
+            "gmail.identity.read",
+            "gmail.email.send"
+          ],
+          "data_boundaries": [
+            "alex-byteport-work-mail"
+          ],
+          "revocation_method": "Disconnect the Composio Gmail account and revoke this registry entry."
+        },
+        {
+          "surface": "slack",
+          "account_ref": "composio:slack:byteport-alex",
+          "exact_account": "workspace=Byteport;user=alex;url=https://byte-port.slack.com/",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-02T02:52:44.000Z",
+          "permitted_actions": [
+            "slack.identity.read",
+            "slack.channel.read",
+            "slack.dm.send",
+            "slack.channel.message.send"
+          ],
+          "data_boundaries": [
+            "byteport-slack-workspace"
+          ],
+          "revocation_method": "Disconnect the Composio Slack account and revoke this registry entry."
+        },
+        {
+          "surface": "googlecalendar",
+          "account_ref": "composio:googlecalendar:alex-byteport",
+          "exact_account": "calendar=alex@byteport.com;timezone=America/Los_Angeles",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-02T02:52:44.000Z",
+          "permitted_actions": [
+            "googlecalendar.identity.read",
+            "googlecalendar.events.read",
+            "googlecalendar.event.create",
+            "googlecalendar.event.update",
+            "googlecalendar.event.delete"
+          ],
+          "data_boundaries": [
+            "alex-byteport-primary-calendar"
+          ],
+          "revocation_method": "Disconnect the Composio Google Calendar account and revoke this registry entry."
+        },
+        {
+          "surface": "linkedin",
+          "account_ref": "zapier:linkedin:alex-newiger-profile-unresolved",
+          "exact_account": null,
+          "observed_identity": "Alex Newiger",
+          "authorization_status": "unverified",
+          "authorization_reference": null,
+          "authorization_recorded_at": null,
+          "permitted_actions": [],
+          "data_boundaries": [],
+          "revocation_method": "Disconnect the Zapier LinkedIn account and revoke this registry entry."
+        },
+        {
+          "surface": "linkedin",
+          "account_ref": "composio:linkedin:alex-newiger-read-only",
+          "exact_account": "https://www.linkedin.com/in/alexandernewiger",
+          "authorization_status": "approved",
+          "authorization_reference": "codex-thread://019fb486-1510-78d0-9712-b85f6c772475",
+          "authorization_recorded_at": "2026-08-04T19:45:30.000Z",
+          "permitted_actions": [
+            "linkedin.identity.read"
+          ],
+          "data_boundaries": [
+            "alex-public-professional-profile-metadata"
+          ],
+          "revocation_method": "Disconnect the Composio LinkedIn account and revoke this registry entry."
+        }
+      ]
+    },
+    {
+      "principal_id": "jayram",
+      "display_name": "Jayram Palamadai",
+      "isolation_key": "principal:jayram",
+      "status": "blocked",
+      "accounts": []
+    },
+    {
+      "principal_id": "john-bacchi",
+      "display_name": "John Bacchi",
+      "isolation_key": "principal:john-bacchi",
+      "status": "blocked",
+      "requires_exact_linkedin_authorization": true,
+      "exact_profile_url": null,
+      "expected_company": null,
+      "authenticated_profile_url": null,
+      "authorization_record_reference": null,
+      "accounts": [],
+      "role": "Director of Product Marketing",
+      "byteport_role": "Door-opener: sources feedback calls with Directors/VPs/C-suite/founders to get Byteport into hard-to-reach conversations.",
+      "scope": "Byteport prospects ONLY. His Rootly and personal outreach are background context to ignore, never the purpose of Byteport workflows.",
+      "principal_isolation": "Keep John identity/memory/credentials/performance isolated; only create a Byteport Attio relationship when an intro legitimately becomes Byteport-related.",
+      "linkedin_workflow": {
+        "enabled_intent": true,
+        "actions": [
+          "blank connection request",
+          "intro message introducing himself and reason for reaching out"
+        ],
+        "target_filter": "only prospects designated for Byteport (do not send Byteport outreach to non-Byteport prospects)",
+        "profile_connected_asserted_by": "alex 2026-08-13",
+        "note": "Profile connection asserted by owner; verify the authenticated account matches this URL before any automated action."
+      },
+      "calling_authorization": {
+        "authorized": true,
+        "on_behalf_of": "john-bacchi",
+        "reference": "alex-chat://2026-08-13",
+        "caller_opener_required": "This is the AI assistant of John from Gradient and is not a sales pitch.",
+        "objective": [
+          "Explain we are operationalizing Byteport feedback-call pipeline",
+          "Align on Director/VP/C-suite/founder profiles to reach",
+          "Ask which target accounts/executives he can help open",
+          "Agree how introductions and feedback calls should be framed",
+          "Confirm exclusions, preferred introduction language, and next 2-3 people to approach",
+          "Keep collaborative and feedback-oriented"
+        ],
+        "resolved_2026_08_13": {
+          "direction": "OUTBOUND to target prospects (not to John).",
+          "caller_persona": "An agent assuming the role of John Bacchi's AI executive assistant, following up from John's own outreach.",
+          "purpose": "Introduce the prospect to the YC company John supports (Byteport).",
+          "disclosure": "Open with AI disclosure: 'This is the AI assistant of John from Gradient and is not a sales pitch.'",
+          "autonomy": "Owner grants full control/autonomy to place these follow-up calls to designated target prospects/accounts.",
+          "attio_logging": "Log each call activity to Attio under Alex's identity, with the suffix tag (John Bacchi Agent) at the end of the logged activity.",
+          "scope": "Byteport-designated prospects only; Rootly/personal excluded.",
+          "still_required_before_dial": [
+            "designated target prospect list with canonical Attio/Apollo records",
+            "verified business phone per prospect",
+            "confirm Retell caller-identity/script config presents the John-EA framing from the Byteport number"
+          ]
+        }
+      },
+      "channel_capabilities": {
+        "email": {
+          "route_id": "john-outlook-email",
+          "principal_id": "john-bacchi",
+          "channel": "email",
+          "sender_email": "john@slopevc.xyz",
+          "provider": "outlook-email",
+          "connection_status": "identity_verified",
+          "connection_identity_reference": "GTM_CHANNEL_ROUTES.md#connection-evidence",
+          "provider_profile_id": "7ad281712de9792a",
+          "identity_observed_at": "2026-09-14T16:38:45Z",
+          "allowed_account_sectors": [],
+          "requires_byteport_icp": true,
+          "execution_mode": "exact_action_approval_required",
+          "execution_readiness": "preparation_only",
+          "transport": "codex-outlook-email-plugin",
+          "local_composio_connection_status": "not_connected",
+          "refresh_identity_before_execution": true,
+          "preparation_state": "ready",
+          "account_alias": "john@slopevc.xyz"
+        }
+      }
+    },
+    {
+      "principal_id": "maggie-sanchez",
+      "display_name": "Maggie Sanchez",
+      "isolation_key": "principal:maggie-sanchez",
+      "status": "blocked",
+      "requires_exact_linkedin_authorization": true,
+      "exact_profile_url": null,
+      "expected_company": "Byteport",
+      "authenticated_profile_url": null,
+      "authorization_record_reference": null,
+      "accounts": []
+    },
+    {
+      "principal_id": "scott-n",
+      "display_name": "Scott N",
+      "isolation_key": "principal:scott-n",
+      "status": "blocked",
+      "requires_exact_linkedin_authorization": true,
+      "exact_profile_url": "https://www.linkedin.com/in/scott-n-64668a79",
+      "expected_company": null,
+      "authenticated_profile_url": "https://www.linkedin.com/in/scott-n-64668a79",
+      "authorization_record_reference": null,
+      "accounts": [
+        {
+          "surface": "linkedin",
+          "account_ref": "composio:linkedin:ca_YMa2bcnLFICA",
+          "exact_account": "https://www.linkedin.com/in/scott-n-64668a79",
+          "observed_identity": "Scott N",
+          "authorization_status": "unverified",
+          "authorization_reference": null,
+          "authorization_recorded_at": null,
+          "permitted_actions": [],
+          "data_boundaries": [
+            "scott-public-professional-profile-metadata"
+          ],
+          "revocation_method": "Disconnect only Composio connection ca_YMa2bcnLFICA and revoke the matching Scott principal entry."
+        }
+      ]
+    },
+    {
+      "principal_id": "will-yu",
+      "display_name": "Will Yu",
+      "isolation_key": "principal:will-yu",
+      "status": "blocked",
+      "requires_exact_linkedin_authorization": true,
+      "exact_profile_url": null,
+      "expected_company": "Byteport",
+      "authenticated_profile_url": null,
+      "authorization_record_reference": null,
+      "accounts": []
+    },
+    {
+      "principal_id": "kenna",
+      "display_name": "McKenna Shade",
+      "isolation_key": "principal:kenna",
+      "status": "blocked",
+      "exact_profile_url": "https://www.linkedin.com/in/mckennashade/",
+      "authenticated_profile_url": "https://www.linkedin.com/in/mckennashade/",
+      "accounts": [],
+      "scope": "Byteport commercial ICP accounts with verified healthcare or medical sector only. No recruiting, general commercial overflow, or other-sector assignments.",
+      "channel_capabilities": {
+        "linkedin": {
+          "route_id": "kenna-healthcare-linkedin",
+          "principal_id": "kenna",
+          "channel": "linkedin",
+          "provider": "hermes-fleet",
+          "device_label": "Victus HP",
+          "configured_node_id": "e810af08-8f3d-4a2d-8fea-4f78fae5f80f",
+          "configured_node_ip": "100.118.58.35",
+          "device_evidence_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+          "exact_profile_url": "https://www.linkedin.com/in/mckennashade/",
+          "connection_status": "identity_verified",
+          "connection_identity_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+          "reported_at": "2026-09-14T16:38:45Z",
+          "allowed_account_sectors": [
+            "healthcare",
+            "medical"
+          ],
+          "sector_evidence_required": true,
+          "requires_byteport_icp": true,
+          "execution_mode": "exact_action_approval_required",
+          "execution_readiness": "preparation_only_executor_admission_held",
+          "report_reference": "Alex instruction in current Codex task on 2026-09-14",
+          "fallback_to_other_account": false,
+          "preparation_state": "ready",
+          "account_alias": "https://www.linkedin.com/in/mckennashade/",
+          "display_name": "McKenna Shade",
+          "profile_resolution_status": "owner_supplied_and_public_profile_observed",
+          "profile_resolution_reference": "GTM_CHANNEL_ROUTES.md#victus-readback",
+          "runtime_components_reported": [
+            "PAIR",
+            "Tailscale",
+            "Claude",
+            "Hermes",
+            "Telegram access via Hermes",
+            "OpenCLI CLI and Chrome extension"
+          ],
+          "runtime_report_reference": "Alex instruction in current Codex task on 2026-09-14",
+          "device_connectivity": {
+            "observed_at": "2026-09-14T16:55:11Z",
+            "tailscale_hostname": "DestryPC",
+            "tailscale_dns_name": "destry-victus-pc.tail1b1137.ts.net",
+            "tailscale_online": true,
+            "pair_membership": "member",
+            "pair_authenticated_inventory": true,
+            "pair_inventory_port": 11434,
+            "models": [
+              "qwen2.5:7b",
+              "phi3:latest"
+            ],
+            "evidence_reference": "GTM_CHANNEL_ROUTES.md#victus-readback"
+          },
+          "browser_transport": {
+            "tool": "OpenCLI",
+            "intended_execution_device": "Victus HP",
+            "remote_executor_status": "not_verified",
+            "verification_command": "opencli --profile c6b6sypp linkedin whoami --window foreground -f json",
+            "expected_public_id": "mckennashade",
+            "local_mac_contexts_are_not_victus": true,
+            "profile_alias": "mckenna",
+            "context_id": "c6b6sypp",
+            "reported_cli_version": "1.8.7",
+            "reported_extension_version": "1.0.24",
+            "daemon_bind_address": "127.0.0.1",
+            "daemon_port": 19825,
+            "fallback_profile_allowed": false,
+            "verification_transport": "existing_claude_remote_control",
+            "navigation_recovery": "release_stale_tool_owned_site_linkedin_lease_then_retry_once"
+          },
+          "browser_verification": {
+            "status": "BROWSER_VERIFIED",
+            "observed_at": "2026-09-14T18:58:20.825Z",
+            "evidence_type": "native_powershell_output_read_via_existing_claude_remote_control",
+            "source_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+            "self_profile_exit_code": 0,
+            "logged_in": true,
+            "expected_public_id": "mckennashade",
+            "observed_public_id": "mckennashade",
+            "observed_name": "McKenna Shade",
+            "fresh_readback_in_this_task": true
+          },
+          "executor_verification": {
+            "status": "HELD",
+            "hermes_native_installation": "verified_v0.21.2",
+            "playbook": "mckenna-linkedin-sdr",
+            "device_local_admission": "not_verified",
+            "docker_wsl_registration": "not_verified",
+            "ssh_result": "missing_administrators_authorized_keys_confirmed_native_readback",
+            "controller_host": "alexs-macbook-pro.tail1b1137.ts.net",
+            "controller_key_fingerprint": "SHA256:VlGAPkeeF/9S0p5SJ7tH871/I6ZVg8nf9s+7SMyWrr4",
+            "remote_control_url": "https://claude.ai/code/session_01DDBEaWXU6cmuritS2KHqZR",
+            "remote_control_readback": "connected_and_native_checks_completed",
+            "controller_roundtrip": "verified_hostname_and_whoami",
+            "controller_observed_hostname": "Alexs-MacBook-Pro-3.local",
+            "controller_observed_user": "alexnewiger",
+            "controller_public_key_match": true,
+            "victus_pinned_host_key": "SHA256:rw1KinO24Nu3W5+xc5t3CD6r1tjzIBdAwDQALTB6zHA",
+            "victus_ssh_username": "Destry",
+            "remaining_blocker": "No verified fleet adapter admission; controller API reachability timed out; SSH controller key missing",
+            "hermes_gateway_status": "running_pid_4568_listener_8642",
+            "hermes_state_file": "fresh_running",
+            "hermes_executable": "C:\\Users\\Destry\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\hermes.exe",
+            "repair_proposal_reference": "/Users/alex-byteport/.buzz/VICTUS_SSH_REPAIR_20260914/README.md",
+            "hermes_gateway_readback": {
+              "observed_at": "2026-09-14T19:09:25Z",
+              "listener": "0.0.0.0:8642",
+              "pid": 4568,
+              "telegram": "connected",
+              "api_server": "connected",
+              "slack": "retrying_invalid_auth",
+              "health_http": 200,
+              "unauthorized_http": 401,
+              "wrong_key_http": 401,
+              "authenticated_models_http": 200,
+              "authenticated_skills_http": 200,
+              "controller_macbook_health": "timeout_10_seconds",
+              "source_reference": "GTM_CHANNEL_ROUTES.md#gateway-recovery",
+              "mckenna_skill_present": true,
+              "skills_count": 103
+            },
+            "skills_endpoint_repair": {
+              "file": "gateway/platforms/api_server.py",
+              "change": "remove unsupported include_editorial keyword from _find_all_skills call",
+              "backup_verified": true,
+              "offline_regression": "PASS: signature, no-auth 401, wrong-key 401, authenticated 200, McKenna present",
+              "live_readback": "HTTP 200, 103 skills, mckenna-linkedin-sdr present"
+            }
+          },
+          "identity_observed_at": "2026-09-14T18:58:20.825Z",
+          "skill_scope_readback": {
+            "skill": "mckenna-linkedin-sdr",
+            "loaded": true,
+            "receiving_business": "Byteport",
+            "account_sectors": [
+              "healthcare",
+              "medical"
+            ],
+            "browser_owner": "Victus Hermes only",
+            "live_dispatch": "held",
+            "per_action_approval_required": true,
+            "evidence_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery"
+          }
+        }
+      }
+    }
+  ]
+}

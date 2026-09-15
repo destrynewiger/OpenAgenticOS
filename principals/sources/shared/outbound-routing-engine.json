@@ -1,0 +1,452 @@
+{
+  "schema_version": "byteport.outbound-routing-engine.v2",
+  "policy_version": "byteport-signal-first-routing-v4",
+  "updated_at": "2026-09-14T18:58:20Z",
+  "state": "linki_preparation_ready_external_actions_approval_gated",
+  "tenant_boundary": {
+    "program_tenant": "byteport",
+    "commercial_admission": "Require account.byteport_icp=true before any Byteport commercial sender assignment or Byteport Attio record activity.",
+    "recruiting_admission": "Require recruiting.byteport_role=true before the independent Byteport recruiting lane may route to Maggie or the Jayram-to-Maggie perfect-fit sequence.",
+    "recruiting_crm": "Byteport recruiting assignments do not enter the Sumble-to-Attio commercial account-note workflow.",
+    "outside_tenant": "Other-company or non-Byteport work receives no Byteport principal assignment and no Byteport Attio read or write."
+  },
+  "priority": {
+    "universe": "entire TAM",
+    "primary_sort": "fresh verified account and person signal score",
+    "tie_breakers": [
+      "Byteport fit",
+      "job relevance"
+    ],
+    "downstream_only": [
+      "outreach angle",
+      "play",
+      "event",
+      "sender"
+    ],
+    "rule": "A routing preference never removes a prospect from the TAM or outranks a stronger verified signal."
+  },
+  "assignment_interface": {
+    "schema_version": "byteport.sender-assignment.v1",
+    "sender_knows": [
+      "assignment id",
+      "principal id and exact account alias",
+      "target LinkedIn URL",
+      "lane family",
+      "play id and route reason",
+      "signal priority",
+      "Byteport program tenant",
+      "current state",
+      "blank connection request",
+      "follow-up brief only after acceptance"
+    ],
+    "sender_does_not_own": [
+      "TAM research",
+      "signal scoring",
+      "identity resolution",
+      "qualification",
+      "suppression",
+      "event verification",
+      "play selection",
+      "routing",
+      "capacity fallback",
+      "cross-principal deduplication"
+    ],
+    "connection_note": "",
+    "message_release_condition": "confirmed network acceptance receipt"
+  },
+  "cross_channel_sequence": {
+    "rule": "A later touch remains waiting_for_predecessor until every named durable provider receipt is confirmed.",
+    "planned_or_scheduled_is_not_sent": true,
+    "alex_email_then_jayram_linkedin": {
+      "email": "Alex may write in first-person plural when Jayram is CCed.",
+      "connection_request": "Jayram sends a separate blank second shot only after the email.sent receipt.",
+      "accepted_connection_follow_up": "Jayram introduces himself in first person; never speak as Alex and Jayram jointly through Jayram's profile."
+    }
+  },
+  "lane_families": {
+    "commercial": {
+      "concurrency": "one active commercial assignment per canonical person",
+      "recruiting_overlap": "allowed"
+    },
+    "recruiting": {
+      "concurrency": "one active recruiting assignment per canonical person and principal",
+      "commercial_overlap": "allowed",
+      "owner": "maggie-sanchez"
+    },
+    "investor_or_chief_of_staff": {
+      "concurrency": "one active explicit Byteport assignment per canonical person",
+      "owner": "scott-n"
+    }
+  },
+  "principals": {
+    "alex": {
+      "account_alias": "alex-newiger-linkedin",
+      "role": "commercial workhorse, all call handoffs, top-priority escalation",
+      "assignment_state": "blocked_action_surface",
+      "observed_connection": "active unaliased Composio identity connection"
+    },
+    "jayram": {
+      "account_alias": "jayram-palamadai-linkedin",
+      "role": "selected VP and executive outreach, executive-event anchor, coveted prospects, perfect-role-fit anchor",
+      "assignment_state": "blocked_account_and_action_surface"
+    },
+    "maggie-sanchez": {
+      "account_alias": "maggie-sanchez-linkedin",
+      "legacy_principal_id": "maggie-kane",
+      "agent_label": "Katherine / Maggie Recruiting Outreach Steward",
+      "role": "independent hiring and recruiting outreach to qualified engineers",
+      "assignment_state": "blocked_account_and_action_surface"
+    },
+    "will-yu": {
+      "account_alias": "will-yu-linkedin",
+      "role": "technical-peer outreach, with Chicago technical prospects routed first",
+      "assignment_state": "blocked_account_and_action_surface"
+    },
+    "john-bacchi": {
+      "account_alias": "john-bacchi-linkedin",
+      "role": "gradient re-engagement after 14 days and management/executive overflow",
+      "assignment_state": "blocked_identity_authorization_and_action_surface",
+      "observed_connection": "active unaliased Composio identity connection",
+      "network_rule": "Only explicit Byteport assignments count as Byteport activity; do not claim John's other-company network activity.",
+      "channel_routes": [
+        "john-outlook-email"
+      ]
+    },
+    "scott-n": {
+      "account_alias": "scott-n-linkedin",
+      "legacy_principal_id": "scott-investor",
+      "role": "network builder and public-event amplifier under explicit Byteport assignments; may reshare selected confirmed Katherine posts",
+      "assignment_state": "ready_for_directive_but_blocked_authorization_and_action_surface",
+      "observed_connection": "active unaliased Composio identity connection for https://www.linkedin.com/in/scott-n-64668a79"
+    },
+    "kenna": {
+      "role": "healthcare and medical account outreach only",
+      "assignment_state": "blocked_executor_and_gtm_admission",
+      "account_alias": "https://www.linkedin.com/in/mckennashade/",
+      "channel_routes": [
+        "kenna-healthcare-linkedin"
+      ],
+      "allowed_account_sectors": [
+        "healthcare",
+        "medical"
+      ],
+      "observed_connection": "Fresh native whoami on Victus verified McKenna Shade via exact OpenCLI context c6b6sypp after stale lease recovery. Channel preparation ready; fleet execution held.",
+      "display_name": "McKenna Shade",
+      "exact_profile_url": "https://www.linkedin.com/in/mckennashade/"
+    }
+  },
+  "routing": {
+    "technical_peer": [
+      "will-yu",
+      "alex",
+      "john-bacchi"
+    ],
+    "chicago_technical": [
+      "will-yu",
+      "alex",
+      "john-bacchi"
+    ],
+    "executive_anchor": [
+      "jayram",
+      "alex",
+      "john-bacchi"
+    ],
+    "commercial_general": [
+      "alex",
+      "john-bacchi"
+    ],
+    "recruiting": [
+      "maggie-sanchez"
+    ],
+    "perfect_fit_recruiting": [
+      "jayram",
+      "maggie-sanchez"
+    ],
+    "gradient_reengagement": {
+      "principal": "john-bacchi",
+      "minimum_grace_days": 14,
+      "requires": [
+        "very-high intent signal",
+        "strong fit",
+        "no response"
+      ]
+    },
+    "scott_directive": [
+      "scott-n"
+    ],
+    "call_handoff": [
+      "alex"
+    ],
+    "healthcare_medical": [
+      "kenna"
+    ],
+    "john_direct_email": {
+      "principal": "john-bacchi",
+      "channel_route_id": "john-outlook-email",
+      "scope": "Byteport commercial ICP only",
+      "selection": "Explicit channel_route_id; exact action approval required before sending."
+    }
+  },
+  "events": {
+    "selection_occurs_after_signal_ranking": true,
+    "eligible_metros": [
+      "Chicago",
+      "San Francisco"
+    ],
+    "maximum_days": 35,
+    "eligible_types": [
+      "jayram_public_speaking",
+      "byteport_hosted_community",
+      "byteport_game_night"
+    ],
+    "always_excluded": [
+      "executive_dinner"
+    ],
+    "verification_failure": "non-event play"
+  },
+  "provider_gateway": {
+    "one_alias_per_principal": true,
+    "default_account_selection": "prohibited",
+    "current_composio_capability": "authenticated LinkedIn identity read only",
+    "current_connection_request_capability": "unavailable",
+    "current_direct_message_capability": "unavailable",
+    "connected_account_alone_is_execution_authority": false,
+    "unknown_outcome": "consume idempotency key and reconcile; never retry automatically",
+    "linki": {
+      "base_url": "https://linki.slopevc.xyz",
+      "connection_evidence": "Owner-authenticated Linki UI verified on 2026-08-17; no credentials retained.",
+      "preparation_state": "enabled",
+      "production_execution_state": "exact_action_approval_required",
+      "fresh_attio_snapshot_max_age_hours": 24,
+      "required_clearance": [
+        "eligible",
+        "not a customer",
+        "no open opportunity",
+        "not opted out",
+        "no reply",
+        "no upcoming meeting",
+        "recent touch clear",
+        "sender conflict clear"
+      ],
+      "routes": {
+        "commercial": {
+          "principal_id": "alex",
+          "account_label": "Alex Newiger",
+          "fallback": "held"
+        },
+        "recruiting": {
+          "principal_id": "maggie-sanchez",
+          "account_label": "Katherine",
+          "fallback": "held"
+        },
+        "john_exact_directive": {
+          "principal_id": "john-bacchi",
+          "account_label": "John Bacchi",
+          "requires": [
+            "Alex owner authorization",
+            "exact target profile",
+            "exact action",
+            "exact content fingerprint",
+            "unexpired approval"
+          ],
+          "fallback": "held"
+        },
+        "scott_exact_directive": {
+          "principal_id": "scott-n",
+          "account_label": "Scott",
+          "default_state": "dormant",
+          "requires": [
+            "Alex owner authorization",
+            "exact target profile",
+            "exact action",
+            "exact content fingerprint",
+            "unexpired approval"
+          ],
+          "fallback": "held"
+        }
+      },
+      "work_continuation_rule": "Missing production approval holds the provider action, not upstream research, qualification, drafting, or approval-packet preparation."
+    }
+  },
+  "crm_boundary": {
+    "system": "attio",
+    "workspace": "Byteport",
+    "workspace_id": "753961c8-8d49-48c0-9a2f-f9a0d84d23de",
+    "commercial_rule": "Byteport ICP only",
+    "recruiting_rule": "No automatic commercial Attio account-note logging",
+    "other_company_rule": "Prohibited"
+  },
+  "social_content": {
+    "policy": "config/principal-social-content.json",
+    "gateway": "principal-social-content-gateway.js",
+    "buzz_preparation": "autonomous",
+    "public_publish": "exact immutable post approval required",
+    "katherine_profile": "autonomous talent content preparation plus recruiting sender lane",
+    "scott_profile": "selected Katherine reshares and verified public event promotion",
+    "protected_trait_stereotypes": "prohibited"
+  },
+  "channel_routes": [
+    {
+      "route_id": "john-outlook-email",
+      "principal_id": "john-bacchi",
+      "channel": "email",
+      "sender_email": "john@slopevc.xyz",
+      "provider": "outlook-email",
+      "connection_status": "identity_verified",
+      "connection_identity_reference": "GTM_CHANNEL_ROUTES.md#connection-evidence",
+      "provider_profile_id": "7ad281712de9792a",
+      "identity_observed_at": "2026-09-14T16:38:45Z",
+      "allowed_account_sectors": [],
+      "requires_byteport_icp": true,
+      "execution_mode": "exact_action_approval_required",
+      "execution_readiness": "preparation_only",
+      "transport": "codex-outlook-email-plugin",
+      "local_composio_connection_status": "not_connected",
+      "refresh_identity_before_execution": true,
+      "preparation_state": "ready",
+      "account_alias": "john@slopevc.xyz"
+    },
+    {
+      "route_id": "kenna-healthcare-linkedin",
+      "principal_id": "kenna",
+      "channel": "linkedin",
+      "provider": "hermes-fleet",
+      "device_label": "Victus HP",
+      "configured_node_id": "e810af08-8f3d-4a2d-8fea-4f78fae5f80f",
+      "configured_node_ip": "100.118.58.35",
+      "device_evidence_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+      "exact_profile_url": "https://www.linkedin.com/in/mckennashade/",
+      "connection_status": "identity_verified",
+      "connection_identity_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+      "reported_at": "2026-09-14T16:38:45Z",
+      "allowed_account_sectors": [
+        "healthcare",
+        "medical"
+      ],
+      "sector_evidence_required": true,
+      "requires_byteport_icp": true,
+      "execution_mode": "exact_action_approval_required",
+      "execution_readiness": "preparation_only_executor_admission_held",
+      "report_reference": "Alex instruction in current Codex task on 2026-09-14",
+      "fallback_to_other_account": false,
+      "preparation_state": "ready",
+      "account_alias": "https://www.linkedin.com/in/mckennashade/",
+      "display_name": "McKenna Shade",
+      "profile_resolution_status": "owner_supplied_and_public_profile_observed",
+      "profile_resolution_reference": "GTM_CHANNEL_ROUTES.md#victus-readback",
+      "runtime_components_reported": [
+        "PAIR",
+        "Tailscale",
+        "Claude",
+        "Hermes",
+        "Telegram access via Hermes",
+        "OpenCLI CLI and Chrome extension"
+      ],
+      "runtime_report_reference": "Alex instruction in current Codex task on 2026-09-14",
+      "device_connectivity": {
+        "observed_at": "2026-09-14T16:55:11Z",
+        "tailscale_hostname": "DestryPC",
+        "tailscale_dns_name": "destry-victus-pc.tail1b1137.ts.net",
+        "tailscale_online": true,
+        "pair_membership": "member",
+        "pair_authenticated_inventory": true,
+        "pair_inventory_port": 11434,
+        "models": [
+          "qwen2.5:7b",
+          "phi3:latest"
+        ],
+        "evidence_reference": "GTM_CHANNEL_ROUTES.md#victus-readback"
+      },
+      "browser_transport": {
+        "tool": "OpenCLI",
+        "intended_execution_device": "Victus HP",
+        "remote_executor_status": "not_verified",
+        "verification_command": "opencli --profile c6b6sypp linkedin whoami --window foreground -f json",
+        "expected_public_id": "mckennashade",
+        "local_mac_contexts_are_not_victus": true,
+        "profile_alias": "mckenna",
+        "context_id": "c6b6sypp",
+        "reported_cli_version": "1.8.7",
+        "reported_extension_version": "1.0.24",
+        "daemon_bind_address": "127.0.0.1",
+        "daemon_port": 19825,
+        "fallback_profile_allowed": false,
+        "verification_transport": "existing_claude_remote_control",
+        "navigation_recovery": "release_stale_tool_owned_site_linkedin_lease_then_retry_once"
+      },
+      "browser_verification": {
+        "status": "BROWSER_VERIFIED",
+        "observed_at": "2026-09-14T18:58:20.825Z",
+        "evidence_type": "native_powershell_output_read_via_existing_claude_remote_control",
+        "source_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery",
+        "self_profile_exit_code": 0,
+        "logged_in": true,
+        "expected_public_id": "mckennashade",
+        "observed_public_id": "mckennashade",
+        "observed_name": "McKenna Shade",
+        "fresh_readback_in_this_task": true
+      },
+      "executor_verification": {
+        "status": "HELD",
+        "hermes_native_installation": "verified_v0.21.2",
+        "playbook": "mckenna-linkedin-sdr",
+        "device_local_admission": "not_verified",
+        "docker_wsl_registration": "not_verified",
+        "ssh_result": "missing_administrators_authorized_keys_confirmed_native_readback",
+        "controller_host": "alexs-macbook-pro.tail1b1137.ts.net",
+        "controller_key_fingerprint": "SHA256:VlGAPkeeF/9S0p5SJ7tH871/I6ZVg8nf9s+7SMyWrr4",
+        "remote_control_url": "https://claude.ai/code/session_01DDBEaWXU6cmuritS2KHqZR",
+        "remote_control_readback": "connected_and_native_checks_completed",
+        "controller_roundtrip": "verified_hostname_and_whoami",
+        "controller_observed_hostname": "Alexs-MacBook-Pro-3.local",
+        "controller_observed_user": "alexnewiger",
+        "controller_public_key_match": true,
+        "victus_pinned_host_key": "SHA256:rw1KinO24Nu3W5+xc5t3CD6r1tjzIBdAwDQALTB6zHA",
+        "victus_ssh_username": "Destry",
+        "remaining_blocker": "No verified fleet adapter admission; controller API reachability timed out; SSH controller key missing",
+        "hermes_gateway_status": "running_pid_4568_listener_8642",
+        "hermes_state_file": "fresh_running",
+        "hermes_executable": "C:\\Users\\Destry\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\hermes.exe",
+        "repair_proposal_reference": "/Users/alex-byteport/.buzz/VICTUS_SSH_REPAIR_20260914/README.md",
+        "hermes_gateway_readback": {
+          "observed_at": "2026-09-14T19:09:25Z",
+          "listener": "0.0.0.0:8642",
+          "pid": 4568,
+          "telegram": "connected",
+          "api_server": "connected",
+          "slack": "retrying_invalid_auth",
+          "health_http": 200,
+          "unauthorized_http": 401,
+          "wrong_key_http": 401,
+          "authenticated_models_http": 200,
+          "authenticated_skills_http": 200,
+          "controller_macbook_health": "timeout_10_seconds",
+          "source_reference": "GTM_CHANNEL_ROUTES.md#gateway-recovery",
+          "mckenna_skill_present": true,
+          "skills_count": 103
+        },
+        "skills_endpoint_repair": {
+          "file": "gateway/platforms/api_server.py",
+          "change": "remove unsupported include_editorial keyword from _find_all_skills call",
+          "backup_verified": true,
+          "offline_regression": "PASS: signature, no-auth 401, wrong-key 401, authenticated 200, McKenna present",
+          "live_readback": "HTTP 200, 103 skills, mckenna-linkedin-sdr present"
+        }
+      },
+      "identity_observed_at": "2026-09-14T18:58:20.825Z",
+      "skill_scope_readback": {
+        "skill": "mckenna-linkedin-sdr",
+        "loaded": true,
+        "receiving_business": "Byteport",
+        "account_sectors": [
+          "healthcare",
+          "medical"
+        ],
+        "browser_owner": "Victus Hermes only",
+        "live_dispatch": "held",
+        "per_action_approval_required": true,
+        "evidence_reference": "GTM_CHANNEL_ROUTES.md#browser-recovery"
+      }
+    }
+  ]
+}

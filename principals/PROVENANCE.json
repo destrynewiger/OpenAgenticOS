@@ -1,0 +1,315 @@
+{
+  "schema_version": "byteport.principal-source-provenance.v1",
+  "generated_at": "2026-09-15T01:48:47Z",
+  "read_only_sources": true,
+  "entries": [
+    {
+      "dest": "principals/sources/alex/buzz-agent-outreach-executor.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/alex-outreach-executor.md",
+      "method": "local_read",
+      "source_sha256": "c0b9172f4ca574e44bff110bd8905a2e632dbe3aa62576431a027d269c5f049e",
+      "bytes": 1033,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/alex/voice-guide-seed.json",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/config/alex-voice-guide-seed.json",
+      "method": "local_read",
+      "source_sha256": "1dc945db7deab97b3651297b7341b81a4336ceb23d6d2a727ab9f6c2bc6c6f54",
+      "bytes": 14453,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/jayram/buzz-agent-executive-outreach-executor.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/jayram-executive-outreach-executor.md",
+      "method": "local_read",
+      "source_sha256": "6868f9bab8c874eb1ede031c97a395716d94fb83b63af9ea05f203a63aa09baa",
+      "bytes": 1053,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/john/buzz-agent-gradient-outreach-executor.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/john-gradient-outreach-executor.md",
+      "method": "local_read",
+      "source_sha256": "ce23bd8f1859e9b8cc551f115c18f04de4004247762ac9e8d6564d3acf1d689d",
+      "bytes": 1084,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/john/hermes-soul.macbook-pro.md",
+      "source_host": "mbp",
+      "source_path": "~/.hermes/profiles/john-bacchi/SOUL.md",
+      "method": "ssh_cat_read_only",
+      "source_sha256": "71d566974217aefa4851c9352f51e07fe3bc95bca682253ca345db6e84d959e2",
+      "bytes": 11765,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/katherine/buzz-agent-recruiting-outreach-steward.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/maggie-recruiting-outreach-steward.md",
+      "method": "local_read",
+      "source_sha256": "8b44187ceb305e470e2b9bbd93f25562d402200b0036d5727b82018b97b41566",
+      "bytes": 4291,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/katherine/buzz-managed-agent-hiring-recruiting-lead-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "93d5efe71668205e5c8349d16e2d0db3d845e831e691efef5d34a2afac401817",
+      "bytes": 2364,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Hiring & Recruiting Lead"
+    },
+    {
+      "dest": "principals/sources/katherine/buzz-managed-agent-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "6e83137db6344a3e275856bdd5c9883b8376fb5e597dd7384dea40a3d8a26741",
+      "bytes": 3869,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Katherine Recruiter & Talent Voice"
+    },
+    {
+      "dest": "principals/sources/katherine/hermes-soul.byteport-backup.md",
+      "source_host": "byteport-backup",
+      "source_path": "~/.hermes/profiles/katherine/SOUL.md",
+      "method": "ssh_cat_read_only",
+      "source_sha256": "1efc1b1f9bcc3e75089de6877f4419488f8e72805d042e23898588db79832ee9",
+      "bytes": 3738,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/katherine/hermes-soul.macbook-pro.md",
+      "source_host": "mbp",
+      "source_path": "~/.hermes/profiles/katherine/SOUL.md",
+      "method": "ssh_cat_read_only",
+      "source_sha256": "eaa5b1b0531463284c53b6f5b03904dfa023f3bb0445f73e5bfdee2bde47f251",
+      "bytes": 3700,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/scott/buzz-agent-outreach-executor.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/scott-outreach-executor.md",
+      "method": "local_read",
+      "source_sha256": "a4caf6f283071f906862887f3025cc42c53e029cc9c078b3e6866f7265669d1f",
+      "bytes": 2340,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/scott/buzz-managed-agent-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "ec6213f30e2d643d679468996b3600ea79b800ec5c69950e7291ef8a47db5f6e",
+      "bytes": 2480,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Scott Network & Event Amplifier"
+    },
+    {
+      "dest": "principals/sources/shared/GTM_CHANNEL_ROUTES.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/GTM_CHANNEL_ROUTES.md",
+      "method": "local_read",
+      "source_sha256": "136b1305ade9820047c15b11b044b67b6c7c51c014ce6db547e8cd27961632f2",
+      "bytes": 13295,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/OUTBOUND_CAPACITY_ROUTING.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/OUTBOUND_CAPACITY_ROUTING.md",
+      "method": "local_read",
+      "source_sha256": "f84a52dcc1a7ac6cb754228ddc84ad8d9fb49aadccee3e63aa2a8fc9bb6c243a",
+      "bytes": 4633,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-agent-linkedin-social-operating-contract.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/linkedin-social-operating-contract.md",
+      "method": "local_read",
+      "source_sha256": "a360fb0417006afdafd91ca3925adb03f7447b91b8ca6d39ec5533bfcb885227",
+      "bytes": 1510,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-agent-outbound-lead.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/outbound-lead.md",
+      "method": "local_read",
+      "source_sha256": "0bb6e8991de98e95eda884ce6c837effaf123a8863e7cb94f1943d5c8880df5a",
+      "bytes": 8010,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-agent-voice-evidence-curator.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/voice-evidence-curator.md",
+      "method": "local_read",
+      "source_sha256": "2301de24da1231844e005e56559904edea636d706a1f474534e3e94f06e3ee26",
+      "bytes": 1511,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-managed-agent-merlin-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "8726362f53e052b14c31996739e6a8e7ba9bb2108e6bb8fb70a406e3ce5f711d",
+      "bytes": 4173,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Merlin"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-managed-agent-outbound-lead-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "f148f1795cc43efaba438630faf47204991c4c0b3089af1064f5093bf739ce03",
+      "bytes": 12419,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Outbound Lead"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-managed-agent-wizard-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "fbfde7f53815632fd8157acb8948f6d5349ac0a9ac1861bd824fc17ffe672ae4",
+      "bytes": 302,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Wizard"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-pack-prompt-merlin.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-pack/prompts/merlin.md",
+      "method": "local_read",
+      "source_sha256": "3c0b6d4cf44024bbefc113f9445bb59d03e768923a7f073204920ecb23e1d4a7",
+      "bytes": 3340,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-pack-prompt-outbound-lead.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-pack/prompts/outbound-lead.md",
+      "method": "local_read",
+      "source_sha256": "50038f223ebefc24f7a17d69ae0ce0bf9041b7b784de827adbcc94429ddd797e",
+      "bytes": 12309,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/buzz-pack-prompt-wizard.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-pack/prompts/wizard.md",
+      "method": "local_read",
+      "source_sha256": "e1bceb606d38dcb7e40c816f3ceca0fa4c1070f9b7ce28490316c43d3cf3bba6",
+      "bytes": 2731,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/hermes-soul.byteport-events.macbook-pro.md",
+      "source_host": "mbp",
+      "source_path": "~/.hermes/profiles/byteport-events/SOUL.md",
+      "method": "ssh_cat_read_only",
+      "source_sha256": "1116710b10ff64c99ae86e867377e71fa0b22096b16b59aa155ce495ae40ce73",
+      "bytes": 18678,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/outbound-routing-engine.json",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/config/outbound-routing-engine.json",
+      "method": "local_read",
+      "source_sha256": "b319ae3b7e5e9b52d5ebc5b0aac5f925ca959f167aab17e6cd6865b0389b7f64",
+      "bytes": 17969,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/principal-authorization-registry.json",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/config/principal-authorization-registry.json",
+      "method": "local_read",
+      "source_sha256": "c0866ac9a51a07c405d77f0c2faf836105da6991751337b1c650f6112836a11b",
+      "bytes": 19843,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/recruiting-and-introductions.json",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/config/recruiting-and-introductions.json",
+      "method": "local_read",
+      "source_sha256": "d1e0cb466618716b3b694f8e6bce6f9dcf4601a7b7e8ea5aa0ec35dee0072812",
+      "bytes": 8946,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/shared/retell-calling-policy.json",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/config/retell-calling-policy.json",
+      "method": "local_read",
+      "source_sha256": "9255e06b2b93e451a7bf3c07862a6e71bde77a92c56c26d43a34486b718c12df",
+      "bytes": 5670,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/will/buzz-agent-technical-outreach-steward.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/buzz-agents/will-technical-outreach-steward.md",
+      "method": "local_read",
+      "source_sha256": "790e4a60c9a98439f7a4e81ba2ef8829c0a1243c461970e43155e0e8ccec0a78",
+      "bytes": 1424,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py"
+    },
+    {
+      "dest": "principals/sources/will/buzz-managed-agent-system-prompt.md",
+      "source_host": "Alex-Agent-Mini",
+      "source_path": "/Users/alex-byteport/Library/Application Support/xyz.block.buzz.app/agents/managed-agents.json",
+      "method": "json_field_extract:system_prompt",
+      "source_sha256": "b98b0bf2cc282ab36ff3a8864823cad6cc409119311428eab2e7199bf1146ff3",
+      "bytes": 1548,
+      "collected_at": "2026-09-15T01:48:47Z",
+      "collector": "scripts/export-principal-sources.py",
+      "agent_name": "Will Yu (LinkedIn Outreach)"
+    }
+  ],
+  "blockers": []
+}
