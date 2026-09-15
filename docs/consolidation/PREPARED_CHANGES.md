@@ -106,3 +106,7 @@ Sheet contract (one row per person): `person_ref, name, title, company, linkedin
 
 The Victus Hermes (home `C:\Users\Destry\AppData\Local\hermes`) already ran a free primary, `meituan/longcat-2.0:free` on Nous, with an empty fallback chain. Over the new SSH link the free chain (four OpenRouter free models, then Nous GLM-5.2) was written into its config with a `config.yaml.bak-freefirst-<stamp>` backup; the primary was left as is. Hermes launchers on that box refuse non-interactive SSH sessions, so the gateway restart and the `hermes fallback list` confirmation happen in the desktop app. Its `.env` holds the OpenRouter key.
 
+### PC-12 applied, 2026-09-15 15:35 PDT
+
+Alex asked for every machine to be able to talk. `prospecting-assembly-line/pair-cluster-client.js` now lets Oakland fall back to the pinned Tailscale netstack transport when no MacBook LAN relay hint exists; a malformed relay hint still fails closed inside the nested builder, and destination pins are unchanged. `tests/pair-nested-transport.test.js` asserts the new fallback and the preserved fail-closed path (4 of 4 pass). Backups: `pair-cluster-client.js.bak-pc12-<stamp>` and the test's `.bak-pc12-<stamp>`. The engine was restarted while idle; the router now reports Alex-Agent-Mini, Oakland, MacBook Pro, Byteport backup and Victus online and trusted. Destry HP remains offline to the router (node-info timeout) and has no role.
+
