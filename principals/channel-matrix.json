@@ -52,14 +52,16 @@
     "Kenna acts on healthcare and medical accounts only, with a sector evidence reference on the account.",
     "Research or compute ownership is not sender identity; Katherine owning research does not make her the sender.",
     "Every external action needs the acting principal's action-time approval; global dispatch stays disabled until phase 2 executors exist.",
-    "Intended availability is recorded separately from verified readiness; nothing below claims readiness without an evidence path."
+    "Intended availability is recorded separately from verified readiness; nothing below claims readiness without an evidence path.",
+    "LinkedIn actions run only through the OpenCLI Browser Bridge on the device where the principal's Chrome profile lives; sessions are never mounted, copied or exported to another machine or cloud container."
   ],
   "principals": {
     "alex": {
       "label": "Alex Newiger",
       "scope": "outbound, events, partnerships",
       "identity_home": [
-        "Alex-Agent-Mini: Chrome profiles 'Person 1' (byteport.com) and 'Alex'; Messages on Destry's Apple ID"
+        "Alex-Agent-Mini: Chrome profiles 'Person 1' (byteport.com) and 'Alex'; Messages on Destry's Apple ID",
+        "OpenCLI Browser Bridge: profile alias 'byteport' (context bhz3ym3k), daemon on 19825, extension v1.0.24 connected"
       ],
       "channels": [
         {
@@ -80,7 +82,8 @@
           "id": "linkedin",
           "channel": "linkedin",
           "mode": "inmail, sales_navigator, connections_message",
-          "availability": "intended"
+          "availability": "verified",
+          "readiness_evidence": "2026-09-15 read-only identity readback through the OpenCLI Browser Bridge profile alias 'byteport' on Alex-Agent-Mini: linkedin.com/in/me resolved to /in/alexandernewiger/ with isSelfProfile=true and no login form (STATUS.md, OpenCLI verification)"
         },
         {
           "id": "text_imessage",
@@ -112,7 +115,8 @@
       "identity_home": [
         "Chrome profile 'John' on Alex-Agent-Mini and on the MacBook Pro",
         "Hermes profile john-bacchi on the MacBook Pro",
-        "John's iPhone (415 line), location known to Alex"
+        "John's iPhone (415 line), location known to Alex",
+        "No OpenCLI Browser Bridge profile is connected for John on any Mac yet; his Chrome profile exists on Alex-Agent-Mini and the MacBook Pro and needs the extension enabled and an alias assigned before any executor use"
       ],
       "channels": [
         {
@@ -163,7 +167,8 @@
       ],
       "identity_home": [
         "Byteport backup mini: Hermes profile katherine (listener 100.108.229.31:8378) and Chrome profile 'Katherine'",
-        "MacBook Pro: duplicate Hermes profile katherine and Chrome profile 'Katherine'"
+        "MacBook Pro: duplicate Hermes profile katherine and Chrome profile 'Katherine'",
+        "OpenCLI Browser Bridge on the backup mini: profile alias 'katherine' (context sk4c7m4r) connected; a second unnamed context 2yt2zjvk is also connected there"
       ],
       "channels": [
         {
@@ -196,7 +201,8 @@
       "label": "Scott",
       "scope": "executive and VC network",
       "identity_home": [
-        "Chrome profile 'Scott' on Alex-Agent-Mini and on the backup mini"
+        "Chrome profile 'Scott' on Alex-Agent-Mini and on the backup mini",
+        "Unnamed bridge context 2yt2zjvk on the backup mini may be Scott's Chrome profile; confirm in Chrome and assign an alias before use"
       ],
       "channels": [
         {
@@ -217,7 +223,7 @@
       "label": "Kenna",
       "scope": "BDR, healthcare and medical plays only",
       "identity_home": [
-        "undecided; a Byteport-owned device is required, the Rippling-managed MacBook Pro is excluded"
+        "proposed (PC-11): her own iPhone running Muse with her own LinkedIn login, self-operated; no fleet device and no shared session; integration with the queue through an approval-inbox export in phase 3"
       ],
       "channels": [
         {

@@ -62,3 +62,21 @@ Nothing in this file has been executed. Each item names the gate it touches so A
 ## PC-9: Katherine's canonical home (phase 2)
 
 - Gate: principal authority. Katherine's gateway and profile exist on both the backup mini and the Rippling-managed MacBook. Proposal: the backup mini is canonical; the MacBook duplicate retires under PC-6 rules after the executor is verified.
+
+## PC-10: OpenCLI Browser Bridge as the phase 2 LinkedIn executor mechanism
+
+- Gate: none for the read-only readback; every write action (connect, message) stays behind the acting principal's action-time approval and disabled global dispatch.
+- Verified 2026-09-15: OpenCLI 1.8.6 to 1.8.7 is installed on all three Macs with the daemon running on port 19825 and the Chrome extension connected. Connected profiles: Alex-Agent-Mini alias `byteport` (bhz3ym3k); backup mini alias `katherine` (sk4c7m4r) plus unnamed `2yt2zjvk`; MacBook Pro three unnamed contexts. The bridge drives the real logged-in Chrome profile through the extension; there is no profile folder to mount and no cookie leaves the device.
+- Real syntax (the Telegram checklist's `--url` and `--evaluate` flags and `~/.opencli/<alias>/` folders do not exist): `opencli --profile <alias> browser <session> open <url> --window background`, then `state`, `eval "<js>"`, `screenshot`, and `close`. `OPENCLI_WINDOW=background` is honored. Aliases are assigned with `opencli profile rename <contextId> <alias>`.
+- Identity readback, the receipt the executor records before any action: open `https://www.linkedin.com/in/me/`, read `state`, confirm the resolved `/in/<slug>` equals the principal's registered profile URL and that no login form is present, then `close`. Proven for Alex on 2026-09-15.
+- Not to be done by hand: the connection-request and message snippets in the Telegram checklist. They are the executor's job, gated by approval, with caps and pacing, using the principal's Byteport voice sources under `principals/sources/`; Rootly voice material is never used for Byteport outreach.
+- Before John or Scott can be executed: enable the extension in their Chrome profiles and assign aliases; do not probe the unnamed MacBook contexts, since that machine also holds Rootly profiles.
+- Rollback: `opencli daemon stop`; nothing else changes.
+
+## PC-11: Kenna operates her own LinkedIn through her own Muse
+
+- Gate: principal authority and the phase 5 device decision; Alex confirms.
+- Proposal: Kenna installs Muse on her own iPhone, signs in with her own account and her own LinkedIn login, and operates only her own session, with drafts reviewed before anything sends. This resolves the device question without a Byteport-owned Mac and without the Rippling-managed MacBook.
+- Rejected: Muse's option of mounting a Kenna OpenCLI profile into a cloud container. The bridge has no mountable profile, and moving a LinkedIn session to a cloud host is the cookie-export pattern that gets accounts restricted.
+- Integration: until phase 3, dedup runs through the shared prospect sheet; phase 3 adds an approval-inbox export so her queue comes from the control plane rather than a spreadsheet.
+
