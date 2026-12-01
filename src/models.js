@@ -348,6 +348,157 @@ export function latestAccountBrief(accountId) {
   return hydrateAccountBrief(get(`SELECT * FROM account_briefs WHERE account_id = ? ORDER BY id DESC LIMIT 1`, [accountId]));
 }
 
+// ---------------- relationship_edges ----------------
+function hydrateRelationshipEdge(row) {
+  if (!row) return null;
+  return {
+    ...row,
+    strength: Number(row.strength || 0),
+    evidence: row.evidence_json ? safeJson(row.evidence_json) : [],
+  };
+}
+export function listRelationshipEdges(accountId) {
+  return all(`SELECT * FROM relationship_edges WHERE account_id = ? ORDER BY strength DESC, id DESC`, [accountId])
+    .map(hydrateRelationshipEdge);
+}
+export function upsertRelationshipEdge(accountId, edge = {}) {
+  const label = String(edge.label || '').trim();
+  if (!label) return null;
+  const kind = String(edge.kind || 'relationship').trim();
+  const source = String(edge.source || '').trim();
+  const relatedAccount = String(edge.related_account || '').trim();
+  const relatedContact = String(edge.related_contact || '').trim();
+  const existing = get(
+    `SELECT * FROM relationship_edges
+     WHERE account_id = ? AND kind = ? AND lower(label) = lower(?)
+       AND lower(COALESCE(related_account, '')) = lower(?)
+       AND lower(COALESCE(related_contact, '')) = lower(?)
+       AND COALESCE(source, '') = ?
+     ORDER BY id DESC LIMIT 1`,
+    [accountId, kind, label, relatedAccount, relatedContact, source],
+  );
+  const ts = nowIso();
+  if (!existing) {
+    const { id } = run(
+      `INSERT INTO relationship_edges (account_id, contact_id, kind, label, detail, related_account,
+         related_domain, related_contact, source, strength, evidence_json, created_at, updated_at)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      [
+        accountId,
+        edge.contact_id || null,
+        kind,
+        label,
+        edge.detail || '',
+        relatedAccount || '',
+        edge.related_domain || '',
+        relatedContact || '',
+        source,
+        Number(edge.strength || 50),
+        JSON.stringify(edge.evidence || []),
+        ts,
+        ts,
+      ],
+    );
+    return hydrateRelationshipEdge(get(`SELECT * FROM relationship_edges WHERE id = ?`, [id]));
+  }
+  const cols = [];
+  const args = [];
+  const patch = {
+    contact_id: edge.contact_id || existing.contact_id || null,
+    detail: edge.detail || existing.detail || '',
+    related_domain: edge.related_domain || existing.related_domain || '',
+    strength: Math.max(Number(existing.strength || 0), Number(edge.strength || 0)),
+    evidence_json: JSON.stringify([
+      ...safeJson(existing.evidence_json || '[]'),
+      ...(Array.isArray(edge.evidence) ? edge.evidence : []),
+    ].filter(Boolean).slice(0, 12)),
+  };
+  for (const [k, v] of Object.entries(patch)) { cols.push(`${k} = ?`); args.push(v); }
+  cols.push(`updated_at = ?`);
+  args.push(ts, existing.id);
+  run(`UPDATE relationship_edges SET ${cols.join(', ')} WHERE id = ?`, args);
+  return hydrateRelationshipEdge(get(`SELECT * FROM relationship_edges WHERE id = ?`, [existing.id]));
+}
+
+// ---------------- relationship_activities ----------------
+function hydrateRelationshipActivity(row) {
+  if (!row) return null;
+  return {
+    ...row,
+    metadata: row.metadata_json ? (safeJson(row.metadata_json) || {}) : {},
+  };
+}
+export function listRelationshipActivities(accountId) {
+  return all(`SELECT * FROM relationship_activities WHERE account_id = ? ORDER BY COALESCE(occurred_at, created_at) DESC, id DESC`, [accountId])
+    .map(hydrateRelationshipActivity);
+}
+export function addRelationshipActivity(accountId, activity = {}) {
+  const title = String(activity.title || '').trim();
+  if (!title) return null;
+  const kind = String(activity.kind || 'activity').trim();
+  const path = String(activity.path || '').trim();
+  const source = String(activity.source || '').trim();
+  const occurredAt = String(activity.occurred_at || '').trim();
+  const existing = get(
+    `SELECT * FROM relationship_activities
+     WHERE account_id = ? AND kind = ? AND lower(title) = lower(?)
+       AND COALESCE(path, '') = ? AND COALESCE(source, '') = ? AND COALESCE(occurred_at, '') = ?
+     ORDER BY id DESC LIMIT 1`,
+    [accountId, kind, title, path, source, occurredAt],
+  );
+  if (existing) return hydrateRelationshipActivity(existing);
+  const { id } = run(
+    `INSERT INTO relationship_activities (account_id, contact_id, kind, title, detail, source, path, occurred_at, metadata_json, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?)`,
+    [
+      accountId,
+      activity.contact_id || null,
+      kind,
+      title,
+      activity.detail || '',
+      source,
+      path,
+      occurredAt || null,
+      JSON.stringify(activity.metadata || {}),
+      nowIso(),
+    ],
+  );
+  return hydrateRelationshipActivity(get(`SELECT * FROM relationship_activities WHERE id = ?`, [id]));
+}
+
+// ---------------- account_artifacts ----------------
+export function listAccountArtifacts(accountId) {
+  return all(`SELECT * FROM account_artifacts WHERE account_id = ? ORDER BY updated_at DESC, id DESC`, [accountId]);
+}
+export function upsertAccountArtifact(accountId, artifact = {}) {
+  const title = String(artifact.title || '').trim();
+  if (!title) return null;
+  const kind = String(artifact.kind || 'artifact').trim();
+  const path = String(artifact.path || '').trim();
+  const existing = get(
+    `SELECT * FROM account_artifacts
+     WHERE account_id = ? AND kind = ? AND lower(title) = lower(?) AND COALESCE(path, '') = ?
+     ORDER BY id DESC LIMIT 1`,
+    [accountId, kind, title, path],
+  );
+  const ts = nowIso();
+  if (!existing) {
+    const { id } = run(
+      `INSERT INTO account_artifacts (account_id, kind, title, path, source, summary, updated_at, created_at)
+       VALUES (?,?,?,?,?,?,?,?)`,
+      [accountId, kind, title, path, artifact.source || '', artifact.summary || '', ts, ts],
+    );
+    return get(`SELECT * FROM account_artifacts WHERE id = ?`, [id]);
+  }
+  run(
+    `UPDATE account_artifacts
+     SET source = ?, summary = ?, updated_at = ?
+     WHERE id = ?`,
+    [artifact.source || existing.source || '', artifact.summary || existing.summary || '', ts, existing.id],
+  );
+  return get(`SELECT * FROM account_artifacts WHERE id = ?`, [existing.id]);
+}
+
 // ---------------- tasks ----------------
 export function addTask(accountId, title, kind = 'next_action') {
   // Avoid piling identical open tasks.
@@ -584,6 +735,9 @@ export function getAccountBundle(id) {
     callNotes: listCallNotes(id),
     researchBriefs: listResearchBriefs(id),
     latestAccountBrief: latestAccountBrief(id),
+    relationshipEdges: listRelationshipEdges(id),
+    relationshipActivities: listRelationshipActivities(id),
+    artifacts: listAccountArtifacts(id),
     callLog: listCallLog(id),
     tasks: listTasks({ accountId: id }),
     exports: listAccountExports(id),

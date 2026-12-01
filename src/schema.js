@@ -142,6 +142,55 @@ CREATE TABLE IF NOT EXISTS account_briefs (
 );
 CREATE INDEX IF NOT EXISTS idx_account_briefs_account ON account_briefs(account_id);
 
+CREATE TABLE IF NOT EXISTS relationship_edges (
+  id              INTEGER PRIMARY KEY,
+  account_id      INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  contact_id      INTEGER REFERENCES contacts(id) ON DELETE CASCADE,
+  kind            TEXT NOT NULL,   -- warm_intro | known_champion | prior_relationship | adjacent_account | mutual_connection
+  label           TEXT NOT NULL,
+  detail          TEXT,
+  related_account TEXT,
+  related_domain  TEXT,
+  related_contact TEXT,
+  source          TEXT,
+  strength        INTEGER NOT NULL DEFAULT 50,
+  evidence_json   TEXT NOT NULL DEFAULT '[]',
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_relationship_edges_account ON relationship_edges(account_id);
+CREATE INDEX IF NOT EXISTS idx_relationship_edges_kind ON relationship_edges(kind);
+
+CREATE TABLE IF NOT EXISTS relationship_activities (
+  id            INTEGER PRIMARY KEY,
+  account_id    INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  contact_id    INTEGER REFERENCES contacts(id) ON DELETE CASCADE,
+  kind          TEXT NOT NULL,   -- email_draft | daily_brief | run_log | prospect_snapshot | meeting | note | task
+  title         TEXT NOT NULL,
+  detail        TEXT,
+  source        TEXT,
+  path          TEXT,
+  occurred_at   TEXT,
+  metadata_json TEXT NOT NULL DEFAULT '{}',
+  created_at    TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_relationship_activities_account ON relationship_activities(account_id);
+CREATE INDEX IF NOT EXISTS idx_relationship_activities_kind ON relationship_activities(kind);
+
+CREATE TABLE IF NOT EXISTS account_artifacts (
+  id          INTEGER PRIMARY KEY,
+  account_id  INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  kind        TEXT NOT NULL,   -- daily_brief | email_draft | run_log | founder_connect | local_file | sumble_brief
+  title       TEXT NOT NULL,
+  path        TEXT,
+  source      TEXT,
+  summary     TEXT,
+  updated_at  TEXT NOT NULL,
+  created_at  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_account_artifacts_account ON account_artifacts(account_id);
+CREATE INDEX IF NOT EXISTS idx_account_artifacts_kind ON account_artifacts(kind);
+
 CREATE TABLE IF NOT EXISTS tasks (
   id         INTEGER PRIMARY KEY,
   account_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,

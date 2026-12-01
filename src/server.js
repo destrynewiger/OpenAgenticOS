@@ -28,6 +28,9 @@ import { cockpitForQuery, cockpitForContactId, logOutcome } from './cockpit.js';
 import { syncDialSheet } from './integrations/googleSheet.js';
 import { runMonitor } from './jobs/sumbleMonitor.js';
 import { buildGraph } from './graph.js';
+import { importRelationshipWorkspace } from './workspaceRelationshipImport.js';
+import { refreshRelationshipNetwork, relationshipNetworkStats, listIntroPaths } from './network.js';
+import { listWarmAccounts } from './warmAccounts.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DASH_DIR = path.join(__dirname, 'dashboard');
@@ -1146,6 +1149,7 @@ route('GET', '/api/home', (req, res) => {
     freshSignals: db.listRecentSignals(40).filter((s) => s.kind !== 'missing_data').slice(0, 15),
     missing: db.listSignalsByKind('missing_data', 20),
     nextActions: db.listTasks({ status: 'open' }).slice(0, 20),
+    rootlyOperator: svc.rootlyOperatorView(),
   });
 });
 
@@ -1372,6 +1376,19 @@ route('POST', '/api/agent-os/n2/chat', async (req, res, { body }) => {
 });
 
 route('GET', '/api/closeout', (req, res) => json(res, 200, svc.closeoutView()));
+route('GET', '/api/relationships', (req, res, { query }) => {
+  const limit = query.get('limit') ? Number(query.get('limit')) : 200;
+  json(res, 200, svc.relationshipSummaryView({ limit }));
+});
+route('GET', '/api/relationship-network', (req, res) => json(res, 200, relationshipNetworkStats()));
+route('GET', '/api/intro-paths', (req, res, { query }) => {
+  const accountId = query.get('accountId') ? Number(query.get('accountId')) : null;
+  json(res, 200, listIntroPaths(accountId, { limit: query.get('limit') ? Number(query.get('limit')) : 100 }));
+});
+// Ranked worklist: every account by its strongest warm-intro path + who it runs through.
+route('GET', '/api/warm-accounts', (req, res, { query }) => {
+  json(res, 200, listWarmAccounts({ limit: query.get('limit') ? Number(query.get('limit')) : 100 }));
+});
 
 route('GET', '/api/accounts', (req, res, { query }) => json(res, 200, svc.listCards(filterFromQuery(query))));
 route('GET', '/api/planned-outreach', (req, res) => json(res, 200, svc.plannedOutreachView()));
@@ -1533,6 +1550,17 @@ route('POST', '/api/research-all', async (req, res, { body }) => {
   catch (e) { json(res, 400, { error: e.message }); }
 });
 route('POST', '/api/rescore-all', (req, res) => json(res, 200, svc.rescoreAll()));
+route('POST', '/api/import-relationship-workspace', (req, res) => {
+  try { json(res, 200, importRelationshipWorkspace()); }
+  catch (e) { json(res, 400, { error: e.message }); }
+});
+route('POST', '/api/relationship-network/refresh', (req, res) => {
+  try {
+    const out = refreshRelationshipNetwork();
+    svc.rescoreAll();
+    json(res, 200, out);
+  } catch (e) { json(res, 400, { error: e.message }); }
+});
 
 // Download a CSV directly (no file written).
 route('GET', '/api/export', (req, res, { query }) => {

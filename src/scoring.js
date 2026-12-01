@@ -34,6 +34,9 @@ export function scoreAccount(bundle) {
   const contacts = bundle.contacts || [];
   const quotes = bundle.quotes || [];
   const tech = bundle.tech || [];
+  const relationshipEdges = bundle.relationshipEdges || [];
+  const relationshipActivities = bundle.relationshipActivities || [];
+  const artifacts = bundle.artifacts || [];
   const kinds = new Set(signals.map((s) => s.kind));
 
   const reasons = [];
@@ -70,6 +73,8 @@ export function scoreAccount(bundle) {
   if (kinds.has('historical_booked_meeting')) add(20, 'Historical booked-meeting signal');
   if (kinds.has('prior_thread_ready_task')) add(15, 'Prior thread has ready-to-work task');
   if (kinds.has('sf_warm_task')) add(15, 'Warm SF task from prior work');
+  if (relationshipEdges.some((edge) => /warm_intro|known_champion|prior_outreach|prior_relationship/i.test(edge.kind || ''))) add(18, 'Warm relationship path found');
+  if (relationshipActivities.length || artifacts.length) add(12, 'Known account history on disk');
   if (kinds.has('call_ready')) add(20, 'Call-ready contact data');
   if (kinds.has('sales_accepted')) add(10, 'Sales Accepted source status');
 
@@ -91,4 +96,38 @@ export function bandFor(score, { rootlyCustomer = false } = {}) {
   if (score >= 70) return 'sequence_week';
   if (score >= 50) return 'research_more';
   return 'low';
+}
+
+function clampScore(v) {
+  return Math.max(0, Math.min(100, Math.round(Number(v || 0))));
+}
+
+export function warmIntroScore({ networkWeight = 0, hops = 1, personaLevel = '', hasInteraction = false } = {}) {
+  let score = 28 + Number(networkWeight || 0) * 0.58;
+  if (Number(hops) === 1) score += 12;
+  if (Number(hops) >= 2) score -= 14;
+  if (personaLevel === 'department_head') score += 12;
+  else if (personaLevel === 'decision_maker') score += 9;
+  else if (personaLevel === 'manager') score += 5;
+  if (hasInteraction) score += 8;
+  return clampScore(score);
+}
+
+export function knownAccountTier({ rootlyCustomer = 'unknown', hasKnownPerson = false, hasHistory = false, bestIntroScore = 0 } = {}) {
+  if (rootlyCustomer === 'yes') return 'customer';
+  if (hasHistory) return 'known_account';
+  if (bestIntroScore >= 70) return 'warm_intro';
+  if (hasKnownPerson) return 'known_person';
+  if (bestIntroScore >= 45) return 'weak_intro';
+  return 'cold';
+}
+
+export function relationshipAdjustedScore({ icpScore = 0, bestWarmIntroScore = 0, knownTier = 'cold' } = {}) {
+  const boost = knownTier === 'customer' ? 0
+    : knownTier === 'known_account' ? 18
+      : knownTier === 'warm_intro' ? 14
+        : knownTier === 'known_person' ? 10
+          : knownTier === 'weak_intro' ? 5
+            : 0;
+  return clampScore(Number(icpScore || 0) + boost + Math.min(12, Number(bestWarmIntroScore || 0) / 8));
 }

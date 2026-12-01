@@ -118,8 +118,49 @@ npm test
 Expected current baseline:
 
 ```text
-69 passing tests
+95 passing tests
 ```
+
+Relationship sync pass:
+
+```sh
+npm run sync:relationships
+```
+
+This runs the local Rootly workspace import, refreshes the relationship graph,
+rescales the account queue, and writes summary artifacts to:
+
+```text
+data/exports/relationship-sync-latest.json
+data/exports/relationship-sync-latest.md
+```
+
+One-command warm-pipeline refresh:
+
+```sh
+npm run sync:rootly-pipeline
+```
+
+This rebuilds the relationship sync snapshot first, then refreshes:
+
+```text
+data/exports/rootly-warm-targets-latest.csv
+data/exports/rootly-warm-targets-hold-latest.csv
+data/exports/rootly-warm-targets-latest.md
+~/.openclaw/workspace/rootly_pd_targets/rootly_pd_wave2_staging_packet_<date>.md
+~/.openclaw/workspace/rootly_pd_targets/rootly_pd_wave2_apollo_send_prep_<date>.csv
+~/.openclaw/workspace/rootly_pd_targets/rootly_pd_wave2_apollo_search_brief_<date>.md
+~/.openclaw/workspace/rootly_pd_targets/rootly_pd_wave2_apollo_lookup_sheet_<date>.md
+```
+
+Once the prep CSV has real Apollo IDs and LinkedIn URLs, convert it with:
+
+```sh
+python3 ~/.openclaw/workspace/rootly_pd_targets/build_rootly_wave2_candidate_packet.py --merge-preview
+```
+
+That writes a Wave 2 candidate packet plus merged-preview queue files without
+replacing the live canonical/manual send queue.
 
 ## Publishing Safety
 

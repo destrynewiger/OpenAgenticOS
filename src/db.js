@@ -5,8 +5,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getConfig, DATA_DIR } from './config.js';
 import { SCHEMA } from './schema.js';
+import { PERSON_SCHEMA } from './schema.person.js';
 
 let _db = null;
+
+// SQLite has no ADD COLUMN IF NOT EXISTS — add only when missing. Idempotent.
+function addColumnIfMissing(db, table, column, ddl) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
+  if (!cols.includes(column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${ddl}`);
+}
 
 // Open (once) and migrate. Pass an explicit file to force a connection
 // (tests use ':memory:'). Honors DATABASE_FILE / DATABASE_URL otherwise.
@@ -22,7 +29,23 @@ export function connect(file) {
   _db.exec('PRAGMA foreign_keys = ON;');
   if (target !== ':memory:') _db.exec('PRAGMA journal_mode = WAL;');
   _db.exec(SCHEMA);
+  _db.exec(PERSON_SCHEMA);
+  // Person-spine links onto existing contacts. Non-breaking nullable columns.
+  addColumnIfMissing(_db, 'contacts', 'person_id', 'person_id INTEGER REFERENCES person(id)');
+  addColumnIfMissing(_db, 'contacts', 'known', 'known INTEGER NOT NULL DEFAULT 0');
+  addColumnIfMissing(_db, 'person', 'is_me', 'is_me INTEGER NOT NULL DEFAULT 0');
+  addColumnIfMissing(_db, 'person', 'network_sources', 'network_sources TEXT');
+  addColumnIfMissing(_db, 'person', 'last_seen', 'last_seen TEXT');
+  refreshIntroPathShape(_db);
   return _db;
+}
+
+function refreshIntroPathShape(db) {
+  const cols = db.prepare(`PRAGMA table_info(intro_path)`).all().map((c) => c.name);
+  if (cols.length && (!cols.includes('target_account') || !cols.includes('target_person'))) {
+    db.exec(`DROP TABLE intro_path`);
+    db.exec(PERSON_SCHEMA);
+  }
 }
 
 export function getDb() {

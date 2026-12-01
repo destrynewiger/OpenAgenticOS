@@ -4,6 +4,10 @@
 //   seed                         import sample-data/sample_accounts.csv
 //   import <file> [--contacts]   import an accounts (or contacts) CSV
 //   import-real <call-list.csv> [--warm warm.csv] [--remove-examples]
+//   import-relationships         ingest Rootly workflow, local files, and saved artifacts
+//   refresh-network              import Brain people, resolve contacts, rebuild intro paths
+//   sync-relationships           import Rootly artifacts, rebuild relationship graph, write summary artifacts
+//   sync-rootly-pipeline         refresh relationship sync plus Rootly warm-target exports
 //   research [<id> | --all]      run research for one account or all
 //   rescore                      recompute every score
 //   list                         print the priority list
@@ -12,6 +16,7 @@
 //   export <apollo|amplemarket> [--ids 1,2] [--status s] [--out file]
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getConfig } from './config.js';
 import { connect } from './db.js';
@@ -22,6 +27,12 @@ import { runResearch, runResearchBatch } from './research/index.js';
 import { generateAndSave } from './callnotes.js';
 import { writeExport } from './exporter.js';
 import { BANDS } from './scoring.js';
+import { importRelationshipWorkspace } from './workspaceRelationshipImport.js';
+import { refreshRelationshipNetwork } from './network.js';
+import { runRelationshipSync } from './relationshipSync.js';
+import { writeRootlyWarmTargetSnapshot } from './rootlyWarmTargetExport.js';
+import { writeRootlyApolloWave2Artifacts } from './rootlyApolloWave2Export.js';
+import { writeRootlyApolloUnblockPacket } from './rootlyApolloUnblockPacket.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -33,6 +44,34 @@ const cmd = args[0];
 const flag = (name) => args.includes(name);
 const opt = (name, d) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : d; };
 const idsOpt = () => String(opt('--ids', '')).split(',').map((s) => Number(s.trim())).filter(Boolean);
+
+function refreshWorkHudAfterRootlySync() {
+  const workhudPath = path.join(process.env.HOME || '', 'hermes-workspace', 'bin', 'workhud');
+  if (!workhudPath || !fs.existsSync(workhudPath)) {
+    return {
+      attempted: false,
+      status: 'missing',
+      reason: `workhud binary not found at ${workhudPath}`,
+    };
+  }
+  const run = spawnSync(workhudPath, ['scan'], {
+    encoding: 'utf8',
+    env: process.env,
+  });
+  if (run.status !== 0) {
+    return {
+      attempted: true,
+      status: 'failed',
+      code: run.status,
+      stderr: String(run.stderr || '').trim(),
+    };
+  }
+  return {
+    attempted: true,
+    status: 'ok',
+    stdout: String(run.stdout || '').trim(),
+  };
+}
 
 function printList() {
   const cards = svc.listCards({});
@@ -95,6 +134,55 @@ async function main() {
       }));
       break;
     }
+    case 'import-relationships': {
+      console.log(importRelationshipWorkspace());
+      break;
+    }
+    case 'refresh-network': {
+      const out = refreshRelationshipNetwork({ file: opt('--brain', undefined) });
+      svc.rescoreAll();
+      console.log(out);
+      break;
+    }
+    case 'sync-relationships': {
+      const out = runRelationshipSync({
+        brainFile: opt('--brain', undefined),
+        warmLimit: Number(opt('--warm-limit', 15)),
+        outDir: path.join(ROOT, 'data', 'exports'),
+      });
+      console.log(JSON.stringify(out, null, 2));
+      break;
+    }
+    case 'sync-rootly-pipeline': {
+      const relationshipSync = runRelationshipSync({
+        brainFile: opt('--brain', undefined),
+        warmLimit: Number(opt('--warm-limit', 15)),
+        outDir: path.join(ROOT, 'data', 'exports'),
+      });
+      const warmTargets = writeRootlyWarmTargetSnapshot({
+        relationshipSyncFile: path.join(ROOT, 'data', 'exports', 'relationship-sync-latest.json'),
+        outDir: path.join(ROOT, 'data', 'exports'),
+      });
+      const { actionableRows, holdRows, ...warmTargetSummary } = warmTargets;
+      const wave2Artifacts = writeRootlyApolloWave2Artifacts({
+        warmTargets: { actionableRows },
+      });
+      const unblockPacket = writeRootlyApolloUnblockPacket();
+      const workhudRefresh = refreshWorkHudAfterRootlySync();
+      console.log(JSON.stringify({
+        relationshipSync: {
+          generatedAt: relationshipSync.generatedAt,
+          warmAccounts: relationshipSync.warmAccounts.length,
+          queueMatches: relationshipSync.sendQueueOverlap.matchedCompanies,
+          queueMisses: relationshipSync.sendQueueOverlap.unmatchedWarmAccounts.length,
+        },
+        warmTargets: warmTargetSummary,
+        wave2Artifacts,
+        unblockPacket,
+        workhudRefresh,
+      }, null, 2));
+      break;
+    }
     case 'research': {
       if (flag('--all') || !args[1]) { console.log(await runResearchBatch([], { cfg })); }
       else { const d = await runResearch(Number(args[1]), { cfg }); console.log(`researched ${d.account.name}: score ${d.account.score} (${d.account.band})`); }
@@ -114,7 +202,7 @@ async function main() {
       break;
     }
     default:
-      console.log('commands: seed | import <file> [--contacts] | import-real <call-list.csv> [--warm warm.csv] [--remove-examples] | research [<id>|--all] | rescore | list | show <id> | callnotes <id> | export <apollo|amplemarket> [--ids 1,2|--status s] [--out file]');
+      console.log('commands: seed | import <file> [--contacts] | import-real <call-list.csv> [--warm warm.csv] [--remove-examples] | import-relationships | refresh-network [--brain file] | sync-relationships [--brain file] [--warm-limit n] | sync-rootly-pipeline [--brain file] [--warm-limit n] | research [<id>|--all] | rescore | list | show <id> | callnotes <id> | export <apollo|amplemarket> [--ids 1,2|--status s] [--out file]');
   }
 }
 main().catch((e) => { console.error(e); process.exit(1); });

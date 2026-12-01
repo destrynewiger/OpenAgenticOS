@@ -167,8 +167,151 @@ function exportChips(c) {
     : `<span class="tag">${target}: not exported</span>`;
   return `<span class="pill-row">${chip('apollo')}${chip('amplemarket')}</span>`;
 }
+function rootlyOperatorHtml(snapshot) {
+  if (!snapshot?.available) {
+    return `<div class="box"><h3>Rootly live window</h3><div class="item muted">${esc(snapshot?.reason || 'No Rootly operator snapshot yet')}</div></div>`;
+  }
+  const summary = snapshot.summary || {};
+  const artifactWarnings = safeArray(snapshot.artifactWarnings)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const wave2 = snapshot.wave2 || null;
+  const manualApproval = snapshot.manualApproval || null;
+  const windowRows = safeArray(snapshot.shortWindow).slice(0, 4)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const titleCheckRows = safeArray(snapshot.titleCheckWindow).slice(0, 3)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const commands = safeArray(snapshot.commands).slice(0, 2)
+    .map((item) => `<div class="item"><span class="k">${esc(item.label)}</span><br><code>${esc(item.command)}</code></div>`)
+    .join('');
+  const wave2Rows = safeArray(wave2?.topBlockedLeadRows)
+    .map((row) => {
+      const reasonText = esc(safeArray(row.reasons).join(' · '));
+      const meta = [
+        row.company ? esc(row.company) : '',
+        row.titleTarget ? esc(row.titleTarget) : '',
+      ].filter(Boolean).join(' · ');
+      return `<div class="item"><span class="k">${esc(row.label)}</span>${reasonText ? ` ${reasonText}` : ''}${meta ? `<br><span class="muted">${meta}</span>` : ''}${row.suggestedSearch ? `<br><code>${esc(row.suggestedSearch)}</code>` : ''}${row.googleLink ? `<br><a href="${attr(row.googleLink)}" target="_blank" rel="noreferrer">Google search</a>` : ''}</div>`;
+    })
+    .join('');
+  const wave2LookupRows = safeArray(wave2?.topLookupRows)
+    .map((row) => `<div class="item"><span class="k">${esc(`${row.order}. ${row.name} @ ${row.company}`)}</span><br>${esc(row.titleTarget)}<br><code>${esc(row.apolloSearchQuery)}</code></div>`)
+    .join('');
+  const unblockPacket = snapshot.unblockPacket || null;
+  const bookingOperatorNote = snapshot.bookingOperatorNote || null;
+  const bookingNoteBlockers = safeArray(bookingOperatorNote?.blockerSummary)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const wave2OperatorRows = safeArray(wave2?.operatorRowStatus).slice(0, 4)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const wave2NextSteps = safeArray(wave2?.nextFiveMinuteSteps).slice(0, 6)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const manualFallbacks = safeArray(manualApproval?.fallbackOptions).slice(0, 3)
+    .map((line) => `<div class="item">${esc(line)}</div>`)
+    .join('');
+  const wave2NextStepsLabel = wave2?.nextFiveMinuteStepsSource === 'live'
+    ? '5-minute next actions (live status)'
+    : '5-minute next actions';
+  return `<div class="box">
+    <h3>Rootly live window</h3>
+    <div class="item"><span class="k">Generated</span> ${esc(shortDate(snapshot.generatedAt) || snapshot.generatedAt || '')}</div>
+    ${snapshot.primaryBlocker ? `<div class="item"><span class="k">Primary gate</span> ${esc(snapshot.primaryBlocker)}</div>` : ''}
+    ${snapshot.primaryAction ? `<div class="item"><span class="k">Primary action</span> ${esc(snapshot.primaryAction)}</div>` : ''}
+    ${snapshot.primaryCommand ? `<div class="item"><span class="k">Do this</span><br><code>${esc(snapshot.primaryCommand)}</code> <button class="copy-btn" data-copy-text="${attr(snapshot.primaryCommand)}" type="button">Copy</button></div>` : ''}
+    <div class="item"><span class="k">Provider env</span> ${esc(summary['Provider env'] || 'unknown')}</div>
+    <div class="item"><span class="k">Bridge :8781</span> ${esc(summary['Provider probe bridge :8781 up'] || 'unknown')}</div>
+    <div class="item"><span class="k">Blocker</span> ${esc(snapshot.providerBlocker || 'none')}</div>
+    ${artifactWarnings ? `<div class="item"><span class="k">Artifact warnings</span></div>${artifactWarnings}` : ''}
+    ${snapshot.bookingLinkStatus ? `<div class="item"><span class="k">Booking link</span> ${esc(snapshot.bookingLinkStatus)}</div>` : ''}
+    ${unblockPacket?.path ? `<div class="item"><span class="k">Unblock packet</span> ${esc(unblockPacket.path)}</div>` : ''}
+    ${unblockPacket?.blockerText ? `<div class="item"><span class="k">Packet blocker</span> ${esc(unblockPacket.blockerText)}</div>` : ''}
+    ${bookingOperatorNote?.path ? `<div class="item"><span class="k">Booking note</span> ${esc(bookingOperatorNote.path)}</div>` : ''}
+    ${bookingNoteBlockers ? `<div class="item"><span class="k">Booking blocker recap</span></div>${bookingNoteBlockers}` : ''}
+    ${unblockPacket?.armCommand ? `<div class="item"><span class="k">Packet arm command</span><br><code>${esc(unblockPacket.armCommand)}</code> <button class="copy-btn" data-copy-text="${attr(unblockPacket.armCommand)}" type="button">Copy</button></div>` : ''}
+    ${unblockPacket?.verifyCommand ? `<div class="item"><span class="k">Packet verify command</span><br><code>${esc(unblockPacket.verifyCommand)}</code> <button class="copy-btn" data-copy-text="${attr(unblockPacket.verifyCommand)}" type="button">Copy</button></div>` : ''}
+    ${unblockPacket?.providerCommand ? `<div class="item"><span class="k">Packet provider check</span><br><code>${esc(unblockPacket.providerCommand)}</code> <button class="copy-btn" data-copy-text="${attr(unblockPacket.providerCommand)}" type="button">Copy</button></div>` : ''}
+    ${bookingOperatorNote?.launcherPath ? `<div class="item"><span class="k">Booking launcher</span><br><code>${esc(bookingOperatorNote.launcherPath)}</code> <button class="copy-btn" data-copy-text="${attr(bookingOperatorNote.launcherPath)}" type="button">Copy</button></div>` : ''}
+    ${bookingOperatorNote?.unblockCommand ? `<div class="item"><span class="k">Booking unblock command</span><br><code>${esc(bookingOperatorNote.unblockCommand)}</code> <button class="copy-btn" data-copy-text="${attr(bookingOperatorNote.unblockCommand)}" type="button">Copy</button></div>` : ''}
+    ${bookingOperatorNote?.verifyCommand ? `<div class="item"><span class="k">Booking verify command</span><br><code>${esc(bookingOperatorNote.verifyCommand)}</code> <button class="copy-btn" data-copy-text="${attr(bookingOperatorNote.verifyCommand)}" type="button">Copy</button></div>` : ''}
+    ${bookingOperatorNote?.afterArmingCommand ? `<div class="item"><span class="k">After arming</span><br><code>${esc(bookingOperatorNote.afterArmingCommand)}</code> <button class="copy-btn" data-copy-text="${attr(bookingOperatorNote.afterArmingCommand)}" type="button">Copy</button></div>` : ''}
+    ${snapshot.armCheckSummary?.['Pending in queue'] ? `<div class="item"><span class="k">Pending in queue</span> ${esc(snapshot.armCheckSummary['Pending in queue'])}</div>` : ''}
+    ${snapshot.firstSend ? `<div class="item"><span class="k">First send</span> ${esc(snapshot.firstSend)}</div>` : ''}
+    ${snapshot.rawFirstReady && snapshot.rawFirstReady !== snapshot.firstSend ? `<div class="item"><span class="k">Raw first ready row</span> ${esc(snapshot.rawFirstReady)}</div>` : ''}
+    <div class="item"><span class="k">Short window</span></div>
+    ${windowRows || '<div class="item muted">No short live window rows parsed.</div>'}
+    ${titleCheckRows ? `<div class="item"><span class="k">Title-check after send</span></div>${titleCheckRows}` : ''}
+    ${snapshot.titleCheckContext ? `<div class="item"><span class="k">Title-check context</span> ${esc(snapshot.titleCheckContext)}</div>` : ''}
+    ${manualApproval ? `<div class="item"><span class="k">Manual approval lane</span></div>
+    ${manualApproval.status ? `<div class="item"><span class="k">Approval status</span> ${esc(manualApproval.status)}</div>` : ''}
+    ${manualApproval.path ? `<div class="item"><span class="k">15-minute card</span> ${esc(manualApproval.path)}</div>` : ''}
+    ${manualApproval.updatedAt ? `<div class="item"><span class="k">15-minute card updated</span> ${esc(shortDate(manualApproval.updatedAt) || manualApproval.updatedAt)}</div>` : ''}
+    ${manualApproval.liveActionQueuePath ? `<div class="item"><span class="k">Live-action queue</span> ${esc(manualApproval.liveActionQueuePath)}</div>` : ''}
+    ${manualApproval.liveActionQueueUpdatedAt ? `<div class="item"><span class="k">Live-action queue updated</span> ${esc(shortDate(manualApproval.liveActionQueueUpdatedAt) || manualApproval.liveActionQueueUpdatedAt)}</div>` : ''}
+    ${manualApproval.davidSendNowPath ? `<div class="item"><span class="k">David send-now card</span> ${esc(manualApproval.davidSendNowPath)}</div>` : ''}
+    ${manualApproval.davidSendNowUpdatedAt ? `<div class="item"><span class="k">David send-now updated</span> ${esc(shortDate(manualApproval.davidSendNowUpdatedAt) || manualApproval.davidSendNowUpdatedAt)}</div>` : ''}
+    ${manualApproval.davidThreadUrl ? `<div class="item"><span class="k">David thread</span> <a href="${attr(manualApproval.davidThreadUrl)}" target="_blank" rel="noreferrer">Open LinkedIn thread</a></div>` : ''}
+    ${manualApproval.bestMoveText ? `<div class="item"><span class="k">Best move</span> ${esc(manualApproval.bestMoveText)}</div>` : ''}
+    ${manualApproval.why ? `<div class="item"><span class="k">Why now</span> ${esc(manualApproval.why)}</div>` : ''}
+    ${manualApproval.gateCheckCommand ? `<div class="item"><span class="k">Approval gate check</span><br><code>${esc(manualApproval.gateCheckCommand)}</code> <button class="copy-btn" data-copy-text="${attr(manualApproval.gateCheckCommand)}" type="button">Copy</button></div>` : ''}
+    ${manualApproval.davidPrepCommand ? `<div class="item"><span class="k">David prep helper</span><br><code>${esc(manualApproval.davidPrepCommand)}</code> <button class="copy-btn" data-copy-text="${attr(manualApproval.davidPrepCommand)}" type="button">Copy</button></div>` : ''}
+    ${manualApproval.davidPrepLauncherPath ? `<div class="item"><span class="k">David prep launcher</span> ${esc(manualApproval.davidPrepLauncherPath)}</div>` : ''}
+    ${manualApproval.davidPrepDryRunCommand ? `<div class="item"><span class="k">David prep dry-run</span><br><code>${esc(manualApproval.davidPrepDryRunCommand)}</code> <button class="copy-btn" data-copy-text="${attr(manualApproval.davidPrepDryRunCommand)}" type="button">Copy</button></div>` : ''}
+    ${manualApproval.davidThreadShortcutPath ? `<div class="item"><span class="k">David thread shortcut</span> ${esc(manualApproval.davidThreadShortcutPath)}</div>` : ''}
+    ${manualApproval.bookingLinkCommand ? `<div class="item"><span class="k">If booking link is ready</span><br><code>${esc(manualApproval.bookingLinkCommand)}</code> <button class="copy-btn" data-copy-text="${attr(manualApproval.bookingLinkCommand)}" type="button">Copy</button></div>` : ''}
+    ${manualApproval.bookingLinkLauncherPath ? `<div class="item"><span class="k">Booking link launcher</span> ${esc(manualApproval.bookingLinkLauncherPath)}</div>` : ''}
+    ${manualApproval.pasteText ? `<div class="item"><span class="k">Paste-ready reply</span><br><code>${esc(manualApproval.pasteText)}</code> <button class="copy-btn" data-copy-text="${attr(manualApproval.pasteText)}" type="button">Copy</button></div>` : ''}
+    ${manualFallbacks ? `<div class="item"><span class="k">Fallback options</span></div>${manualFallbacks}` : ''}
+    ${manualApproval.boundary ? `<div class="item"><span class="k">Approval boundary</span> ${esc(manualApproval.boundary)}</div>` : ''}` : ''}
+    ${wave2 ? `<div class="item"><span class="k">Wave 2 prep</span></div>
+    <div class="item"><span class="k">Status</span> ${esc(wave2.status || 'unknown')}</div>
+    <div class="item"><span class="k">Ready rows</span> ${esc(wave2.readyRows || '0')} / ${esc(wave2.totalRows || '0')}</div>
+    <div class="item"><span class="k">Blocked rows</span> ${esc(wave2.blockedRows || '0')}</div>
+    ${wave2.fillableBlockedRows ? `<div class="item"><span class="k">Fillable blocked rows</span> ${esc(wave2.fillableBlockedRows)}</div>` : ''}
+    ${wave2.nextFiveMinuteCurrentBlocker ? `<div class="item"><span class="k">5-minute blocker${wave2.nextFiveMinutePacketDrifted ? ' (live status)' : ''}</span> ${esc(wave2.nextFiveMinuteCurrentBlocker)}</div>` : ''}
+    ${wave2.nextFiveMinutePacketDrifted && wave2.nextFiveMinutePacketCurrentBlocker ? `<div class="item"><span class="k">Stale packet blocker</span> ${esc(wave2.nextFiveMinutePacketCurrentBlocker)}</div>` : ''}
+    ${wave2.nextFiveMinuteHardGate ? `<div class="item"><span class="k">5-minute hard gate</span> ${esc(wave2.nextFiveMinuteHardGate)}</div>` : ''}
+    ${wave2.apolloIdsComplete ? `<div class="item"><span class="k">Apollo IDs</span> ${esc(wave2.apolloIdsComplete)}</div>` : ''}
+    ${wave2.linkedinUrlsComplete ? `<div class="item"><span class="k">LinkedIn URLs</span> ${esc(wave2.linkedinUrlsComplete)}</div>` : ''}
+    ${(wave2.fillableRowsMissingApolloIds || wave2.rowsMissingApolloIds) ? `<div class="item"><span class="k">Missing Apollo IDs (fillable)</span> ${esc(wave2.fillableRowsMissingApolloIds || wave2.rowsMissingApolloIds)}</div>` : ''}
+    ${wave2.rowsMissingLinkedinUrls ? `<div class="item"><span class="k">Missing LinkedIn URLs</span> ${esc(wave2.rowsMissingLinkedinUrls)}</div>` : ''}
+    ${wave2.rowsToHoldOrReplace ? `<div class="item"><span class="k">Hold or replace</span> ${esc(wave2.rowsToHoldOrReplace)}</div>` : ''}
+    ${wave2.operatorNotePath ? `<div class="item"><span class="k">Wave 2 operator note</span> ${esc(wave2.operatorNotePath)}</div>` : ''}
+    ${wave2.authBlocked ? `<div class="item"><span class="k">Apollo auth</span> login required in the current profile</div>` : ''}
+    ${wave2.loginUnblockPath ? `<div class="item"><span class="k">Apollo login unblock</span> ${esc(wave2.loginUnblockPath)}</div>` : ''}
+    ${wave2.loginApplyCommand ? `<div class="item"><span class="k">Apply IDs after login</span><br><code>${esc(wave2.loginApplyCommand)}</code> <button class="copy-btn" data-copy-text="${attr(wave2.loginApplyCommand)}" type="button">Copy</button></div>` : ''}
+    ${wave2.loginVerifyCommand ? `<div class="item"><span class="k">Verify after login fill</span><br><code>${esc(wave2.loginVerifyCommand)}</code> <button class="copy-btn" data-copy-text="${attr(wave2.loginVerifyCommand)}" type="button">Copy</button></div>` : ''}
+    ${wave2.priorityFillSessionPath ? `<div class="item"><span class="k">Priority fill session</span> ${esc(wave2.priorityFillSessionPath)}</div>` : ''}
+    ${wave2.nextFiveMinutePacketPath ? `<div class="item"><span class="k">5-minute packet</span> ${esc(wave2.nextFiveMinutePacketPath)}</div>` : ''}
+    ${wave2.fillSessionOnePagerPath ? `<div class="item"><span class="k">Fill one-pager</span> ${esc(wave2.fillSessionOnePagerPath)}</div>` : ''}
+    ${wave2.minimumFillPassPath ? `<div class="item"><span class="k">Minimum fill pass</span> ${esc(wave2.minimumFillPassPath)}</div>` : ''}
+    ${wave2.fillSessionPacketPath ? `<div class="item"><span class="k">Fill session packet</span> ${esc(wave2.fillSessionPacketPath)}</div>` : ''}
+    ${wave2.fillGuidePath ? `<div class="item"><span class="k">Fill guide</span> ${esc(wave2.fillGuidePath)}</div>` : ''}
+    ${wave2.lookupSheetPath ? `<div class="item"><span class="k">Lookup sheet</span> ${esc(wave2.lookupSheetPath)}</div>` : ''}
+    ${wave2.lookupCsvPath ? `<div class="item"><span class="k">Lookup CSV</span> ${esc(wave2.lookupCsvPath)}</div>` : ''}
+    ${wave2.nextStep ? `<div class="item"><span class="k">Next step</span> ${esc(wave2.nextStep)}</div>` : ''}
+    ${wave2.nextFiveMinuteFillCommand ? `<div class="item"><span class="k">5-minute fill command</span><br><code>${esc(wave2.nextFiveMinuteFillCommand)}</code> <button class="copy-btn" data-copy-text="${attr(wave2.nextFiveMinuteFillCommand)}" type="button">Copy</button></div>` : ''}
+    ${wave2.nextFiveMinuteVerifyCommand ? `<div class="item"><span class="k">5-minute verify command</span><br><code>${esc(wave2.nextFiveMinuteVerifyCommand)}</code> <button class="copy-btn" data-copy-text="${attr(wave2.nextFiveMinuteVerifyCommand)}" type="button">Copy</button></div>` : ''}
+    ${wave2NextSteps ? `<div class="item"><span class="k">${esc(wave2NextStepsLabel)}</span></div>${wave2NextSteps}` : ''}
+    ${wave2.loginNextStep ? `<div class="item"><span class="k">If still logged out</span> ${esc(wave2.loginNextStep)}</div>` : ''}
+    ${wave2.operatorAfterFillText ? `<div class="item"><span class="k">After fill</span> ${esc(wave2.operatorAfterFillText)}</div>` : ''}
+    ${wave2OperatorRows ? `<div class="item"><span class="k">Wave 2 row recap</span></div>${wave2OperatorRows}` : ''}
+    ${wave2LookupRows ? `<div class="item"><span class="k">Apollo lookup next</span></div>${wave2LookupRows}` : ''}
+    ${wave2Rows || '<div class="item muted">No blocked Wave 2 rows parsed.</div>'}` : ''}
+    ${commands ? `<div class="item"><span class="k">Next commands</span></div>${commands}` : ''}
+    ${safeArray(snapshot.armCheckSteps).length ? `<div class="item"><span class="k">Arm unblock</span></div>${safeArray(snapshot.armCheckSteps).map((step) => `<div class="item">${esc(step)}</div>`).join('')}` : ''}
+  </div>`;
+}
 function cardHtml(c) {
   const persona = c.firstContact ? `${esc(c.firstContact.name)} <span class="muted">(${esc(c.firstContact.persona_role || c.firstContact.title || '')})</span>` : '<span class="muted">no contacts yet</span>';
+  const relationship = [
+    c.knownAccount ? `<span class="tag good">known account</span>` : '',
+    c.warmIntroLevel && c.warmIntroLevel !== 'cold' ? `<span class="tag">${esc(c.warmIntroLevel)} warm path</span>` : '',
+    ...safeArray(c.relationshipBadges).map((label) => `<span class="tag">${esc(label)}</span>`),
+  ].join('');
   return `<div class="card ${c.color}" onclick="location.hash='#/account/${c.id}'">
     <div class="card-top">
       ${pill(c.score)}
@@ -178,6 +321,7 @@ function cardHtml(c) {
     </div>
     <div class="reason">${esc(c.reason)}</div>
     <div class="why-now">${esc(c.whyNow || 'Needs research')}</div>
+    ${relationship ? `<div class="card-meta">${relationship}</div>` : ''}
     <div class="card-meta">
       <span>PagerDuty: ${yn(c.pagerduty_customer)}</span>
       <span>Customer: ${yn(c.rootly_customer)}</span>
@@ -192,6 +336,9 @@ function cardHtml(c) {
 function workQueueRow(c, i) {
   const who = c.firstContact ? `${esc(c.firstContact.name)}<br><span class="muted">${esc(c.firstContact.title || c.firstContact.persona_role || '')}</span>` : '<span class="muted">map contact</span>';
   const verify = c.needsVerification ? badge('verify', 'yellow') : badge('trusted enough', 'green');
+  const relation = c.knownAccount
+    ? `${c.warmIntroLevel && c.warmIntroLevel !== 'cold' ? esc(c.warmIntroLevel) + ' warm path' : 'known account'}`
+    : 'new account';
   return `<tr class="clickable" onclick="location.hash='#/account/${c.id}'">
     <td>${i + 1}</td>
     <td>${pill(c.score)}</td>
@@ -199,7 +346,7 @@ function workQueueRow(c, i) {
     <td>${who}</td>
     <td>${esc(c.whyNow || 'Needs research')}</td>
     <td>${esc(c.next_action || '')}</td>
-    <td>${verify}<br>${c.gapCount ? `<span class="muted">${c.gapCount} gaps</span>` : '<span class="muted">no gaps</span>'}</td>
+    <td>${verify}<br><span class="muted">${relation}</span><br>${c.gapCount ? `<span class="muted">${c.gapCount} gaps</span>` : '<span class="muted">no gaps</span>'}</td>
     <td>${exportChips(c)}</td>
   </tr>`;
 }
@@ -210,6 +357,7 @@ async function renderHome() {
   const sig = d.freshSignals.map((x) => `<div class="item"><span class="k">${esc(x.account_name)}</span> — ${esc(x.label)}</div>`).join('') || '<div class="item muted">No signals yet</div>';
   const miss = d.missing.map((x) => `<div class="item"><span class="k">${esc(x.account_name)}</span> — ${esc(x.label)}</div>`).join('') || '<div class="item muted">Nothing missing</div>';
   const acts = d.nextActions.map((t) => `<div class="item">${esc(t.account_name || '')}: ${esc(t.title)}</div>`).join('') || '<div class="item muted">No open tasks</div>';
+  const rootlyOperator = rootlyOperatorHtml(d.rootlyOperator);
   view.innerHTML = `
     <div class="tiles">
       ${tile(s.total, 'Target accounts')}
@@ -220,11 +368,15 @@ async function renderHome() {
     </div>
     <div class="toolbar" style="margin-top:16px">
       <button class="btn primary" onclick="researchAll()">Run research (all)</button>
+      <button class="btn" onclick="refreshRelationshipWorkspace()">Refresh relationship intel</button>
       <button class="btn" onclick="rescoreAll()">Recompute scores</button>
-      <button class="btn" onclick="triggerImport('accounts')">Import accounts CSV</button>
+      <button class="btn" onclick="triggerImport('accounts')">↑ Import / add</button>
       <span class="spacer"></span>
       <a class="btn" href="#/accounts">All accounts →</a>
     </div>
+    <section class="rootly-operator-strip">
+      ${rootlyOperator}
+    </section>
     <h2>Daily work queue</h2>
     <table class="queue"><thead><tr><th>#</th><th>Score</th><th>Account</th><th>Person</th><th>Why now</th><th>Next action</th><th>Trust</th><th>Export</th></tr></thead>
       <tbody>${queue.map(workQueueRow).join('') || '<tr><td colspan="8" class="empty">No callable accounts yet. Run research or import contacts.</td></tr>'}</tbody></table>
@@ -268,11 +420,10 @@ async function renderAccounts() {
       <label class="btn"><input type="checkbox" id="f-pd" ${acctFilter.pagerduty ? 'checked' : ''}/> PagerDuty</label>
       <label class="btn"><input type="checkbox" id="f-sp" ${acctFilter.hasStatusPage ? 'checked' : ''}/> Status page</label>
       <button class="btn primary" onclick="applyFilters()">Filter</button>
-      <button class="btn" onclick="acctFilter={};render()">Clear</button>
+      <button class="btn ghost" onclick="clearAcctFilter()">Clear</button>
       <span class="spacer"></span>
-      <button class="btn" onclick="triggerImport('accounts')">Import accounts</button>
-      <button class="btn" onclick="triggerImport('contacts')">Import contacts</button>
-      <button class="btn" onclick="addAccount()">+ Add account</button>
+      <button class="btn" onclick="triggerImport('accounts')">↑ Import / add</button>
+      <button class="btn" onclick="refreshRelationshipWorkspace()">Refresh relationship intel</button>
       <button class="btn primary" onclick="researchAll()">Research all</button>
     </div>
     <table><thead><tr><th>Score</th><th>Account</th><th>Priority</th><th>Status</th><th>PD</th><th>Customer</th><th>Incident stack</th><th>First contact</th><th>Next action / export</th></tr></thead>
@@ -463,6 +614,7 @@ async function renderAccount(id) {
           ${techStackPanelHtml(d, accountBrief, a)}
           ${signalPanelHtml(signalList, accountBrief)}
         </div>
+        ${relationshipIntelHtml(d.relationshipIntel)}
 
         <div class="workspace-grid">
           <div class="section call-focus"><h3>Live Call Panel</h3>
@@ -749,6 +901,75 @@ function accountDetailsHtml(account, d, brief) {
       ${sources ? `<div class="detail-row source-detail"><span>Sources</span><strong>${sources}</strong></div>` : ''}
     </div>
   </section>`;
+}
+function relationshipIntelHtml(intel) {
+  if (!intel) return '';
+  const paths = safeArray(intel.warmIntroOpportunities).slice(0, 5);
+  const history = safeArray(intel.history).slice(0, 5);
+  const files = safeArray(intel.files).slice(0, 5);
+  const signals = safeArray(intel.buyingSignals).slice(0, 5);
+  const champions = safeArray(intel.knownChampions).slice(0, 4);
+  const activity = safeArray(intel.recentActivity).slice(0, 5);
+  const adjacent = safeArray(intel.adjacentAccounts).slice(0, 4);
+  const pathRows = paths.map((x) => `<div class="relation-row">
+    <b>${esc(x.person || x.company || 'Warm path')}</b>
+    <span>${esc([x.type, x.title, x.company].filter(Boolean).join(' · '))}</span>
+    <small>${esc(x.why || '')}</small>
+  </div>`).join('') || '<div class="empty compact">No warm intro path found yet.</div>';
+  const historyRows = history.map((x) => `<li><b>${esc(x.label || x.kind)}</b>${x.detail ? ` <span>${esc(x.detail)}</span>` : ''}</li>`).join('') || '<li>No prior conversation history found yet.</li>';
+  const fileRows = files.map((x) => `<li><b>${esc(x.label || x.title || 'File')}</b><span>${esc(x.path || '')}</span></li>`).join('') || '<li>No local files matched this account yet.</li>';
+  const signalRows = signals.map((x) => `<span class="chip ${signalTone(x.label, x)}">${esc(x.label || x.kind)}</span>`).join('') || chipHtml('No buying signals yet', 'warn');
+  const championRows = champions.map((x) => `<div class="relation-row">
+    <b>${esc(x.contactName || x.label || 'Champion')}</b>
+    <span>${esc(x.contactTitle || '')}</span>
+    <small>${esc([x.detail, x.reach, x.source].filter(Boolean).join(' · '))}</small>
+  </div>`).join('') || '<div class="empty compact">No known champions surfaced yet.</div>';
+  const activityRows = activity.map((x) => `<li><b>${esc(x.title || x.label || x.kind)}</b>${x.detail ? ` <span>${esc(x.detail)}</span>` : ''}</li>`).join('') || '<li>No saved activity yet.</li>';
+  const adjacentRows = adjacent.map((x) => `<div class="relation-row">
+    <b>${esc(x.name || x.company || 'Adjacent account')}</b>
+    <span>${esc(x.reason || x.company || '')}</span>
+    <small>${esc(x.domain || '')}</small>
+  </div>`).join('') || '<div class="empty compact">No adjacent-company pattern surfaced yet.</div>';
+  return `<div class="section relationship-intel">
+    <div class="section-head compact-head">
+      <div>
+        <h3>Relationship Intel</h3>
+        <div class="muted">${intel.knownAccount ? 'Known account' : 'No known relationship yet'} · ${esc(intel.warmIntroLevel || 'cold')} path · ${normalizedScore(intel.relationshipScore)} score</div>
+      </div>
+      ${pill(intel.relationshipScore)}
+    </div>
+    <div class="relationship-grid">
+      <div>
+        <h4>Warm intro paths</h4>
+        ${pathRows}
+      </div>
+      <div>
+        <h4>Known champions</h4>
+        ${championRows}
+      </div>
+      <div>
+        <h4>Past relationship history</h4>
+        <ul>${historyRows}</ul>
+      </div>
+      <div>
+        <h4>Relevant files</h4>
+        <ul>${fileRows}</ul>
+      </div>
+      <div>
+        <h4>Recent activity</h4>
+        <ul>${activityRows}</ul>
+      </div>
+      <div>
+        <h4>Adjacent companies</h4>
+        ${adjacentRows}
+      </div>
+      <div>
+        <h4>Buying signals</h4>
+        <div class="chip-row">${signalRows}</div>
+      </div>
+    </div>
+    <div class="relation-next"><span>Suggested next action</span><b>${esc(intel.suggestedNextAction || 'Research the account and find a buyer.')}</b></div>
+  </div>`;
 }
 function hasSignalKind(signals, kind) {
   return safeArray(signals).some((s) => s.kind === kind);
@@ -2537,6 +2758,18 @@ async function refreshAccountResearch(id, { autoReason = '' } = {}) {
 }
 window.runResearch = async (id) => refreshAccountResearch(id);
 window.researchAll = async () => { busy(true); try { const r = await api('/research-all', 'POST', {}); toast(`Researched ${r.count} accounts`); render(); } catch (e) { toast(e.message, true); } busy(false); };
+window.refreshRelationshipWorkspace = async () => {
+  busy(true);
+  try {
+    const artifacts = await api('/import-relationship-workspace', 'POST', {});
+    const network = await api('/relationship-network/refresh', 'POST', {});
+    toast(`Relationship intel refreshed: ${artifacts.accounts} accounts, ${network.stats.introPaths} intro paths`);
+    render();
+  } catch (e) {
+    toast(e.message, true);
+  }
+  busy(false);
+};
 window.rescoreAll = async () => { await api('/rescore-all', 'POST', {}); toast('Scores recomputed'); render(); };
 window.approve = async (id) => { await api(`/accounts/${id}/approve`, 'POST'); toast('Approved for sequencing'); render(); };
 window.setStatus = async (id, status) => { await api(`/accounts/${id}/status`, 'POST', { status }); toast('Status updated'); };
@@ -2610,21 +2843,117 @@ window.addContact = async (id) => {
   if (!body.name && !body.email) return toast('name or email required', true);
   await api(`/accounts/${id}/contacts`, 'POST', body); toast('Contact added'); render();
 };
-window.addAccount = async () => {
-  const name = prompt('Company name?'); if (!name) return;
-  const website = prompt('Website / domain? (optional)') || '';
-  await api('/accounts', 'POST', { name, website }); toast('Account added'); render();
-};
+window.addAccount = () => openImportModal('single');
+window.clearAcctFilter = () => { acctFilter = {}; render(); };
 
-// CSV import via hidden file input
+// ---------- modal system ----------
+function openModal(html) {
+  const root = document.getElementById('modal-root');
+  if (!root) return null;
+  root.innerHTML = `<div class="modal-overlay" data-modal-overlay><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  const overlay = root.querySelector('[data-modal-overlay]');
+  const close = () => { root.innerHTML = ''; document.removeEventListener('keydown', onKey); window._closeModal = null; };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
+  root.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', close));
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  window._closeModal = close;
+  return { close };
+}
+function closeModal() { if (window._closeModal) window._closeModal(); }
+
+const ICON_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>';
+
+// ---------- import / add modal ----------
 let importType = 'accounts';
-window.triggerImport = (type) => { importType = type; fileInput.click(); };
+window.triggerImport = (type) => openImportModal(type || 'accounts');
+
+function openImportModal(type = 'accounts') {
+  importType = type === 'single' ? 'accounts' : type;
+  const initial = type;
+  const tab = (t, label) => `<button class="modal-tab${t === initial ? ' active' : ''}" data-imp-tab="${t}">${label}</button>`;
+  openModal(`
+    <div class="modal-head">
+      <div><h3>Import &amp; add</h3><p class="modal-sub">Bring accounts and contacts into OpenAgenticOS — drop a CSV, paste rows, or add one by hand.</p></div>
+      <button class="modal-x" data-modal-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-tabs">
+      ${tab('accounts', 'Accounts CSV')}
+      ${tab('contacts', 'Contacts CSV')}
+      ${tab('single', 'Add one account')}
+    </div>
+    <div id="imp-body" class="modal-body"></div>
+  `);
+  let active = initial;
+  const setTab = (t) => { active = t; importType = t === 'single' ? 'accounts' : t; document.querySelectorAll('[data-imp-tab]').forEach((x) => x.classList.toggle('active', x.dataset.impTab === t)); renderImportBody(t); };
+  document.querySelectorAll('[data-imp-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.impTab)));
+  renderImportBody(initial);
+}
+
+function renderImportBody(tab) {
+  const body = document.getElementById('imp-body');
+  if (!body) return;
+  if (tab === 'single') {
+    body.innerHTML = `
+      <form class="modal-form" id="imp-single">
+        <label>Account name<input name="acctname" required placeholder="Acme Corp" autocomplete="off" autofocus></label>
+        <label>Website / domain <span class="opt">optional</span><input name="website" placeholder="acme.com" autocomplete="off"></label>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-modal-close>Cancel</button><button type="submit" class="btn primary">Add account</button></div>
+      </form>`;
+    body.querySelector('#imp-single').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const name = f.acctname.value.trim();
+      if (!name) return toast('Account name is required', true);
+      try { await api('/accounts', 'POST', { name, website: f.website.value.trim() }); toast('Account added'); closeModal(); render(); }
+      catch (err) { toast(err.message, true); }
+    });
+    setTimeout(() => { const i = body.querySelector('input[name=acctname]'); if (i) i.focus(); }, 30);
+    return;
+  }
+  const label = tab === 'contacts' ? 'contacts' : 'accounts';
+  const cols = tab === 'contacts' ? 'name, email, title, phone, linkedin, account' : 'name, website, phone, persona, …';
+  body.innerHTML = `
+    <div class="dropzone" id="imp-drop">
+      <div class="dz-ico">${ICON_UPLOAD}</div>
+      <div class="dz-title">Drop a ${label} CSV here</div>
+      <div class="dz-sub">or <button type="button" class="link-btn" id="imp-browse">browse your files</button></div>
+      <div class="dz-cols">columns: <code>${esc(cols)}</code></div>
+    </div>
+    <div class="dz-or"><span>or paste CSV</span></div>
+    <textarea id="imp-paste" class="modal-paste" placeholder="${esc(cols)}" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" data-modal-close>Cancel</button>
+      <button type="button" class="btn primary" id="imp-paste-go">Import pasted CSV</button>
+    </div>`;
+  const drop = body.querySelector('#imp-drop');
+  body.querySelector('#imp-browse').addEventListener('click', () => fileInput.click());
+  body.querySelector('#imp-paste-go').addEventListener('click', () => {
+    const t = body.querySelector('#imp-paste').value.trim();
+    if (t) doImport(t, 'pasted.csv'); else toast('Paste some CSV rows first', true);
+  });
+  ['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  drop.addEventListener('dragleave', (e) => { e.preventDefault(); drop.classList.remove('over'); });
+  drop.addEventListener('drop', async (e) => {
+    e.preventDefault(); drop.classList.remove('over');
+    const file = e.dataTransfer.files[0];
+    if (file) doImport(await file.text(), file.name);
+  });
+}
+
+async function doImport(csv, source) {
+  try {
+    const r = await api('/import', 'POST', { csv, type: importType, source });
+    toast(`Imported — ${r.added || 0} added · ${r.updated || 0} updated${r.contacts ? ' · ' + r.contacts + ' contacts' : ''}`);
+    closeModal();
+    render();
+  } catch (e) { toast(e.message, true); }
+}
+
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files[0]; if (!file) return;
-  const csv = await file.text();
-  try { const r = await api('/import', 'POST', { csv, type: importType, source: file.name });
-    toast(`Imported: ${JSON.stringify(r).slice(0, 120)}`); render();
-  } catch (e) { toast(e.message, true); }
+  await doImport(await file.text(), file.name);
   fileInput.value = '';
 });
 
