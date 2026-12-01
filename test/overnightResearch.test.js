@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { SCHEMA } from '../src/schema.js';
 import { createNightResearchEngine, researchSha256 } from '../src/overnightResearch.js';
 import { buildExtractionRequest, validateExtraction, proposeAssignments } from '../src/research/overnightEvidence.js';
+import { createRemoteResearchInference } from '../src/research/remoteInference.js';
 
 const textHash = text => createHash('sha256').update(text).digest('hex');
 function harness(overrides = {}) {
@@ -49,6 +50,52 @@ function makeReceipt(request, source, findings) {
     external_actions_performed: 0, provider_mutations_performed: 0, spend_usd: 0,
     started_at: '2026-09-10T04:00:00.000Z', completed_at: '2026-09-10T04:00:00.000Z' };
 }
+
+test('native research engine validates a durable remote receipt and publishes the exact source-bound result', async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'research-remote-engine-'));
+  const h = harness();
+  try {
+    h.add();
+    const infer = createRemoteResearchInference({ directory, clock: () => '2026-09-10T04:00:00.000Z', transport: async messages => {
+      h.calls.infer++;
+      const payload = JSON.parse(messages[1].content);
+      return { state: 'completed', response_id: 'resp_native_engine_test_12345', response_model: 'gpt-5.6-sol',
+        quota_usage: { input_tokens: 100, output_tokens: 12, total_tokens: 112 }, result: JSON.stringify({ selected_ids: [payload.candidates[0].id] }) };
+    } });
+    const engine = createNightResearchEngine({ ...h.deps, buildExtractionRequest, validateExtraction, proposeAssignments,
+      executeRemoteResearchInference: infer,
+      readInferenceReceipt: key => JSON.parse(fs.readFileSync(path.join(directory, textHash(JSON.stringify(key)) + '.json'), 'utf8')) });
+    const result = await engine.runNightResearchCycle();
+    assert.equal(result.state, 'completed'); assert.equal(h.calls.infer, 1); assert.equal(h.published.length, 1);
+    const published = h.published[0];
+    assert.equal(published.inference_receipt.response_id, 'resp_native_engine_test_12345');
+    assert.equal(published.inference_receipt.model_digest, null);
+    assert.equal(published.findings[0].quote, h.source.text);
+    assert.equal((await engine.runNightResearchCycle()).state, 'paced'); assert.equal(h.calls.infer, 1);
+  } finally { h.close(); fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('remote unknown outcome never enters local lost-inference reconciliation, even after restart or missing receipt', async () => {
+  const h = harness(); let lostCalls = 0;
+  try {
+    h.add();
+    const deps = { ...h.deps, buildExtractionRequest,
+      executeRemoteResearchInference: async request => {
+        h.calls.infer++;
+        const receipt = { state: 'unknown', transport: 'hermes_codex_remote', provider: 'openai-codex',
+          job_id: request.routing_job.id, idempotency_key: request.idempotency_key };
+        h.receipts.set(request.idempotency_key, receipt); return receipt;
+      }, reconcileLostInference: async () => { lostCalls++; return { state: 'lost', receipt: { state: 'lost' } }; } };
+    const first = await createNightResearchEngine(deps).runNightResearchCycle();
+    assert.equal(first.state, 'held');
+    h.setTime('2026-09-11T04:00:00.000Z');
+    const second = await createNightResearchEngine(deps).runNightResearchCycle();
+    assert.equal(second.state, 'held'); assert.equal(second.reason, 'unknown_inference_outcome');
+    h.receipts.clear();
+    const third = await createNightResearchEngine(deps).runNightResearchCycle();
+    assert.equal(third.state, 'held'); assert.equal(lostCalls, 0); assert.equal(h.calls.infer, 1);
+  } finally { h.close(); }
+});
 
 function addDomainSources(h, accountId, domains, { company = 'Acme', status = 'inserted', linked = true } = {}) {
   h.db.exec('CREATE TABLE IF NOT EXISTS gtm_source_records(id TEXT PRIMARY KEY,account_id INTEGER,contact_id INTEGER,record_type TEXT,status TEXT,hold_reason TEXT,record_json TEXT,source_ref TEXT)');
@@ -177,7 +224,7 @@ test('source-site fallback rejects single, conflicting, unsafe, wrong-company, h
   }
 });
 
-test('source-domain fallback never overrides existing native sites or reopens attempted work', () => {
+test('source-domain fallback preserves attempted history and admits changed input as a new revision', () => {
   const h = harness();
   try {
     const native = h.add('Acme', 'existing.com'), website = h.add('Acme', '', { website: 'https://existing.com/' });
@@ -189,11 +236,14 @@ test('source-domain fallback never overrides existing native sites or reopens at
     for (const id of [native, website]) assert.equal(h.engine.getNightResearchJob(`night-research-account-${id}`).domain, 'existing.com');
     assert.equal(h.engine.getNightResearchJob(`night-research-account-${malformed}`).state, 'held');
     const prior = h.engine.getNightResearchJob(`night-research-account-${attempted}`);
-    assert.equal(prior.state, 'held'); assert.equal(prior.hold_reason, 'prior_fetch_hold'); assert.equal(prior.domain, null); assert.equal(prior.refresh_needed, true);
+    assert.equal(prior.state, 'held'); assert.equal(prior.hold_reason, 'prior_fetch_hold'); assert.equal(prior.domain, null); assert.equal(prior.current, 0);
+    const current = h.engine.listNightResearchJobs({ limit: 20 }).rows.find(row => row.account_id === attempted);
+    assert.equal(current.state, 'queued'); assert.equal(current.domain, 'acme.com'); assert.equal(current.revision, 2);
+    assert.equal(current.supersedes_job_id, prior.id); assert.equal(current.refresh_needed, false);
   } finally { h.close(); }
 });
 
-test('public-fetch holds retain bounded HTTP, size and domain codes without untrusted payloads', async () => {
+test('public-fetch failures retain bounded codes while safe technical failures wait for retry', async () => {
   for (const [error, expected] of [
     [{ code: 'public_http_403', http_status: 403, error: 'Forbidden body must not be persisted', url: 'https://acme.com/?token=do-not-log' }, 'public_http_403'],
     [{ code: 'public_body_too_large', error: 'Public page exceeds byte limit' }, 'public_body_too_large'],
@@ -203,7 +253,7 @@ test('public-fetch holds retain bounded HTTP, size and domain codes without untr
     const h = harness({ collectPublicEvidence: async () => ({ state: 'held', sources: [], reason: 'No usable first-party public evidence', errors: [error] }) });
     try {
       const id = h.add(); const outcome = await h.engine.runNightResearchCycle();
-      assert.equal(outcome.state, 'held'); assert.equal(outcome.reason, `public_evidence_unavailable:${expected}`);
+      assert.equal(outcome.state, ['public_http_403', 'public_body_too_large'].includes(expected) ? 'retry_wait' : 'held'); assert.equal(outcome.reason, `public_evidence_unavailable:${expected}`);
       const job = h.engine.getNightResearchJob(`night-research-account-${id}`);
       assert.equal(job.hold_reason, outcome.reason); assert.equal(job.attempts_history[0].reason, outcome.reason);
       assert.doesNotMatch(JSON.stringify(job.attempts_history), /do-not-log|Forbidden body/);
@@ -212,15 +262,20 @@ test('public-fetch holds retain bounded HTTP, size and domain codes without untr
   }
 });
 
-test('bounded public-fetch retry exhaustion preserves its actionable cause and cannot reopen on reconciliation', async () => {
+test('public-fetch fast retry exhaustion enters a paced cooldown without losing its cause', async () => {
   const h = harness({ collectPublicEvidence: async () => ({ state: 'held', sources: [], errors: [{ code: 'public_http_429', http_status: 429 }] }) });
   try {
     const id = h.add();
     for (const time of ['2026-09-10T04:00:00Z', '2026-09-10T04:02:00Z', '2026-09-10T04:07:00Z', '2026-09-10T04:22:00Z']) { h.setTime(time); await h.engine.runNightResearchCycle(); }
     const job = h.engine.getNightResearchJob(`night-research-account-${id}`);
-    assert.equal(job.state, 'held'); assert.equal(job.attempts, 4); assert.match(job.hold_reason, /retry_limit_reached.*public_http_429/);
+    assert.equal(job.state, 'retry_wait'); assert.equal(job.attempts, 4); assert.match(job.hold_reason, /public_http_429/);
+    assert.equal(job.next_attempt_at, '2026-09-10T05:22:00.000Z');
     assert.equal(job.attempts_history[3].reason, job.hold_reason);
-    h.engine.reconcileResearchQueue(); assert.equal(h.engine.getNightResearchJob(job.id).state, 'held'); assert.equal(h.calls.infer, 0);
+    h.engine.reconcileResearchQueue(); assert.equal(h.engine.getNightResearchJob(job.id).state, 'retry_wait'); assert.equal(h.calls.infer, 0);
+    h.setTime('2026-09-10T04:24:00Z'); assert.equal((await h.engine.runNightResearchCycle()).state, 'idle');
+    h.setTime(job.next_attempt_at); await h.engine.runNightResearchCycle();
+    assert.equal(h.engine.getNightResearchJob(job.id).attempts, 5);
+    assert.equal(h.engine.getNightResearchJob(job.id).next_attempt_at, '2026-09-10T11:22:00.000Z');
   } finally { h.close(); }
 });
 
@@ -312,7 +367,7 @@ test('actual candidate-selection request expands only selected evidence and reje
         } else assert.deepEqual(outcome.assignments, []);
         assert.equal(outcome.result.business_completion_confirmed, false); assert.equal(outcome.result.outreach_qualified, false);
       } else {
-        assert.equal(outcome.state, 'held'); assert.equal(outcome.reason, 'source_quote_validation_failed');
+        assert.equal(outcome.state, 'retry_wait'); assert.equal(outcome.reason, 'source_quote_validation_failed');
         assert.equal(h.published.length, 0); assert.equal(engine.getNightResearchSummary().jobs.completed, 0);
       }
       h.setTime('2026-09-10T04:03:00Z'); assert.equal((await engine.runNightResearchCycle()).state, 'idle');
@@ -321,7 +376,7 @@ test('actual candidate-selection request expands only selected evidence and reje
   }
 });
 
-test('new extraction format never reopens a prior strict free-quote validation hold', async () => {
+test('new extraction format preserves the cooldown for an invalid completed extraction', async () => {
   const h = harness({ validateExtraction });
   try {
     h.deps.executeLocalInference = async request => {
@@ -335,7 +390,7 @@ test('new extraction format never reopens a prior strict free-quote validation h
     const newEngine = createNightResearchEngine({ ...h.deps, buildExtractionRequest, validateExtraction, proposeAssignments });
     assert.equal((await newEngine.runNightResearchCycle()).state, 'idle');
     const job = newEngine.getNightResearchJob(first.job_id);
-    assert.equal(job.state, 'held'); assert.equal(job.attempts, 1); assert.equal(h.calls.infer, 1); assert.equal(h.calls.fetch, 1);
+    assert.equal(job.state, 'retry_wait'); assert.equal(job.attempts, 1); assert.equal(h.calls.infer, 1); assert.equal(h.calls.fetch, 1);
     assert.equal(job.result, null); assert.equal(h.published.length, 0);
   } finally { h.close(); }
 });
@@ -359,20 +414,21 @@ test('quote and inference hash negative controls cannot create a completed resul
         if (defect === 'hash') receipt.result_sha256 = 'incorrect';
         h.receipts.set(request.idempotency_key, receipt); return receipt; };
       h.add(); const engine = createNightResearchEngine(h.deps);
-      assert.equal((await engine.runNightResearchCycle()).state, 'held');
+      assert.equal((await engine.runNightResearchCycle()).state, defect === 'quote' ? 'retry_wait' : 'held');
       assert.equal(engine.getNightResearchSummary().jobs.completed, 0); assert.equal(h.published.length, 0);
     } finally { h.close(); }
   }
 });
 
-test('safe preflight failures retry with bounded backoff and distinct attempts, then hold', async () => {
+test('safe preflight failures preserve distinct attempts and transition into cooldown', async () => {
   const h = harness({ executeLocalInference: async () => ({ state: 'held', decision: { state: 'HELD' } }) });
   try {
     h.add();
     const starts = ['2026-09-10T04:00:00Z', '2026-09-10T04:02:00Z', '2026-09-10T04:07:00Z', '2026-09-10T04:22:00Z'];
-    for (let i = 0; i < starts.length; i++) { h.setTime(starts[i]); const result = await h.engine.runNightResearchCycle(); assert.equal(result.state, i === 3 ? 'held' : 'retry_wait'); }
+    for (let i = 0; i < starts.length; i++) { h.setTime(starts[i]); const result = await h.engine.runNightResearchCycle(); assert.equal(result.state, 'retry_wait'); }
     const job = h.engine.listNightResearchJobs().rows[0];
-    assert.equal(job.attempts, 4); assert.equal(job.hold_reason, 'transient_preflight_retry_limit_reached');
+    assert.equal(job.attempts, 4); assert.equal(job.hold_reason, 'no_qualified_local_route');
+    assert.equal(job.next_attempt_at, '2026-09-10T05:22:00.000Z');
     assert.equal(h.engine.getNightResearchJob(job.id).attempts_history.length, 4);
     assert.equal(h.published.length, 0);
   } finally { h.close(); }
@@ -423,15 +479,61 @@ test('publication failure retries the same completed artifact, never the model',
   } finally { h.close(); }
 });
 
-test('native updates cannot silently reopen completed research or equate legacy membership with ICP', async () => {
+test('native updates preserve completed research and queue a distinct revision without equating legacy membership with ICP', async () => {
   const h = harness();
   try {
     const id = h.add(); await h.engine.runNightResearchCycle();
+    const completed = h.engine.getNightResearchJob(`night-research-account-${id}`);
     h.db.prepare("UPDATE accounts SET notes='Rootly/PagerDuty target updated' WHERE id=?").run(id);
     assert.equal(h.engine.reconcileResearchQueue().updated, 1);
-    const row = h.engine.listNightResearchJobs().rows[0]; assert.equal(row.state, 'completed'); assert.equal(row.refresh_needed, true);
-    assert.match(h.engine.getNightResearchJob(row.id).result.icp_assessment, /legacy membership is not ICP proof/);
+    const row = h.engine.listNightResearchJobs().rows[0]; assert.equal(row.state, 'queued'); assert.equal(row.refresh_needed, false); assert.equal(row.revision, 2);
+    const historical = h.engine.getNightResearchJob(completed.id);
+    assert.equal(historical.state, 'completed'); assert.equal(historical.current, 0); assert.equal(historical.result_integrity_verified, true);
+    assert.match(historical.result.icp_assessment, /legacy membership is not ICP proof/);
     assert.equal(h.engine.getNightResearchSummary().owners.find(o => o.id === 'alex-newiger').morning_candidates, 0, 'a proposal without known people is not a person count');
+  } finally { h.close(); }
+});
+
+test('changed terminal input creates one forward-only revision and preserves the prior result', async () => {
+  const h = harness();
+  try {
+    const id = h.add();
+    h.db.prepare('INSERT INTO contacts(account_id,name,title,created_at,updated_at) VALUES(?,?,?,?,?)')
+      .run(id, 'Original Person', 'Data Engineer', '2026-09-09', '2026-09-09');
+    await h.engine.runNightResearchCycle();
+    const original = h.engine.getNightResearchJob(`night-research-account-${id}`);
+    assert.equal(original.state, 'completed');
+    assert.equal(original.result_integrity_verified, true);
+
+    h.db.prepare("UPDATE accounts SET notes='New source-backed workflow context' WHERE id=?").run(id);
+    h.db.prepare('INSERT INTO contacts(account_id,name,title,created_at,updated_at) VALUES(?,?,?,?,?)')
+      .run(id, 'New Person', 'Platform Lead', '2026-09-10', '2026-09-10');
+    const reconciliation = h.engine.reconcileResearchQueue();
+    assert.equal(reconciliation.revised, 1);
+
+    const rows = h.db.prepare('SELECT id,state,revision,current,supersedes_job_id,result_id,input_sha256,latest_input_sha256 FROM gtm_night_research_jobs WHERE account_id=? ORDER BY revision').all(id);
+    assert.equal(rows.length, 2);
+    assert.deepEqual(rows.map(row => row.revision), [1, 2]);
+    assert.equal(rows[0].id, original.id);
+    assert.equal(rows[0].state, 'completed');
+    assert.equal(rows[0].current, 0);
+    assert.equal(rows[0].result_id, original.result_id);
+    assert.equal(rows[1].state, 'queued');
+    assert.equal(rows[1].current, 1);
+    assert.equal(rows[1].supersedes_job_id, original.id);
+    assert.notEqual(rows[1].input_sha256, rows[0].input_sha256);
+    assert.equal(rows[1].input_sha256, rows[1].latest_input_sha256);
+    assert.equal(h.engine.listNightResearchJobs().total, 1, 'default queue view contains only the current revision');
+    assert.equal(h.engine.reconcileResearchQueue().unchanged, 1, 'unchanged polling cannot duplicate the revision');
+    assert.equal(h.db.prepare('SELECT count(*) n FROM gtm_night_research_jobs WHERE account_id=?').get(id).n, 2);
+
+    h.setTime('2026-09-10T04:02:00.000Z');
+    const refreshed = await h.engine.runNightResearchCycle();
+    assert.equal(refreshed.state, 'completed');
+    assert.equal(refreshed.job_id, rows[1].id);
+    assert.equal(h.db.prepare('SELECT count(*) n FROM gtm_night_research_results WHERE job_id IN (?,?)').get(rows[0].id, rows[1].id).n, 2);
+    assert.equal(h.engine.getNightResearchJob(rows[0].id).result_integrity_verified, true);
+    assert.equal(h.engine.getNightResearchJob(rows[1].id).result_integrity_verified, true);
   } finally { h.close(); }
 });
 
@@ -448,6 +550,24 @@ test('research ownership follows real role/context fit without assuming sender a
     const jobs = h.engine.listNightResearchJobs({ status: 'queued' }).rows;
     assert.deepEqual(jobs.map(j => j.owner_id), ['john-bacchi', 'alex-newiger', 'katherine-talent', 'scott-n']);
     assert.ok(jobs.every(j => j.owner_assignment_scope === 'research_coordination_not_sender_or_account_dispatch'));
+  } finally { h.close(); }
+});
+
+test('prep-layer specialist owner overrides the role/context keyword heuristic', () => {
+  const h = harness();
+  try {
+    // Account with an infrastructure-looking contact but a prep-layer Katherine assignment.
+    const id = h.add('Talent prep', 'talentprep.com');
+    h.db.prepare('UPDATE accounts SET notes=? WHERE id=?').run('Cloud infrastructure data movement', id);
+    h.db.prepare('INSERT INTO contacts(account_id,name,title,created_at,updated_at) VALUES(?,?,?,?,?)').run(id, 'Person 0', 'Staff Platform Engineer', '2026-09-09', '2026-09-09');
+    h.db.exec(`CREATE TABLE IF NOT EXISTS gtm_pipeline_jobs(id TEXT PRIMARY KEY, account_id INTEGER, owner_id TEXT, priority INTEGER, current INTEGER)`);
+    h.db.prepare('INSERT INTO gtm_pipeline_jobs(id,account_id,owner_id,priority,current) VALUES(?,?,?,?,?)').run('prep-k1', id, 'katherine-talent', 40, 1);
+    h.engine.reconcileResearchQueue();
+    assert.equal(h.engine.listNightResearchJobs({ status: 'queued' }).rows[0].owner_id, 'katherine-talent');
+    // Mixed specialists fall back to the heuristic rather than being guessed.
+    h.db.prepare('INSERT INTO gtm_pipeline_jobs(id,account_id,owner_id,priority,current) VALUES(?,?,?,?,?)').run('prep-s1', id, 'scott-n', 40, 1);
+    h.engine.reconcileResearchQueue();
+    assert.equal(h.engine.listNightResearchJobs({ status: 'queued' }).rows[0].owner_id, 'john-bacchi');
   } finally { h.close(); }
 });
 
@@ -493,6 +613,15 @@ test('actual engine outbox passes the existing GTM collector against an isolated
     assert.equal(collector.validateLocalResearchReceipt(JSON.parse(JSON.stringify(h.published[0])), directory), true);
     assert.equal(result.external_actions_performed, 0); assert.equal(result.provider_mutations_performed, 0); assert.equal(result.spend_usd, 0);
     assert.throws(() => collector.validateLocalResearchReceipt({ ...result, findings: [{ quote: 'unsupported' }] }, directory));
+
+    h.db.prepare("UPDATE accounts SET notes='New source-backed workflow context' WHERE id=?").run(result.account_id);
+    assert.equal(engine.reconcileResearchQueue().revised, 1);
+    h.setTime('2026-09-10T04:03:00Z');
+    const revised = (await engine.runNightResearchCycle()).result;
+    const revisedNative = revised.inference_receipt;
+    fs.writeFileSync(path.join(directory, `${textHash(JSON.stringify(revisedNative.idempotency_key))}.json`), JSON.stringify(revisedNative));
+    assert.match(revised.job_id, /^night-research-account-\d+-revision-2-[a-f0-9]{12}$/);
+    assert.equal(collector.validateLocalResearchReceipt(revised, directory), true, 'collector admits a bounded forward-only research revision');
   } finally { h.close(); fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
@@ -602,5 +731,123 @@ test('an already lost receipt found at restart releases the hold without any rec
     const cycle = await restarted.runNightResearchCycle();
     assert.equal(cycle.state, 'retry_wait'); assert.equal(cycle.reason, 'inference_outcome_lost_attempt_abandoned'); assert.equal(calls, 0);
     assert.equal(restarted.getNightResearchSummary().active_job_id, null);
+  } finally { h.close(); }
+});
+
+
+function convertToLegacyHold(h, id, reason) {
+  const row = h.db.prepare('SELECT * FROM gtm_night_research_jobs WHERE id=?').get(id);
+  reason ||= row.hold_reason;
+  h.db.prepare("UPDATE gtm_night_research_jobs SET state='held',hold_reason=?,next_attempt_at=NULL WHERE id=?").run(reason, id);
+  h.db.prepare("UPDATE gtm_night_research_attempts SET state='held',reason=? WHERE id=?").run(reason, row.current_run_id);
+  return JSON.stringify(h.db.prepare('SELECT * FROM gtm_night_research_attempts WHERE job_id=? ORDER BY attempt').all(id));
+}
+
+test('legacy technical fetch holds recover once with counters and terminal history unchanged', async () => {
+  const h = harness({ collectPublicEvidence: async () => ({ state: 'held', sources: [], errors: [{ code: 'public_get_failed' }] }) });
+  try {
+    h.add(); const first = await h.engine.runNightResearchCycle();
+    const history = convertToLegacyHold(h, first.job_id);
+    h.setTime('2026-09-11T04:00:00Z');
+    const repair = await h.engine.recoverTechnicalResearchHolds();
+    assert.equal(repair.recovered.length, 1);
+    assert.equal(repair.recovered[0].attempts, 1);
+    assert.equal(repair.recovered[0].next_attempt_at, '2026-09-11T04:00:00.000Z');
+    assert.equal(JSON.stringify(h.db.prepare('SELECT * FROM gtm_night_research_attempts WHERE job_id=? ORDER BY attempt').all(first.job_id)), history);
+    assert.equal((await h.engine.recoverTechnicalResearchHolds()).recovered.length, 0);
+    const resumed = createNightResearchEngine({ ...h.deps, collectPublicEvidence: async () => ({ state: 'ready', sources: [h.source] }) });
+    const next = await resumed.runNightResearchCycle();
+    assert.equal(next.state, 'completed'); assert.equal(h.calls.infer, 1);
+    const job = resumed.getNightResearchJob(first.job_id);
+    assert.equal(job.attempts, 2); assert.equal(job.attempts_history[0].state, 'held');
+    assert.equal(job.attempts_history[1].state, 'completed');
+    assert.equal(job.result.run_id, `${first.job_id}-attempt-2`);
+  } finally { h.close(); }
+});
+
+test('legacy preflight recovery requires matching terminal evidence and rejects contradictory inference receipts', async () => {
+  for (const nativeState of ['missing', 'failed-safe', 'unknown', 'running', 'completed']) {
+    const h = harness({ executeLocalInference: async () => { const error = new Error('Offline test preflight'); error.inference_started = false; throw error; } });
+    try {
+      h.add(); const first = await h.engine.runNightResearchCycle();
+      const history = convertToLegacyHold(h, first.job_id, 'transient_preflight_retry_limit_reached');
+      const row = h.db.prepare('SELECT * FROM gtm_night_research_jobs WHERE id=?').get(first.job_id);
+      if (nativeState !== 'missing') h.receipts.set(row.inference_key, nativeState === 'failed-safe'
+        ? { state: 'failed', inference_started: false } : { state: nativeState });
+      h.setTime('2026-09-11T04:00:00Z');
+      const repair = await h.engine.recoverTechnicalResearchHolds();
+      assert.equal(repair.recovered.length, ['missing', 'failed-safe'].includes(nativeState) ? 1 : 0, nativeState);
+      assert.equal(JSON.stringify(h.db.prepare('SELECT * FROM gtm_night_research_attempts WHERE job_id=? ORDER BY attempt').all(first.job_id)), history);
+      assert.equal(h.calls.infer, 0);
+    } finally { h.close(); }
+  }
+});
+
+test('invalid extraction recovery requires a durable matching completed receipt, never marks research complete', async () => {
+  for (const defect of ['none', 'missing', 'hash', 'unknown']) {
+    const h = harness({ validateExtraction: () => ({ valid: false, findings: [] }) });
+    try {
+      h.add(); const first = await h.engine.runNightResearchCycle();
+      const history = convertToLegacyHold(h, first.job_id);
+      const row = h.db.prepare('SELECT * FROM gtm_night_research_jobs WHERE id=?').get(first.job_id);
+      const receipt = h.receipts.get(row.inference_key);
+      if (defect === 'missing') h.receipts.delete(row.inference_key);
+      if (defect === 'hash') receipt.result_sha256 = 'invalid';
+      if (defect === 'unknown') receipt.state = 'unknown';
+      h.setTime('2026-09-11T04:00:00Z');
+      const repaired = await h.engine.recoverTechnicalResearchHolds();
+      assert.equal(repaired.recovered.length, defect === 'none' ? 1 : 0, defect);
+      assert.equal(h.engine.getNightResearchSummary().jobs.completed, 0); assert.equal(h.published.length, 0);
+      assert.equal(JSON.stringify(h.db.prepare('SELECT * FROM gtm_night_research_attempts WHERE job_id=? ORDER BY attempt').all(first.job_id)), history);
+    } finally { h.close(); }
+  }
+});
+
+test('technical recovery cannot override active uncertainty, suppression, changed input or unsafe DNS', async () => {
+  for (const block of ['active', 'suppressed', 'changed', 'unsafe', 'unproven']) {
+    const h = harness({ collectPublicEvidence: async () => ({ state: 'held', sources: [], errors: [{ code: block === 'unsafe' ? 'public_dns_rejected' : 'public_get_timeout' }] }) });
+    try {
+      const account = h.add(); const first = await h.engine.runNightResearchCycle(); convertToLegacyHold(h, first.job_id);
+      if (block === 'active') h.db.prepare('UPDATE gtm_night_research_control SET active_job_id=? WHERE id=1').run(first.job_id);
+      if (block === 'suppressed') h.db.prepare('UPDATE accounts SET do_not_contact=1 WHERE id=?').run(account);
+      if (block === 'changed') h.db.prepare('UPDATE accounts SET name=? WHERE id=?').run('Changed identity', account);
+      if (block === 'unproven') h.db.prepare("UPDATE gtm_night_research_attempts SET state='unknown' WHERE job_id=?").run(first.job_id);
+      h.setTime('2026-09-11T04:00:00Z');
+      assert.equal((await h.engine.recoverTechnicalResearchHolds()).recovered.length, 0, block);
+      assert.equal(h.engine.getNightResearchJob(first.job_id).state, 'held');
+    } finally { h.close(); }
+  }
+});
+
+test('retry uses at most two first-party page slots and stops alternate fetching on unsafe evidence', async () => {
+  for (const unsafe of [false, true]) {
+    const fetched = [];
+    const h = harness({ collectPublicEvidence: async ({ account, maxPages }) => {
+      fetched.push({ account, maxPages });
+      if (account.website.endsWith('/about')) return { state: 'ready', sources: [h.source] };
+      return { state: 'held', sources: [], errors: [{ code: unsafe && fetched.length > 1 ? 'public_dns_rejected' : 'public_get_failed' }] };
+    } });
+    try {
+      h.add(); await h.engine.runNightResearchCycle(); h.setTime('2026-09-10T04:02:00Z');
+      const result = await h.engine.runNightResearchCycle();
+      assert.equal(result.state, unsafe ? 'held' : 'completed');
+      assert.equal(fetched.length, unsafe ? 2 : 3);
+      assert.ok(fetched.slice(1).reduce((n, call) => n + call.maxPages, 0) <= 2);
+      if (!unsafe) assert.equal(fetched[2].account.website, 'https://acme.com/about');
+    } finally { h.close(); }
+  }
+});
+
+test('research account preparation lookup uses a covering index and repeated initialization preserves current schema', () => {
+  const h = harness();
+  try {
+    h.db.exec('CREATE TABLE gtm_pipeline_jobs(id TEXT PRIMARY KEY,account_id INTEGER,current INTEGER,priority INTEGER,owner_id TEXT)');
+    h.engine.initializeNightResearch();
+    const plan = h.db.prepare('EXPLAIN QUERY PLAN SELECT id,owner_id,priority FROM gtm_pipeline_jobs WHERE account_id=? AND current=1 ORDER BY priority DESC,id').all(1);
+    assert.ok(plan.some(row => /USING COVERING INDEX idx_gtm_pipeline_research_account/.test(row.detail)));
+    assert.ok(plan.every(row => !/TEMP B-TREE|SCAN gtm_pipeline_jobs/.test(row.detail)));
+    h.db.exec('SAVEPOINT existing_preview');
+    assert.doesNotThrow(() => h.engine.initializeNightResearch());
+    h.db.exec('ROLLBACK TO existing_preview; RELEASE existing_preview');
   } finally { h.close(); }
 });

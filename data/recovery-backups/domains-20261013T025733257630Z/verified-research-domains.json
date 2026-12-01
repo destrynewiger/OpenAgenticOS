@@ -1,0 +1,189 @@
+{
+  "schema_version": "byteport.verified-research-domains.v1",
+  "mappings": [
+    {
+      "account_id": 621,
+      "account_name": "Groq",
+      "domain": "groq.com",
+      "source_url": "https://groq.com/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Groq delivers fast, reliable inference close to users around the world."
+    },
+    {
+      "account_id": 622,
+      "account_name": "Weights & Biases",
+      "domain": "wandb.ai",
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "At Weights & Biases our mission is to build the best tools for AI developers."
+    },
+    {
+      "account_id": 623,
+      "account_name": "Astranis",
+      "domain": "astranis.com",
+      "source_url": "https://www.astranis.com/media",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Astranis builds advanced satellites for high orbits, expanding humanity’s reach into the solar system"
+    },
+    {
+      "account_id": 624,
+      "account_name": "Redpanda",
+      "domain": "redpanda.com",
+      "source_url": "https://www.redpanda.com/press/redpanda-continues-strong-momentum-reports-record-q2-performance",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Redpanda builds the data infrastructure that many businesses already run on"
+    },
+    {
+      "account_id": 625,
+      "account_name": "Together AI",
+      "domain": "together.ai",
+      "source_url": "https://www.together.ai/blog/introducing-together-ai-new-look",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Together AI is the AI Native Cloud and exists to be the perfect backend for AI-native builders"
+    },
+    {
+      "account_id": 626,
+      "account_name": "Harvey",
+      "domain": "harvey.ai",
+      "source_url": "https://www.harvey.ai/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Harvey is domain-specific AI for legal and professional services."
+    },
+    {
+      "account_id": 629,
+      "account_name": "Kapwing",
+      "domain": "kapwing.com",
+      "source_url": "https://www.kapwing.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Kapwing is an online video editor built for fast, non-linear editing."
+    },
+    {
+      "account_id": 631,
+      "account_name": "Kino AI",
+      "domain": "kino.ai",
+      "source_url": "https://kino.ai/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "When local files are available, Kino scrubs them instantly. Otherwise, teammates stream remote proxies."
+    },
+    {
+      "account_id": 632,
+      "account_name": "TwelveLabs",
+      "domain": "twelvelabs.io",
+      "source_url": "https://www.twelvelabs.io/about-us",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "TwelveLabs, Inc. All Rights Reserved"
+    },
+    {
+      "account_id": 633,
+      "account_name": "Sieve",
+      "domain": "sieve.ai",
+      "source_url": "https://www.sieve.ai/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Sieve builds the data and environments frontier AI labs use to train the next generation of multimodal systems."
+    },
+    {
+      "account_id": 634,
+      "account_name": "Mux",
+      "domain": "mux.com",
+      "source_url": "https://www.mux.com/team",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "The Mux team has created some of the most respected products and communities in video today."
+    },
+    {
+      "account_id": 630,
+      "account_name": "Descript",
+      "domain": "descript.com",
+      "source_url": "https://www.descript.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Descript is a video editing app that does it all."
+    },
+    {
+      "account_id": 489,
+      "account_name": "CrowdStrike",
+      "domain": "crowdstrike.com",
+      "source_url": "https://www.crowdstrike.com/en-us/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "CrowdStrike secures the most critical areas of risk – endpoints and cloud workloads, identity, and data"
+    },
+    {
+      "account_id": 573,
+      "account_name": "Anduril",
+      "domain": "anduril.com",
+      "source_url": "https://www.anduril.com/arsenal",
+      "observed_at": "2026-09-21T22:56:54+00:00",
+      "evidence_quote": "Anduril Industries, Inc. is a defense technology company that specializes in advanced autonomous systems."
+    },
+    {
+      "account_id": 585,
+      "account_name": "AWS",
+      "domain": "aws.amazon.com",
+      "source_url": "https://aws.amazon.com/about-aws/",
+      "observed_at": "2026-09-21T23:12:07.495Z",
+      "evidence_quote": "AWS is the world's most comprehensive cloud"
+    },
+    {
+      "account_id": 30,
+      "account_name": "Shipfusion",
+      "domain": "shipfusion.com",
+      "source_url": "https://www.shipfusion.com/",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "Copyright © Shipfusion 2026"
+    },
+    {
+      "account_id": 267,
+      "account_name": "Peloton Interactive",
+      "domain": "onepeloton.com",
+      "source_url": "https://investor.onepeloton.com/",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "Investor Relations | Peloton Interactive, Inc."
+    },
+    {
+      "account_id": 384,
+      "account_name": "ACI Worldwide",
+      "domain": "aciworldwide.com",
+      "source_url": "https://www.aciworldwide.com/about-aci",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "President & CEO, ACI Worldwide"
+    },
+    {
+      "account_id": 116,
+      "account_name": "Bluejay",
+      "domain": "getbluejay.ai",
+      "source_url": "https://getbluejay.ai/yc",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Faraz Siddiqi, Garry Tan, and Rohan Vasishth at Y Combinator Demo Day"
+    },
+    {
+      "account_id": 117,
+      "account_name": "Hud",
+      "domain": "hud.ai",
+      "source_url": "https://www.hud.ai/",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "The platform for building RL environments"
+    },
+    {
+      "account_id": 119,
+      "account_name": "FERMAT",
+      "domain": "fermatcommerce.com",
+      "source_url": "https://www.fermatcommerce.com/about",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Rishabh Jain and Shreyas Kumar founded FERMÀT in 2021 after seeing this gap firsthand at LiveRamp."
+    },
+    {
+      "account_id": 120,
+      "account_name": "Jetbridge AI",
+      "domain": "jetbridge.com",
+      "source_url": "https://jetbridge.com/about-us",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "John Sung Kim Founder of Five9 (NASDAQ: FIVN), DoctorBase (now part of Kareo/Tebra) and angel investor in Rappi and SpaceX."
+    },
+    {
+      "account_id": 386,
+      "account_name": "Advocate Health",
+      "domain": "advocatehealth.org",
+      "source_url": "https://www.advocatehealth.org/",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Advocate Health Care, Atrium Health and Aurora Health Care have come together."
+    }
+  ]
+}

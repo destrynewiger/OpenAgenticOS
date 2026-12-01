@@ -35,8 +35,8 @@ The existing 15-minute heartbeat checks whether source observations in `data/con
 - Kestroll: preserve September 14 16:30 PDT appointment. Jayram verifies acceptance and prepares. Do not create a duplicate invitation or assume guest attendance.
 - Tim Frazer: reconcile September 9 introductory feedback meeting outcome; do not call it an unrequested demo or chase an already booked slot.
 - Jaideep: explicit demo request, followed up September 13 19:13 PDT. Wait; a new inbound can override cooldown. Recheck before another send.
-- Abhishek: requalify his August migration context; latest proposed dates are past. Prepared reply corrects Databricks/Gartner confusion without implying Byteport endorsement.
-- Pierluigi: answer interaction-design question once; two drafts are unsent. Partner/speaker opportunity, not buyer intent.
+- Abhishek Dabhi / Cavallo Technologies: excluded by Alex on September 22, 2026 because Cavallo is not a Byteport target account at present. Do not prospect, follow up, monitor for conversion, or propose bookings for this account until Alex explicitly requalifies it. Preserve historical sends in `data/conversion-exclusions.json` and the immutable send receipts; this is an account-fit exclusion, not a recipient decline.
+- Pierluigi: September 21 12:06 PM PDT design-angle reply is verified SENT in Gmail (message `1a0c55cd009d9f56`, thread `1a05a8534042345b`). September 22 native readback found no newer inbound and one old September 7 draft that repeats the same offer. Await a response; do not replay the consumed September 14 send or send the old draft as a duplicate. Partner/speaker opportunity, not buyer intent; sent does not prove delivered or read.
 - August: current hardware/software question was answered; check originating LinkedIn thread before follow-up.
 - Ruurtjan: resolve originating thread/recipient before booking action; no invented address.
 - Bauplan: preserve one canonical Mattia referral thread; no duplicate intro.

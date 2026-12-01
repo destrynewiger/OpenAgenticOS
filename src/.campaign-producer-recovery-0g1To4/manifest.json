@@ -1,0 +1,34 @@
+{
+  "applied": false,
+  "engine_sha256": "e5e41f6cedb4a72b75137cd282e3f3828ef1dca15b8c2984b5091ba343f1996c",
+  "next_engine_sha256": "e5e41f6cedb4a72b75137cd282e3f3828ef1dca15b8c2984b5091ba343f1996c",
+  "autonomy_sha256": "8898aaa523b572a6559306df4d89fe76efe7d6c5128f87cb5762f0c4c52da4fe",
+  "modules": [
+    {
+      "name": "campaign-autonomy.cjs",
+      "sha256": "8898aaa523b572a6559306df4d89fe76efe7d6c5128f87cb5762f0c4c52da4fe"
+    },
+    {
+      "name": "campaign-pipeline.cjs",
+      "sha256": "ac82e2835369604b549cdaa9b8d26e691161254f02f399bf1ecbe6167111eb3d"
+    },
+    {
+      "name": "preparation-peer.cjs",
+      "sha256": "62fc0fd0c878bb2bc539ca45513268faf8753d46018849e1a94d667ac4236bae"
+    },
+    {
+      "name": "preparation-peer-submit.py",
+      "sha256": "6540f991c9193917aa2d230e04504275b5a3b7f11e19ceb8c5957b8d83088c1f"
+    },
+    {
+      "name": "campaign-preparation.cjs",
+      "sha256": "143f8e887f1856ba7c8e6d5256588982814cc89e16ac6f81c2b2aa7cef913296"
+    },
+    {
+      "name": "campaign-pipeline-runtime.cjs",
+      "sha256": "8e4319328c3a15a08363e135bdd3256ac8ec651f352f31de9ddf364dfa2271ed"
+    }
+  ],
+  "engineFile": "/Users/alex-byteport/gtm-command-center/src/pipelineRuntime.js",
+  "installedDirectory": "/Users/alex-byteport/.local/share/byteport-human-job-router/campaign-autonomy"
+}

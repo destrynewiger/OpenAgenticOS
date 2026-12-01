@@ -11,6 +11,8 @@ import { initializeSources, reconcileSources, sourceCoverage } from './sourceRec
 import { initializePipeline, reconcilePipeline, pipelineSummary, runPreparationBatch } from './gtmPipeline.js';
 
 const require = createRequire(import.meta.url);
+// qualified-campaign-producer/1
+const qualifiedCampaigns = require("/Users/alex-byteport/.local/share/byteport-human-job-router/campaign-autonomy/campaign-pipeline-runtime.cjs");
 const results = require('/Users/alex-byteport/Documents/byteport/prospecting-assembly-line/gtm-execution-results.js');
 const outputDir = path.join(DATA_DIR, 'execution-results/preparation');
 let active = false;
@@ -94,6 +96,9 @@ export function runPipelineCycle({ limit = 100 } = {}) {
     initializePipeline();
     const reconciliation = reconcilePipeline();
     const batch = runPreparationBatch({ limit });
+    let campaign;
+    try { campaign = qualifiedCampaigns.runCampaignCycle({ db: getDb() }); }
+    catch (error) { campaign = { state: 'error', reason: String(error.message).slice(0, 300), observed_at: started }; }
     let published = 0;
     // Drain only durable local receipts, never repeat a provider/model request.
     for (let i = 0; i < 10; i++) {
@@ -102,7 +107,7 @@ export function runPipelineCycle({ limit = 100 } = {}) {
       if (!out.published) break;
     }
     runtime = { ...runtime, state: 'running', last_cycle_at: started, completed_at: new Date().toISOString(),
-      reconciliation, prepared_this_cycle: batch.processed, pending_preparation: batch.remaining,
+      reconciliation, campaign, prepared_this_cycle: batch.processed, pending_preparation: batch.remaining,
       published_this_cycle: published, source_state: sources.unavailable?.length ? 'partial' : 'reconciled',
       source_unavailable: sources.unavailable || [],
       model: null, executor: 'local-deterministic', business_execution: 'held', error: null };

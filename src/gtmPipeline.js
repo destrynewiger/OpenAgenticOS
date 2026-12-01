@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { getDb, nowIso } from './db.js';
+import { buildContactCoverage } from './contactCoverage.mjs';
 
 const POLICY = 'byteport-preparation-v1';
 const DAY = 86_400_000;
@@ -234,6 +235,22 @@ function semanticInput(value) {
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).filter(([key]) => !['created_at', 'updated_at', 'observed_at', 'detected_at', 'source_date', 'source_exported_at', 'imported_at'].includes(key))
     .map(([key, child]) => [key, semanticInput(child)]));
+}
+
+// Read-only admission check for a bounded research bridge. Reuse the exact
+// pipeline identity and evidence projection without reconciling or scheduling.
+export function currentPipelineEvidence(jobId) {
+  const row = getDb().prepare('SELECT * FROM gtm_pipeline_jobs WHERE id=?').get(String(jobId));
+  if (!row || row.current !== 1) throw new Error('Current pipeline source missing');
+  const data = snapshot();
+  const account = data.accounts.find(item => item.id === row.account_id);
+  const person = row.canonical_person_id == null ? null
+    : data.people.groups.find(item => item.account_id === row.account_id && item.canonical_id === row.canonical_person_id);
+  if (!account || (row.canonical_person_id != null && !person) ||
+      (row.canonical_person_id == null && data.peopleByAccount.has(row.account_id))) {
+    throw new Error('Pipeline source identity changed');
+  }
+  return evidenceFor(account, person, data, Date.now());
 }
 function ownerId(value) {
   const ids = { alex: 'alex-newiger', 'alex newiger': 'alex-newiger', john: 'john-bacchi', 'john bacchi': 'john-bacchi',
@@ -522,6 +539,7 @@ export function pipelineSummary() {
       execution_held: rows.reduce((sum, r) => sum + r.n, 0), assignment_scope: 'preparation_lane_not_accepted_dispatch' };
   });
   return { generated_at: generated, policy: POLICY,
+    contact_coverage: buildContactCoverage({ ...data, sourceAvailable: Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='gtm_source_records'").get()) }, generated),
     metrics: { accounts: data.accounts.length, byteport_accounts: byteportAccounts.size, byteport_people: byteportPeople.size,
       contact_rows: data.contacts.length, unique_people: data.people.unique,
       duplicate_contact_rows: data.contacts.length - data.people.unique, signals: data.signals.length,

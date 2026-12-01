@@ -1,0 +1,45 @@
+{
+  "schema_version": "byteport.conversion-exclusions.v1",
+  "updated_at": "2026-09-22T20:01:55Z",
+  "exclusions": [
+    {
+      "id": "cavallo-technologies",
+      "company": "Cavallo Technologies",
+      "domain": "cavallotechnologies.ca",
+      "person": "Abhishek Dabhi",
+      "email": "adabhi@cavallotechnologies.ca",
+      "aliases": [
+        "Abishek",
+        "Caravallo"
+      ],
+      "state": "out_of_scope",
+      "reason": "Alex explicitly stated Cavallo is not a target account for Byteport at the moment and requested that Abhishek be ignored moving forward.",
+      "effective_at": "2026-09-22T20:01:55Z",
+      "authority": "direct_user_instruction",
+      "scope": "Exclude account and contact from prospect targeting, conversion follow-ups, routine reply monitoring and booking proposals until Alex explicitly requalifies the account. This is not a recipient decline or unsubscribe.",
+      "archive_path": "/Users/alex-byteport/gtm-command-center/data/conversion-exclusions.json",
+      "historical_evidence": {
+        "id": "abhishek-cavallo",
+        "person": "Abhishek Dabhi",
+        "company": "Cavallo Technologies",
+        "owner": "Alex",
+        "kind": "buyer",
+        "stage": "waiting_for_reply",
+        "latest_inbound_at": "2026-08-07T14:03:28Z",
+        "latest_outbound_at": "2026-09-14T23:27:40.000Z",
+        "next_action": "Approved requalification reply sent September 14 at 4:27 PM PDT in the existing thread. Await a substantive response about whether the migration is active and whether transfer is the constraint; then offer verified availability with Jayram if appropriate. Do not resend or treat this send as a booking.",
+        "sources": [
+          {
+            "provider": "gmail",
+            "id": "19fdc1e302262124",
+            "url": "https://mail.google.com/mail/u/0/#all/19fdc1e302262124",
+            "observed_at": "2026-09-22T18:48:04.935Z",
+            "event_at": "2026-09-14T23:27:40.000Z",
+            "note": "Approved reply sent and independently verified in Gmail raw message 1a0a23f6c917fa53: exact sender, recipient, thread and top-level text match; SENT label, no CC/BCC/attachments. Gmail appended quoted history. No recipient response or booking inferred."
+          }
+        ],
+        "calendar": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "applied": false,
+  "engine_sha256": "00727305e142ce9ee83d10a1705f108faaea69c7eac3339394d601917b1bc07d",
+  "next_engine_sha256": "e5e41f6cedb4a72b75137cd282e3f3828ef1dca15b8c2984b5091ba343f1996c",
+  "autonomy_sha256": "30fa6bfde28298220a1fa8d4802a63b037b8dd62416158613a08dbcafa27f238",
+  "modules": [
+    {
+      "name": "campaign-autonomy.cjs",
+      "sha256": "8898aaa523b572a6559306df4d89fe76efe7d6c5128f87cb5762f0c4c52da4fe"
+    },
+    {
+      "name": "campaign-pipeline.cjs",
+      "sha256": "77698f3a3bab742bd7f7b0d21db66f09cb2b1752883d6cd311fa1ead4c01015a"
+    },
+    {
+      "name": "campaign-pipeline-runtime.cjs",
+      "sha256": "8652b0dd89b82682ff16d082e697968f7fa10acede43c373e215b69c1ba856e5"
+    }
+  ],
+  "engineFile": "/Users/alex-byteport/gtm-command-center/src/pipelineRuntime.js",
+  "installedDirectory": "/Users/alex-byteport/.local/share/byteport-human-job-router/campaign-autonomy"
+}

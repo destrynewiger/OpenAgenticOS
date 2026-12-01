@@ -89,9 +89,27 @@ export function refreshExecutionState() {
   })().finally(() => { refreshing = null; });
   return refreshing;
 }
+export function inferenceSnapshotNeedsRefresh(snapshot, policy, now = Date.now()) {
+  const scheduler = policy?.local_scheduler;
+  const limits = [scheduler?.max_observation_age_ms, scheduler?.max_telemetry_age_ms,
+    scheduler?.max_future_clock_skew_ms];
+  if (!Number.isFinite(now) || limits.some(value => !Number.isFinite(value) || value < 0)) return true;
+  const expired = (value, limit) => {
+    const timestamp = typeof value === 'string' ? Date.parse(value) : NaN;
+    const age = now - timestamp;
+    return !Number.isFinite(age) || age < -scheduler.max_future_clock_skew_ms || age > limit;
+  };
+  // Collection completion is not the age of each node's underlying observation.
+  // Refresh evidence only; selectRoute still enforces trust, resources and policy.
+  if (expired(snapshot?.checked_at, Math.min(30000, scheduler.max_observation_age_ms))) return true;
+  if (!Array.isArray(snapshot?.nodes) || snapshot.nodes.length === 0) return true;
+  return snapshot.nodes.some(node => node?.online === true && node.trusted === true && (
+    expired(node.checked_at, scheduler.max_observation_age_ms) ||
+    expired(node.telemetry_at, scheduler.max_telemetry_age_ms)));
+}
 export async function chooseInferenceRoute(job) {
-  if (!current.checked_at || Date.now() - Date.parse(current.checked_at) > 30000) await refreshExecutionState();
   const policy = read(path.join(source, 'config/pair-routing-policy.json'));
+  if (inferenceSnapshotNeedsRefresh(current, policy)) await refreshExecutionState();
   // A documented cloud candidate is not a configured/admitted execution path.
   // The existing free provider prohibits confidential/personal GTM inputs.
   policy.cloud_route.enabled = false;
@@ -129,7 +147,7 @@ export async function executeLocalInference(body) {
   let decision, node, model, nativeModel, receipt;
   try {
   decision = await chooseInferenceRoute(job);
-  if (decision.state !== 'READY' || decision.inference?.mode !== 'local_pair') return { state: 'held', job_id: job.id, decision, error: 'No qualified local route is currently available' };
+  if (decision.state !== 'READY' || decision.inference?.mode !== 'local_pair') return { schema_version: 'byteport.local-capacity-deferral.v1', state: 'held', job_id: job.id, idempotency_key: body.idempotency_key, request_sha256: requestHash, inference_started: false, failure_phase: 'pre_dispatch', completion_scope: 'inference_only', source_task_completed: false, decision, error: 'No qualified local route is currently available' };
   const selection = decision.inference.node;
   const nodeId = typeof selection === 'string' ? selection : selection?.uuid || selection?.id || selection?.node_id;
   node = current.nodes.find(n => n.uuid === nodeId || n.id === nodeId);

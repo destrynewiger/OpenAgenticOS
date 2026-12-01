@@ -1,0 +1,1333 @@
+{
+  "schema_version": "byteport.verified-research-domains.v1",
+  "mappings": [
+    {
+      "account_id": 621,
+      "account_name": "Groq",
+      "domain": "groq.com",
+      "source_url": "https://groq.com/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Groq delivers fast, reliable inference close to users around the world."
+    },
+    {
+      "account_id": 622,
+      "account_name": "Weights & Biases",
+      "domain": "wandb.ai",
+      "source_url": "https://wandb.ai/site/company/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "At Weights & Biases our mission is to build the best tools for AI developers."
+    },
+    {
+      "account_id": 623,
+      "account_name": "Astranis",
+      "domain": "astranis.com",
+      "source_url": "https://www.astranis.com/media",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Astranis builds advanced satellites for high orbits, expanding humanity’s reach into the solar system"
+    },
+    {
+      "account_id": 624,
+      "account_name": "Redpanda",
+      "domain": "redpanda.com",
+      "source_url": "https://www.redpanda.com/press/redpanda-continues-strong-momentum-reports-record-q2-performance",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Redpanda builds the data infrastructure that many businesses already run on"
+    },
+    {
+      "account_id": 625,
+      "account_name": "Together AI",
+      "domain": "together.ai",
+      "source_url": "https://www.together.ai/blog/introducing-together-ai-new-look",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Together AI is the AI Native Cloud and exists to be the perfect backend for AI-native builders"
+    },
+    {
+      "account_id": 626,
+      "account_name": "Harvey",
+      "domain": "harvey.ai",
+      "source_url": "https://www.harvey.ai/company",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Harvey is domain-specific AI for legal and professional services."
+    },
+    {
+      "account_id": 629,
+      "account_name": "Kapwing",
+      "domain": "kapwing.com",
+      "source_url": "https://www.kapwing.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Kapwing is an online video editor built for fast, non-linear editing."
+    },
+    {
+      "account_id": 631,
+      "account_name": "Kino AI",
+      "domain": "kino.ai",
+      "source_url": "https://kino.ai/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "When local files are available, Kino scrubs them instantly. Otherwise, teammates stream remote proxies."
+    },
+    {
+      "account_id": 632,
+      "account_name": "TwelveLabs",
+      "domain": "twelvelabs.io",
+      "source_url": "https://www.twelvelabs.io/about-us",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "TwelveLabs, Inc. All Rights Reserved"
+    },
+    {
+      "account_id": 633,
+      "account_name": "Sieve",
+      "domain": "sieve.ai",
+      "source_url": "https://www.sieve.ai/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Sieve builds the data and environments frontier AI labs use to train the next generation of multimodal systems."
+    },
+    {
+      "account_id": 634,
+      "account_name": "Mux",
+      "domain": "mux.com",
+      "source_url": "https://www.mux.com/team",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "The Mux team has created some of the most respected products and communities in video today."
+    },
+    {
+      "account_id": 630,
+      "account_name": "Descript",
+      "domain": "descript.com",
+      "source_url": "https://www.descript.com/about",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "Descript is a video editing app that does it all."
+    },
+    {
+      "account_id": 489,
+      "account_name": "CrowdStrike",
+      "domain": "crowdstrike.com",
+      "source_url": "https://www.crowdstrike.com/en-us/about-us/",
+      "observed_at": "2026-09-10T01:50:18.000Z",
+      "evidence_quote": "CrowdStrike secures the most critical areas of risk – endpoints and cloud workloads, identity, and data"
+    },
+    {
+      "account_id": 573,
+      "account_name": "Anduril",
+      "domain": "anduril.com",
+      "source_url": "https://www.anduril.com/arsenal",
+      "observed_at": "2026-09-21T22:56:54+00:00",
+      "evidence_quote": "Anduril Industries, Inc. is a defense technology company that specializes in advanced autonomous systems."
+    },
+    {
+      "account_id": 585,
+      "account_name": "AWS",
+      "domain": "aws.amazon.com",
+      "source_url": "https://aws.amazon.com/about-aws/",
+      "observed_at": "2026-09-21T23:12:07.495Z",
+      "evidence_quote": "AWS is the world's most comprehensive cloud"
+    },
+    {
+      "account_id": 30,
+      "account_name": "Shipfusion",
+      "domain": "shipfusion.com",
+      "source_url": "https://www.shipfusion.com/",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "Copyright © Shipfusion 2026"
+    },
+    {
+      "account_id": 267,
+      "account_name": "Peloton Interactive",
+      "domain": "onepeloton.com",
+      "source_url": "https://investor.onepeloton.com/",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "Investor Relations | Peloton Interactive, Inc."
+    },
+    {
+      "account_id": 384,
+      "account_name": "ACI Worldwide",
+      "domain": "aciworldwide.com",
+      "source_url": "https://www.aciworldwide.com/about-aci",
+      "observed_at": "2026-10-13T02:24:11.954Z",
+      "evidence_quote": "President & CEO, ACI Worldwide"
+    },
+    {
+      "account_id": 116,
+      "account_name": "Bluejay",
+      "domain": "getbluejay.ai",
+      "source_url": "https://getbluejay.ai/yc",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Faraz Siddiqi, Garry Tan, and Rohan Vasishth at Y Combinator Demo Day"
+    },
+    {
+      "account_id": 117,
+      "account_name": "Hud",
+      "domain": "hud.ai",
+      "source_url": "https://www.hud.ai/",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "The platform for building RL environments"
+    },
+    {
+      "account_id": 119,
+      "account_name": "FERMAT",
+      "domain": "fermatcommerce.com",
+      "source_url": "https://www.fermatcommerce.com/about",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Rishabh Jain and Shreyas Kumar founded FERMÀT in 2021 after seeing this gap firsthand at LiveRamp."
+    },
+    {
+      "account_id": 120,
+      "account_name": "Jetbridge AI",
+      "domain": "jetbridge.com",
+      "source_url": "https://jetbridge.com/about-us",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "John Sung Kim Founder of Five9 (NASDAQ: FIVN), DoctorBase (now part of Kareo/Tebra) and angel investor in Rappi and SpaceX."
+    },
+    {
+      "account_id": 386,
+      "account_name": "Advocate Health",
+      "domain": "advocatehealth.org",
+      "source_url": "https://www.advocatehealth.org/",
+      "observed_at": "2026-10-13T02:31:15Z",
+      "evidence_quote": "Advocate Health Care, Atrium Health and Aurora Health Care have come together."
+    },
+    {
+      "account_id": 387,
+      "account_name": "AEG Worldwide",
+      "domain": "aegworldwide.com",
+      "source_url": "https://aegworldwide.com",
+      "observed_at": "2026-10-13T02:47:59.921Z",
+      "evidence_quote": "GIVING THE WORLD REASON TO CHEER | AEG Worldwide"
+    },
+    {
+      "account_id": 388,
+      "account_name": "Banno",
+      "domain": "banno.com",
+      "source_url": "https://banno.com",
+      "observed_at": "2026-10-13T02:48:12.697Z",
+      "evidence_quote": "Pioneers of Personal Digital Banking | Banno"
+    },
+    {
+      "account_id": 389,
+      "account_name": "Beach Park Hoteis e Turismo",
+      "domain": "beachpark.com.br",
+      "source_url": "https://beachpark.com.br",
+      "observed_at": "2026-10-13T02:48:00.069Z",
+      "evidence_quote": "Beach Park: Destino Completo Para Toda a Família no Ceará"
+    },
+    {
+      "account_id": 391,
+      "account_name": "Bigcommerce",
+      "domain": "bigcommerce.com",
+      "source_url": "https://www.bigcommerce.com/",
+      "observed_at": "2026-10-13T02:48:00.149Z",
+      "evidence_quote": "Commerce built for momentum. | BigCommerce"
+    },
+    {
+      "account_id": 393,
+      "account_name": "Bloom Energy",
+      "domain": "bloomenergy.com",
+      "source_url": "https://www.bloomenergy.com/",
+      "observed_at": "2026-10-13T02:48:00.315Z",
+      "evidence_quote": "Bloom Energy I Fast, Reliable, Scalable Onsite Power"
+    },
+    {
+      "account_id": 394,
+      "account_name": "Cabell Huntington Hospital",
+      "domain": "cabellhuntington.org",
+      "source_url": "https://cabellhuntington.org",
+      "observed_at": "2026-10-13T02:47:59.301Z",
+      "evidence_quote": "Home - Marshall Health Network - Cabell Huntington Hospital"
+    },
+    {
+      "account_id": 395,
+      "account_name": "CDK Global",
+      "domain": "cdkglobal.com",
+      "source_url": "https://www.cdkglobal.com/",
+      "observed_at": "2026-10-13T02:48:00.331Z",
+      "evidence_quote": "CDK Global: Homepage"
+    },
+    {
+      "account_id": 396,
+      "account_name": "Chetu Inc.",
+      "domain": "chetu.com",
+      "source_url": "https://www.chetu.com/",
+      "observed_at": "2026-10-13T02:48:00.369Z",
+      "evidence_quote": "AI & Digital Transformation Solutions | Chetu"
+    },
+    {
+      "account_id": 398,
+      "account_name": "Creative Artists Agency",
+      "domain": "caa.com",
+      "source_url": "https://www.caa.com/",
+      "observed_at": "2026-10-13T02:48:00.723Z",
+      "evidence_quote": "Creative Artists Agency | CAA"
+    },
+    {
+      "account_id": 399,
+      "account_name": "Crown Castle",
+      "domain": "crowncastle.com",
+      "source_url": "https://www.crowncastle.com/",
+      "observed_at": "2026-10-13T02:48:00.868Z",
+      "evidence_quote": "Crown Castle | Communications Infrastructure Solutions"
+    },
+    {
+      "account_id": 400,
+      "account_name": "DataArt",
+      "domain": "dataart.com",
+      "source_url": "https://www.dataart.com/",
+      "observed_at": "2026-10-13T02:48:01.168Z",
+      "evidence_quote": "AI Software Development & Data Consulting Partner | DataArt"
+    },
+    {
+      "account_id": 401,
+      "account_name": "Day & Zimmermann",
+      "domain": "dayzim.com",
+      "source_url": "https://www.dayzim.com/",
+      "observed_at": "2026-10-13T02:48:01.215Z",
+      "evidence_quote": "Years of Innovation and Impact Day & Zimmermann Ranked Among Engineering News-Record’s Top 500 Design Firms for 2026 Read"
+    },
+    {
+      "account_id": 403,
+      "account_name": "Deltek",
+      "domain": "deltek.com",
+      "source_url": "https://www.deltek.com/",
+      "observed_at": "2026-10-13T02:48:01.368Z",
+      "evidence_quote": "The Intelligent Platform for Project-Driven Work | Deltek"
+    },
+    {
+      "account_id": 404,
+      "account_name": "Disney College Program",
+      "domain": "disneycareers.com",
+      "source_url": "https://www.disneycareers.com/en/students-and-recent-graduates",
+      "observed_at": "2026-10-13T02:48:12.838Z",
+      "evidence_quote": "Students & Recent Graduates - DISNEY - Disney Careers"
+    },
+    {
+      "account_id": 405,
+      "account_name": "Draftkings Inc.",
+      "domain": "draftkings.com",
+      "source_url": "https://www.draftkings.com/",
+      "observed_at": "2026-10-13T02:48:01.485Z",
+      "evidence_quote": "DraftKings | Sports Betting, Predictions, Fantasy & More"
+    },
+    {
+      "account_id": 406,
+      "account_name": "Druva",
+      "domain": "druva.com",
+      "source_url": "https://www.druva.com/",
+      "observed_at": "2026-10-13T02:48:01.647Z",
+      "evidence_quote": "Druva Resilience Cloud | Fully Managed SaaS Platform | Druva"
+    },
+    {
+      "account_id": 407,
+      "account_name": "Generation Initiative",
+      "domain": "generation.org",
+      "source_url": "https://www.generation.org/",
+      "observed_at": "2026-10-13T02:48:01.686Z",
+      "evidence_quote": "Home | Generation Skip to content About Us Our Mission Our Strategic Plan Our People Our Board Global Alumni Ambassadors Council"
+    },
+    {
+      "account_id": 408,
+      "account_name": "Geotab",
+      "domain": "geotab.com",
+      "source_url": "https://www.geotab.com/",
+      "observed_at": "2026-10-13T02:48:02.123Z",
+      "evidence_quote": "One Platform - Total Fleet Management | Geotab"
+    },
+    {
+      "account_id": 412,
+      "account_name": "GupShup",
+      "domain": "gupshup.ai",
+      "source_url": "https://www.gupshup.ai/",
+      "observed_at": "2026-10-13T02:48:02.223Z",
+      "evidence_quote": "Gupshup.ai | Autonomous AI Agents for Sales, Marketing & Customer Support"
+    },
+    {
+      "account_id": 414,
+      "account_name": "In Time Tec",
+      "domain": "intimetec.com",
+      "source_url": "https://www.intimetec.com/",
+      "observed_at": "2026-10-13T02:48:02.438Z",
+      "evidence_quote": "Global AI and Custom Software Solutions Company - In Time Tec"
+    },
+    {
+      "account_id": 415,
+      "account_name": "Jack Henry",
+      "domain": "jackhenry.com",
+      "source_url": "https://www.jackhenry.com/",
+      "observed_at": "2026-10-13T02:48:02.540Z",
+      "evidence_quote": "Homepage - Jack Henry™"
+    },
+    {
+      "account_id": 416,
+      "account_name": "Jefferson County, Colorado",
+      "domain": "jeffco.us",
+      "source_url": "https://www.jeffco.us/",
+      "observed_at": "2026-10-13T02:48:02.687Z",
+      "evidence_quote": "Jefferson County, CO | Official Website"
+    },
+    {
+      "account_id": 417,
+      "account_name": "Kwik Trip, Inc.",
+      "domain": "kwiktrip.com",
+      "source_url": "https://www.kwiktrip.com/",
+      "observed_at": "2026-10-13T02:48:02.812Z",
+      "evidence_quote": "Kwik Trip | Kwik Star"
+    },
+    {
+      "account_id": 418,
+      "account_name": "LendingClub",
+      "domain": "happen.com",
+      "source_url": "https://www.happen.com/",
+      "observed_at": "2026-10-13T02:48:02.976Z",
+      "evidence_quote": "Happen Bank, formerly LendingClub | Personal Loans & Banking"
+    },
+    {
+      "account_id": 419,
+      "account_name": "MassDOT",
+      "domain": "mass.gov",
+      "source_url": "https://www.mass.gov/orgs/massachusetts-department-of-transportation",
+      "observed_at": "2026-10-13T02:49:02.109Z",
+      "evidence_quote": "Massachusetts Department of Transportation | Mass.gov"
+    },
+    {
+      "account_id": 420,
+      "account_name": "MBTA",
+      "domain": "mbta.com",
+      "source_url": "https://www.mbta.com/",
+      "observed_at": "2026-10-13T02:48:03.355Z",
+      "evidence_quote": "MBTA - Massachusetts Bay Transportation Authority"
+    },
+    {
+      "account_id": 421,
+      "account_name": "Michaels Stores",
+      "domain": "michaels.com",
+      "source_url": "https://www.michaels.com/",
+      "observed_at": "2026-10-13T02:48:03.713Z",
+      "evidence_quote": "Arts & Crafts, Frames, Seasonal Décor | DIY & Inspiration | Michaels"
+    },
+    {
+      "account_id": 423,
+      "account_name": "Mrm",
+      "domain": "mrm.com",
+      "source_url": "https://www.mrm.com/",
+      "observed_at": "2026-10-13T02:48:03.977Z",
+      "evidence_quote": "MRM | MRM.com Menu Close Work Work About About News News Thinking Thinking Careers Careers Contact Contact LinkedIn Instagram We"
+    },
+    {
+      "account_id": 429,
+      "account_name": "PicsArt",
+      "domain": "picsart.com",
+      "source_url": "https://picsart.com",
+      "observed_at": "2026-10-13T02:48:04.607Z",
+      "evidence_quote": "Picsart: The AI Creative Platform"
+    },
+    {
+      "account_id": 432,
+      "account_name": "Renaissance Star 360",
+      "domain": "renaissance.com",
+      "source_url": "https://www.renaissance.com/products/assessment/star-assessments/",
+      "observed_at": "2026-10-13T02:48:12.986Z",
+      "evidence_quote": "Star Assessments – Accelerate Growth in Math and Reading"
+    },
+    {
+      "account_id": 433,
+      "account_name": "Rivian",
+      "domain": "rivian.com",
+      "source_url": "https://rivian.com",
+      "observed_at": "2026-10-13T02:48:04.676Z",
+      "evidence_quote": "Rivian: Electric Vehicles Designed For Adventure"
+    },
+    {
+      "account_id": 436,
+      "account_name": "Safelite",
+      "domain": "safelite.com",
+      "source_url": "https://www.safelite.com/",
+      "observed_at": "2026-10-13T02:48:04.796Z",
+      "evidence_quote": "Windshield Repair & Replacement | Safelite"
+    },
+    {
+      "account_id": 437,
+      "account_name": "Sensetime",
+      "domain": "sensetime.com",
+      "source_url": "https://sensetime.com/en/",
+      "observed_at": "2026-10-13T02:48:05.045Z",
+      "evidence_quote": "SenseTime | SenseNova Multimodal LLM & AI Solutions"
+    },
+    {
+      "account_id": 440,
+      "account_name": "Software Engineering Daily",
+      "domain": "softwareengineeringdaily.com",
+      "source_url": "https://softwareengineeringdaily.com",
+      "observed_at": "2026-10-13T02:48:05.090Z",
+      "evidence_quote": "Home - Software Engineering Daily"
+    },
+    {
+      "account_id": 443,
+      "account_name": "Stratasys",
+      "domain": "stratasys.com",
+      "source_url": "https://www.stratasys.com/en/",
+      "observed_at": "2026-10-13T02:48:05.430Z",
+      "evidence_quote": "Industrial 3D Printers & Additive Manufacturing Solutions | Stratasys"
+    },
+    {
+      "account_id": 446,
+      "account_name": "Teekay",
+      "domain": "teekay.com",
+      "source_url": "https://www.teekay.com/",
+      "observed_at": "2026-10-13T02:48:05.471Z",
+      "evidence_quote": "Teekay Teekay About About Vision and Values History Leadership Fleet Sustainability Accessibility Plan (Canada) 2026 Accessibility Progress Report 2025 Accessibility"
+    },
+    {
+      "account_id": 449,
+      "account_name": "TradingView",
+      "domain": "tradingview.com",
+      "source_url": "https://www.tradingview.com/",
+      "observed_at": "2026-10-13T02:48:06.259Z",
+      "evidence_quote": "TradingView — Track All Markets"
+    },
+    {
+      "account_id": 450,
+      "account_name": "TruStage",
+      "domain": "trustage.com",
+      "source_url": "https://www.trustage.com/",
+      "observed_at": "2026-10-13T02:48:06.527Z",
+      "evidence_quote": "Welcome to TruStage - Tailored solutions for every stage of life"
+    },
+    {
+      "account_id": 451,
+      "account_name": "Two Sigma",
+      "domain": "twosigma.com",
+      "source_url": "https://www.twosigma.com/",
+      "observed_at": "2026-10-13T02:48:06.801Z",
+      "evidence_quote": "Home - Two Sigma Skip to content Open navigation Expanded hamburger menu for Two Sigma's site navigation Close navigation Search"
+    },
+    {
+      "account_id": 452,
+      "account_name": "U-Haul Holding Company",
+      "domain": "uhaul.com",
+      "source_url": "https://www.uhaul.com/",
+      "observed_at": "2026-10-13T02:48:07.212Z",
+      "evidence_quote": "Your moving and storage resource | U-Haul"
+    },
+    {
+      "account_id": 453,
+      "account_name": "UCSF Medical Center",
+      "domain": "ucsfhealth.org",
+      "source_url": "https://www.ucsfhealth.org/",
+      "observed_at": "2026-10-13T02:48:13.072Z",
+      "evidence_quote": "Ranked #1 in CA and Among the Best Hospitals in the Nation | UCSF Health"
+    },
+    {
+      "account_id": 454,
+      "account_name": "Vistex",
+      "domain": "vistex.com",
+      "source_url": "https://www.vistex.com/",
+      "observed_at": "2026-10-13T02:49:02.502Z",
+      "evidence_quote": "Revenue Management Solutions & Services - Vistex, Inc"
+    },
+    {
+      "account_id": 458,
+      "account_name": "Yoga Alliance",
+      "domain": "yogaalliance.org",
+      "source_url": "https://yogaalliance.org",
+      "observed_at": "2026-10-13T02:48:07.589Z",
+      "evidence_quote": "Yoga Alliance | Registered Yoga Teacher (RYT) Certification"
+    },
+    {
+      "account_id": 459,
+      "account_name": "Zayo Group",
+      "domain": "zayo.com",
+      "source_url": "https://www.zayo.com/",
+      "observed_at": "2026-10-13T02:48:07.710Z",
+      "evidence_quote": "International Network Connectivity Services & Fiber Solutions | Zayo"
+    },
+    {
+      "account_id": 460,
+      "account_name": "ZS",
+      "domain": "zs.com",
+      "source_url": "https://www.zs.com/",
+      "observed_at": "2026-10-13T02:48:07.974Z",
+      "evidence_quote": "ZS: Global management consulting and technology firm"
+    },
+    {
+      "account_id": 461,
+      "account_name": "Acoustic",
+      "domain": "acoustic.com",
+      "source_url": "https://www.acoustic.com/",
+      "observed_at": "2026-10-13T02:49:02.747Z",
+      "evidence_quote": "Intent-Driven Marketing for modern brands | Acoustic"
+    },
+    {
+      "account_id": 462,
+      "account_name": "Akulaku Indonesia",
+      "domain": "akulaku.com",
+      "source_url": "https://www.akulaku.com/",
+      "observed_at": "2026-10-13T02:48:08.024Z",
+      "evidence_quote": "Belanja dengan Mudah: Pembayaran Cicilan dan Pinjaman Tunai | Teknologi Finansial Akulaku"
+    },
+    {
+      "account_id": 463,
+      "account_name": "Allica Bank",
+      "domain": "allica.bank",
+      "source_url": "https://www.allica.bank/",
+      "observed_at": "2026-10-13T02:48:08.087Z",
+      "evidence_quote": "Allica Bank | Like your business bank again"
+    },
+    {
+      "account_id": 464,
+      "account_name": "Ambience Healthcare",
+      "domain": "ambiencehealthcare.com",
+      "source_url": "https://www.ambiencehealthcare.com/",
+      "observed_at": "2026-10-13T02:49:01.832Z",
+      "evidence_quote": "Ambience Healthcare Products Solutions Evidence Blog Learn More Solutions By Role Clinicians Business Informatics Patients By Care Settings Ambulatory Inpatient"
+    },
+    {
+      "account_id": 465,
+      "account_name": "AMINA Bank",
+      "domain": "aminagroup.com",
+      "source_url": "https://aminagroup.com",
+      "observed_at": "2026-10-13T02:48:08.122Z",
+      "evidence_quote": "Regulated Crypto Bank | Banking, Trading & Custody Services"
+    },
+    {
+      "account_id": 466,
+      "account_name": "Angle Health",
+      "domain": "anglehealth.com",
+      "source_url": "https://www.anglehealth.com/",
+      "observed_at": "2026-10-13T02:47:59.302Z",
+      "evidence_quote": "Angle Health - The Modern Level-Funded Health Plan"
+    },
+    {
+      "account_id": 467,
+      "account_name": "Artemis Technologies Ltd",
+      "domain": "artemistechnologies.co.uk",
+      "source_url": "https://www.artemistechnologies.co.uk/",
+      "observed_at": "2026-10-13T02:48:08.360Z",
+      "evidence_quote": "Artemis Technologies | The Future Of Clean Maritime Transport"
+    },
+    {
+      "account_id": 468,
+      "account_name": "Artisight",
+      "domain": "artisight.com",
+      "source_url": "https://artisight.com",
+      "observed_at": "2026-10-13T02:48:08.613Z",
+      "evidence_quote": "Artisight | Smart Hospital Platform for the Future of Care"
+    },
+    {
+      "account_id": 469,
+      "account_name": "Aufinity Group | bezahl.de",
+      "domain": "aufinity.com",
+      "source_url": "https://www.aufinity.com/",
+      "observed_at": "2026-10-13T02:48:08.616Z",
+      "evidence_quote": "Aufinity | Finanzprozesse im Automobilhandel automatisieren"
+    },
+    {
+      "account_id": 470,
+      "account_name": "Battery Smart",
+      "domain": "batterysmart.in",
+      "source_url": "https://batterysmart.in",
+      "observed_at": "2026-10-13T02:48:08.628Z",
+      "evidence_quote": "Battery Swapping Network | Battery Smart India"
+    },
+    {
+      "account_id": 471,
+      "account_name": "Biz2X",
+      "domain": "biz2x.com",
+      "source_url": "https://www.biz2x.com/",
+      "observed_at": "2026-10-13T02:48:08.907Z",
+      "evidence_quote": "Successful Business Lending Starts Here - Biz2X"
+    },
+    {
+      "account_id": 476,
+      "account_name": "byrd",
+      "domain": "getbyrd.com",
+      "source_url": "https://www.getbyrd.com/",
+      "observed_at": "2026-10-13T02:48:13.254Z",
+      "evidence_quote": "Dein Fulfillment Partner für nachhaltigen Erfolg im E-Commerce | byrd"
+    },
+    {
+      "account_id": 477,
+      "account_name": "Cameo",
+      "domain": "cameo.com",
+      "source_url": "https://www.cameo.com/",
+      "observed_at": "2026-10-13T02:48:09.123Z",
+      "evidence_quote": "Cameo - Personalized videos feat. your favorite stars"
+    },
+    {
+      "account_id": 482,
+      "account_name": "Cleerly",
+      "domain": "cleerly.com",
+      "source_url": "https://cleerly.com/",
+      "observed_at": "2026-10-13T02:47:59.302Z",
+      "evidence_quote": "Personalized Analysis and Treatment of Heart Disease | Cleerly"
+    },
+    {
+      "account_id": 483,
+      "account_name": "Cloudinary",
+      "domain": "cloudinary.com",
+      "source_url": "https://cloudinary.com",
+      "observed_at": "2026-10-13T02:48:09.781Z",
+      "evidence_quote": "Image and Video Upload, Storage, Optimization and CDN"
+    },
+    {
+      "account_id": 484,
+      "account_name": "Commure",
+      "domain": "commure.com",
+      "source_url": "https://www.commure.com/",
+      "observed_at": "2026-10-13T02:47:59.444Z",
+      "evidence_quote": "Commure - The Agentic Platform for Every Voice, Note, and Claim"
+    },
+    {
+      "account_id": 485,
+      "account_name": "Cora",
+      "domain": "cora.com.br",
+      "source_url": "https://www.cora.com.br/",
+      "observed_at": "2026-10-13T02:49:02.891Z",
+      "evidence_quote": "Cora - Conta Digital PJ sem Taxas e com Gestão Financeira Simplificada"
+    },
+    {
+      "account_id": 486,
+      "account_name": "Covera Health",
+      "domain": "coverahealth.com",
+      "source_url": "https://www.coverahealth.com/",
+      "observed_at": "2026-10-13T02:47:59.486Z",
+      "evidence_quote": "Covera Health --> --> --> --> Provider Health Plan Employer I am a... --> --> --> --> --> --> Our Work For Providers For Health"
+    },
+    {
+      "account_id": 487,
+      "account_name": "Cowbell",
+      "domain": "cowbell.insure",
+      "source_url": "https://cowbell.insure/",
+      "observed_at": "2026-10-13T02:49:02.893Z",
+      "evidence_quote": "Cowbell - AI-Native Specialty Insurance"
+    },
+    {
+      "account_id": 488,
+      "account_name": "Cross River",
+      "domain": "crossriver.com",
+      "source_url": "https://www.crossriver.com/",
+      "observed_at": "2026-10-13T02:48:10.123Z",
+      "evidence_quote": "Cross River | API-Based Financial Solutions for Business"
+    },
+    {
+      "account_id": 491,
+      "account_name": "d1g1t",
+      "domain": "d1g1t.com",
+      "source_url": "https://www.d1g1t.com/",
+      "observed_at": "2026-10-13T02:48:13.552Z",
+      "evidence_quote": "The Wealth Management Platform Your Clients Wish You Had"
+    },
+    {
+      "account_id": 494,
+      "account_name": "dtcpay",
+      "domain": "dtcpay.com",
+      "source_url": "https://dtcpay.com",
+      "observed_at": "2026-10-13T02:48:13.762Z",
+      "evidence_quote": "dtcpay Personal Business Institution Company EN 中 Log in Get started One account for money seamlessly across borders From everyday"
+    },
+    {
+      "account_id": 496,
+      "account_name": "Eon.io",
+      "domain": "eon.io",
+      "source_url": "https://www.eon.io/",
+      "observed_at": "2026-10-13T02:48:10.319Z",
+      "evidence_quote": "Eon | Autonomous Data Foundation for the AI Era"
+    },
+    {
+      "account_id": 498,
+      "account_name": "Factors.ai",
+      "domain": "factors.ai",
+      "source_url": "https://www.factors.ai/",
+      "observed_at": "2026-10-13T02:48:10.476Z",
+      "evidence_quote": "Factors.ai: The AI ABM & Attribution Platform for GTM Teams"
+    },
+    {
+      "account_id": 499,
+      "account_name": "Flatpay",
+      "domain": "flatpay.com",
+      "source_url": "https://www.flatpay.com/",
+      "observed_at": "2026-10-13T02:48:10.673Z",
+      "evidence_quote": "Flatpay: Affordable Payment Solutions | Unmatched Service"
+    },
+    {
+      "account_id": 501,
+      "account_name": "Forter",
+      "domain": "forter.com",
+      "source_url": "https://www.forter.com/",
+      "observed_at": "2026-10-13T02:48:10.995Z",
+      "evidence_quote": "Forter – Fraud Prevention, Payment Optimization and Agentic Commerce"
+    },
+    {
+      "account_id": 502,
+      "account_name": "Fortinet",
+      "domain": "fortinet.com",
+      "source_url": "https://www.fortinet.com/",
+      "observed_at": "2026-10-13T02:48:11.120Z",
+      "evidence_quote": "Global Leader of Cybersecurity Solutions and Services | Fortinet"
+    },
+    {
+      "account_id": 504,
+      "account_name": "Gong",
+      "domain": "gong.io",
+      "source_url": "https://www.gong.io/",
+      "observed_at": "2026-10-13T02:48:11.178Z",
+      "evidence_quote": "Gong - Revenue AI OS"
+    },
+    {
+      "account_id": 506,
+      "account_name": "Happy Money",
+      "domain": "happymoney.com",
+      "source_url": "https://happymoney.com",
+      "observed_at": "2026-10-13T02:47:59.507Z",
+      "evidence_quote": "Happy Money: Personal Loans for Easy Debt Consolidation"
+    },
+    {
+      "account_id": 508,
+      "account_name": "Hippocratic AI",
+      "domain": "hippocraticai.com",
+      "source_url": "https://hippocraticai.com",
+      "observed_at": "2026-10-13T02:48:11.344Z",
+      "evidence_quote": "Hippocratic AI | Safest Generative AI Healthcare Agent"
+    },
+    {
+      "account_id": 509,
+      "account_name": "Hivebrite",
+      "domain": "hivebrite.io",
+      "source_url": "https://hivebrite.io",
+      "observed_at": "2026-10-13T02:48:11.409Z",
+      "evidence_quote": "The Best in Class Online Community Engagement Platform | Hivebrite"
+    },
+    {
+      "account_id": 510,
+      "account_name": "Humanz",
+      "domain": "humanz.com",
+      "source_url": "https://www.humanz.com/",
+      "observed_at": "2026-10-13T02:48:11.519Z",
+      "evidence_quote": "Creator Marketing Platform for Advocacy & Performance | Humanz"
+    },
+    {
+      "account_id": 511,
+      "account_name": "Inveniam",
+      "domain": "inveniam.io",
+      "source_url": "https://www.inveniam.io/",
+      "observed_at": "2026-10-13T02:49:03.265Z",
+      "evidence_quote": "Inveniam - Smarter Markets Start Here"
+    },
+    {
+      "account_id": 512,
+      "account_name": "Kiavi",
+      "domain": "kiavi.com",
+      "source_url": "https://www.kiavi.com/",
+      "observed_at": "2026-10-13T02:48:13.876Z",
+      "evidence_quote": "Kiavi — Get the edge in a shifting real estate market"
+    },
+    {
+      "account_id": 513,
+      "account_name": "Kifiya Financial Technology PLC",
+      "domain": "kifiya.com",
+      "source_url": "https://kifiya.com",
+      "observed_at": "2026-10-13T02:48:13.893Z",
+      "evidence_quote": "Kifiya Financial Technology"
+    },
+    {
+      "account_id": 516,
+      "account_name": "Kota",
+      "domain": "kota.io",
+      "source_url": "https://www.kota.io/",
+      "observed_at": "2026-10-13T02:48:14.494Z",
+      "evidence_quote": "Employee Benefits Platform for Modern Teams | Kota"
+    },
+    {
+      "account_id": 517,
+      "account_name": "LangChain",
+      "domain": "langchain.com",
+      "source_url": "https://www.langchain.com/",
+      "observed_at": "2026-10-13T02:48:14.547Z",
+      "evidence_quote": "LangChain: the open agent platform to own your intelligence"
+    },
+    {
+      "account_id": 518,
+      "account_name": "Ledn",
+      "domain": "ledn.io",
+      "source_url": "https://www.ledn.io/",
+      "observed_at": "2026-10-13T02:48:15.017Z",
+      "evidence_quote": "Ledn | Borrow Against your Bitcoin Securely"
+    },
+    {
+      "account_id": 520,
+      "account_name": "Loggi",
+      "domain": "loggi.com",
+      "source_url": "https://www.loggi.com/",
+      "observed_at": "2026-10-13T02:48:15.460Z",
+      "evidence_quote": "Loggi | Melhores fretes, envios rápidos, entregas em todo Brasil"
+    },
+    {
+      "account_id": 521,
+      "account_name": "M2P Fintech",
+      "domain": "m2pfintech.com",
+      "source_url": "https://m2pfintech.com",
+      "observed_at": "2026-10-13T02:48:15.604Z",
+      "evidence_quote": "M2P Fintech | Simplified Banking, Lending, and Payment Solutions"
+    },
+    {
+      "account_id": 523,
+      "account_name": "MGT Insurance",
+      "domain": "mgtinsurance.com",
+      "source_url": "https://www.mgtinsurance.com/",
+      "observed_at": "2026-10-13T02:49:03.605Z",
+      "evidence_quote": "MGT Insurance: Quote & Bind Small Business Insurance in Minutes"
+    },
+    {
+      "account_id": 524,
+      "account_name": "monday.com",
+      "domain": "monday.com",
+      "source_url": "https://monday.com",
+      "observed_at": "2026-10-13T02:48:15.867Z",
+      "evidence_quote": "The AI Workspace for People & Agents | monday.com"
+    },
+    {
+      "account_id": 525,
+      "account_name": "MyCarrier",
+      "domain": "go.mycarrier.io",
+      "source_url": "https://go.mycarrier.io/",
+      "observed_at": "2026-10-13T02:48:15.925Z",
+      "evidence_quote": "LTL Transportation Management System | MyCarrier"
+    },
+    {
+      "account_id": 526,
+      "account_name": "N26",
+      "domain": "n26.com",
+      "source_url": "https://n26.com/en-eu",
+      "observed_at": "2026-10-13T02:48:16.483Z",
+      "evidence_quote": "Love your bank | Spend, save, and invest in one app"
+    },
+    {
+      "account_id": 528,
+      "account_name": "Novartis",
+      "domain": "novartis.com",
+      "source_url": "https://www.novartis.com/",
+      "observed_at": "2026-10-13T02:48:11.564Z",
+      "evidence_quote": "Novartis Skip to main content Search Site Search Global | en Choose Location International Americas Asia Pacific Europe Middle East & Africa"
+    },
+    {
+      "account_id": 529,
+      "account_name": "Novartis India",
+      "domain": "novartis.com",
+      "source_url": "https://www.novartis.com/in-en/",
+      "observed_at": "2026-10-13T02:48:11.622Z",
+      "evidence_quote": "Novartis India Skip to main content Search Site Search India | en Choose Location Americas Asia Pacific Europe International Middle East"
+    },
+    {
+      "account_id": 530,
+      "account_name": "Novartis Osterreich",
+      "domain": "novartis.com",
+      "source_url": "https://www.novartis.com/at-de/",
+      "observed_at": "2026-10-13T02:48:11.727Z",
+      "evidence_quote": "Home | Novartis Österreich"
+    },
+    {
+      "account_id": 531,
+      "account_name": "Novartis Singapore",
+      "domain": "novartis.com",
+      "source_url": "https://www.novartis.com/sg-en/",
+      "observed_at": "2026-10-13T02:48:11.960Z",
+      "evidence_quote": "Novartis Singapore Skip to main content Search Site Search Singapore | en Choose Location Americas Asia Pacific Europe International Middle East"
+    },
+    {
+      "account_id": 533,
+      "account_name": "Obie",
+      "domain": "obieinsurance.com",
+      "source_url": "https://www.obieinsurance.com/",
+      "observed_at": "2026-10-13T02:48:16.727Z",
+      "evidence_quote": "Insurance for Landlords and Real Estate Investors | Obie"
+    },
+    {
+      "account_id": 534,
+      "account_name": "Onafriq (Previously Global Technology Partners, GTP)",
+      "domain": "onafriq.com",
+      "source_url": "https://onafriq.com",
+      "observed_at": "2026-10-13T02:48:11.977Z",
+      "evidence_quote": "Africa's Largest Digital Payments Gateway | Onafriq"
+    },
+    {
+      "account_id": 536,
+      "account_name": "Palo Alto Networks",
+      "domain": "paloaltonetworks.com",
+      "source_url": "https://www.paloaltonetworks.com/",
+      "observed_at": "2026-10-13T02:48:12.030Z",
+      "evidence_quote": "Leader in Cybersecurity Protection & Software for the Modern Enterprises - Palo Alto Networks"
+    },
+    {
+      "account_id": 537,
+      "account_name": "Parafin",
+      "domain": "parafin.com",
+      "source_url": "https://www.parafin.com/",
+      "observed_at": "2026-10-13T02:49:03.633Z",
+      "evidence_quote": "A financing program built for your platform | Parafin"
+    },
+    {
+      "account_id": 538,
+      "account_name": "Parallel Wireless",
+      "domain": "parallelwireless.com",
+      "source_url": "https://www.parallelwireless.com/",
+      "observed_at": "2026-10-13T02:49:03.639Z",
+      "evidence_quote": "Parallel Wireless Menu Button Solutions Urban Rural Private LTE Products & Technologies Technologies 5G 4G 3G 2G Products ACCESS: OpenRAN Software"
+    },
+    {
+      "account_id": 540,
+      "account_name": "PayRetailers",
+      "domain": "payretailers.com",
+      "source_url": "https://www.payretailers.com/",
+      "observed_at": "2026-10-13T02:48:12.038Z",
+      "evidence_quote": "PayRetailers | Borderless Payments in LATAM & Africa"
+    },
+    {
+      "account_id": 541,
+      "account_name": "Pet Media Group (PMG)",
+      "domain": "petmediagroup.com",
+      "source_url": "https://petmediagroup.com",
+      "observed_at": "2026-10-13T02:48:17.361Z",
+      "evidence_quote": "Pet Media Group | The world's largest group of pet marketplaces"
+    },
+    {
+      "account_id": 543,
+      "account_name": "ProcessOut",
+      "domain": "processout.com",
+      "source_url": "https://www.processout.com/",
+      "observed_at": "2026-10-13T02:48:17.412Z",
+      "evidence_quote": "Payment Analytics & Routing Platform"
+    },
+    {
+      "account_id": 544,
+      "account_name": "RapidAI",
+      "domain": "rapidai.com",
+      "source_url": "https://www.rapidai.com/",
+      "observed_at": "2026-10-13T02:48:17.658Z",
+      "evidence_quote": "Clinical AI Platform Enhancing Assessment & Care | RapidAI"
+    },
+    {
+      "account_id": 545,
+      "account_name": "Remitee",
+      "domain": "business.remitee.com",
+      "source_url": "https://business.remitee.com/",
+      "observed_at": "2026-10-13T02:48:17.985Z",
+      "evidence_quote": "--> Business Remitee top of page Servicios Tecnología Características Blog Contacto Infraestructura tecnológica de pagos internacionales Simple . Rápido . Seguro . Servimos a"
+    },
+    {
+      "account_id": 546,
+      "account_name": "Roche",
+      "domain": "roche.com",
+      "source_url": "https://www.roche.com/",
+      "observed_at": "2026-10-13T02:48:18.135Z",
+      "evidence_quote": "Roche - Doing now what patients need next"
+    },
+    {
+      "account_id": 547,
+      "account_name": "Salmon Group Ltd",
+      "domain": "salmon.ph",
+      "source_url": "https://salmon.ph",
+      "observed_at": "2026-10-13T02:48:18.182Z",
+      "evidence_quote": "Salmon Philippines — financing reimagined with smart loans, credit, and savings"
+    },
+    {
+      "account_id": 548,
+      "account_name": "SheerID",
+      "domain": "sheerid.com",
+      "source_url": "https://www.sheerid.com/",
+      "observed_at": "2026-10-13T02:48:18.624Z",
+      "evidence_quote": "Identity Marketing Platform - SheerID"
+    },
+    {
+      "account_id": 550,
+      "account_name": "ShipHero",
+      "domain": "shiphero.com",
+      "source_url": "https://www.shiphero.com/",
+      "observed_at": "2026-10-13T02:48:19.145Z",
+      "evidence_quote": "Warehouse Management System | ShipHero"
+    },
+    {
+      "account_id": 553,
+      "account_name": "Surfside",
+      "domain": "surfside.io",
+      "source_url": "https://www.surfside.io/",
+      "observed_at": "2026-10-13T02:48:19.359Z",
+      "evidence_quote": "Surfside | The Advertising OS for the Retail Majority"
+    },
+    {
+      "account_id": 554,
+      "account_name": "Tavily",
+      "domain": "tavily.com",
+      "source_url": "https://www.tavily.com/",
+      "observed_at": "2026-10-13T02:48:19.405Z",
+      "evidence_quote": "Tavily Tavily ranks #1 in Company Search Benchmark. Explore the results → Product Solutions Resources Docs Pricing Endpoints Overview The web"
+    },
+    {
+      "account_id": 555,
+      "account_name": "Teton",
+      "domain": "teton.ai",
+      "source_url": "https://www.teton.ai/",
+      "observed_at": "2026-10-13T02:49:03.885Z",
+      "evidence_quote": "Teton - Advanced Resident Monitoring"
+    },
+    {
+      "account_id": 556,
+      "account_name": "TextNow",
+      "domain": "textnow.com",
+      "source_url": "https://www.textnow.com/",
+      "observed_at": "2026-10-13T02:48:19.865Z",
+      "evidence_quote": "Get Free Calling, Texting and Wireless - TextNow"
+    },
+    {
+      "account_id": 559,
+      "account_name": "UnifyApps",
+      "domain": "unifyapps.com",
+      "source_url": "https://www.unifyapps.com/",
+      "observed_at": "2026-10-13T02:49:03.978Z",
+      "evidence_quote": "UnifyApps News How Sony Pictures Networks India is moving beyond pilots to put enterprise AI to work Read the Customer"
+    },
+    {
+      "account_id": 561,
+      "account_name": "Welldoc",
+      "domain": "welldoc.com",
+      "source_url": "https://www.welldoc.com/",
+      "observed_at": "2026-10-13T02:48:20.099Z",
+      "evidence_quote": "Welldoc | Healthcare-Ready AI"
+    },
+    {
+      "account_id": 563,
+      "account_name": "Whop",
+      "domain": "whop.com",
+      "source_url": "https://whop.com",
+      "observed_at": "2026-10-13T02:48:20.161Z",
+      "evidence_quote": "Whop. Create or run businesses with AI"
+    },
+    {
+      "account_id": 568,
+      "account_name": "Zapmap",
+      "domain": "zapmap.com",
+      "source_url": "https://www.zapmap.com/",
+      "observed_at": "2026-10-13T02:48:20.558Z",
+      "evidence_quote": "Find EV charging stations and pay for charging - Zapmap"
+    },
+    {
+      "account_id": 569,
+      "account_name": "ZebPay",
+      "domain": "zebpay.com",
+      "source_url": "https://zebpay.com",
+      "observed_at": "2026-10-13T02:48:20.609Z",
+      "evidence_quote": "Buy, Sell & Trade Crypto Coins Globally | Crypto Exchange | ZebPay"
+    },
+    {
+      "account_id": 570,
+      "account_name": "Zipline International Inc",
+      "domain": "zipline.com",
+      "source_url": "https://www.zipline.com/",
+      "observed_at": "2026-10-13T02:48:12.297Z",
+      "evidence_quote": "Drone Delivery for Food, Groceries, and Medicine | Zipline"
+    },
+    {
+      "account_id": 592,
+      "account_name": "Cisco",
+      "domain": "cisco.com",
+      "source_url": "https://www.cisco.com/",
+      "observed_at": "2026-10-13T02:49:01.833Z",
+      "evidence_quote": "AI Infrastructure, Secure Networking, and Software Solutions - Cisco"
+    },
+    {
+      "account_id": 607,
+      "account_name": "Port.io",
+      "domain": "port.io",
+      "source_url": "https://www.port.io/",
+      "observed_at": "2026-10-13T02:47:59.775Z",
+      "evidence_quote": "Agentic SDLC Platform: Build Your AI Software Factory | Port"
+    },
+    {
+      "account_id": 612,
+      "account_name": "Applitools",
+      "domain": "applitools.com",
+      "source_url": "https://applitools.com/",
+      "observed_at": "2026-10-13T02:49:01.943Z",
+      "evidence_quote": "Applitools | AI-Augmented Testing"
+    },
+    {
+      "account_id": 613,
+      "account_name": "BMO",
+      "domain": "bmo.com",
+      "source_url": "https://www.bmo.com/en-us/main/personal/",
+      "observed_at": "2026-10-13T02:49:01.831Z",
+      "evidence_quote": "BMO U.S. - Checking and Savings Accounts, Loans & Investing"
+    },
+    {
+      "account_id": 620,
+      "account_name": "Lambda",
+      "domain": "lambda.ai",
+      "source_url": "https://lambda.ai",
+      "observed_at": "2026-10-13T02:47:59.301Z",
+      "evidence_quote": "AI compute in the cloud | Lambda"
+    },
+    {
+      "account_id": 627,
+      "account_name": "Figure",
+      "domain": "figure.ai",
+      "source_url": "https://www.figure.ai/",
+      "observed_at": "2026-10-13T02:49:01.811Z",
+      "evidence_quote": "Figure FIGURE 03 HELIX INDEX NEWS CAREERS COMPANY The future of home help is here Figure 03 is a general"
+    },
+    {
+      "account_id": 410,
+      "account_name": "GoPuff",
+      "domain": "gopuff.com",
+      "source_url": "https://www.gopuff.com/newsroom/about-gopuff",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Gopuff is the leading Instant Commerce platform, bringing thousands of everyday products to customers in as fast as 15 minutes."
+    },
+    {
+      "account_id": 430,
+      "account_name": "PubMatic",
+      "domain": "pubmatic.com",
+      "source_url": "https://pubmatic.com/about-us/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "PubMatic delivers advertising performance through an AI-powered, integrated platform that connects buyers, publishers, data partners, and commerce media."
+    },
+    {
+      "account_id": 479,
+      "account_name": "Cellulant",
+      "domain": "cellulant.io",
+      "source_url": "https://www.cellulant.io/about-us/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "By 2018, Cellulant’s payments platform was live in 11 countries, serving about 40 million users and 120+ financial partners."
+    },
+    {
+      "account_id": 492,
+      "account_name": "DataDome",
+      "domain": "datadome.co",
+      "source_url": "https://datadome.co/company/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "DataDome is building a future free from fraud"
+    },
+    {
+      "account_id": 448,
+      "account_name": "Toptal",
+      "domain": "toptal.com",
+      "source_url": "https://www.toptal.com/what",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Toptal is a large and rapidly growing network comprised of the most thoroughly screened, talented freelancers in the world."
+    },
+    {
+      "account_id": 514,
+      "account_name": "KoinWorks",
+      "domain": "koinworks.com",
+      "source_url": "https://koinworks.com/en/about-us/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Jonathan Bryan Chief Wealth Management Officer"
+    },
+    {
+      "account_id": 480,
+      "account_name": "Centricity WealthTech",
+      "domain": "centricity.co.in",
+      "source_url": "https://centricity.co.in/about/careers",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Centricity WealthTech is building the digital infrastructure powering modern wealth distribution in India."
+    },
+    {
+      "account_id": 500,
+      "account_name": "Flex",
+      "domain": "getflex.com",
+      "source_url": "https://getflex.com/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Flex | Split Your Rent Into Two Smaller Payments"
+    },
+    {
+      "account_id": 481,
+      "account_name": "Chugai Pharmaceutical Co., Ltd.",
+      "domain": "www.chugai-pharm.co.jp",
+      "source_url": "https://www.chugai-pharm.co.jp/english/profile/index.html",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Chugai is working to satisfy unmet medical needs by developing innovative new drugs using its unique technology and science, including"
+    },
+    {
+      "account_id": 472,
+      "account_name": "Blockchain.com",
+      "domain": "blockchain.com",
+      "source_url": "https://www.blockchain.com/about",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Today, Blockchain.com is the leading infrastructure provider powering a new financial world."
+    },
+    {
+      "account_id": 493,
+      "account_name": "Dojo",
+      "domain": "dojo.tech",
+      "source_url": "https://dojo.tech/about/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "And with tools like the Dojo app, you can measure and manage your card payments from the palm of your"
+    },
+    {
+      "account_id": 447,
+      "account_name": "Toast",
+      "domain": "toasttab.com",
+      "source_url": "https://pos.toasttab.com/about",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "From the Flex POS and Toast Go® 3 handheld to online ordering and payroll"
+    },
+    {
+      "account_id": 519,
+      "account_name": "Loft",
+      "domain": "loft.com.br",
+      "source_url": "https://portal.loft.com.br/loft-a-tecnologia-que-transforma-o-morar-em-uma-experiencia-mais-simples-segura-e-inclusiva/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Loft: a tecnologia que transforma o morar em uma experiência mais simples, segura e inclusiva"
+    },
+    {
+      "account_id": 558,
+      "account_name": "Triple Whale",
+      "domain": "triplewhale.com",
+      "source_url": "https://triplewhale.com/blog/triple-whales-evolution",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "AJ and I started Triple Whale to help ecommerce operators with a fundamental problem"
+    },
+    {
+      "account_id": 601,
+      "account_name": "Avid",
+      "domain": "avid.com",
+      "source_url": "https://www.avid.com/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Avid integrates AI-powered workflow orchestration and intelligent recommendations into the creative process to power iconic movies"
+    },
+    {
+      "account_id": 565,
+      "account_name": "XYB",
+      "domain": "xyb.co",
+      "source_url": "https://xyb.co/insights/treasury/what-us-mid-market-treasury-teams-want",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Dmitri Bogatenkov, VP Engineering, XYB"
+    },
+    {
+      "account_id": 535,
+      "account_name": "Origin",
+      "domain": "originbenefits.com",
+      "source_url": "https://originbenefits.com/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Global Benefits Intelligence & Employee Benefits Software | Origin™"
+    },
+    {
+      "account_id": 475,
+      "account_name": "Bumper",
+      "domain": "bumper.co",
+      "source_url": "https://www.bumper.co/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Car Repair Finance | Pay Monthly Car Repairs at 0% Interest | Bumper | Bumper"
+    },
+    {
+      "account_id": 474,
+      "account_name": "Brightside",
+      "domain": "gobrightside.com",
+      "source_url": "https://www.gobrightside.com/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Employee Wellbeing Solutions | Brightside Financial Care"
+    },
+    {
+      "account_id": 551,
+      "account_name": "Smartway",
+      "domain": "smartway.ai",
+      "source_url": "https://smartway.ai/",
+      "observed_at": "2026-10-13T02:56:47.772Z",
+      "evidence_quote": "Smartway Solutions Our Modules Smart detection Spot short-shelf products in seconds Smart decision AI-powered revenue recovery"
+    }
+  ]
+}

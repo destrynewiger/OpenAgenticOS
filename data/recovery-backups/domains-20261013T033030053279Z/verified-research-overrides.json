@@ -1,0 +1,305 @@
+{
+  "schema_version": "byteport.verified-research-overrides.v1",
+  "mappings": [
+    {
+      "account_id": 9,
+      "account_name": "Constructor",
+      "expected_native_domain": "constructor.io",
+      "expected_native_website": "constructor.io",
+      "domain": "constructor.com",
+      "source_url": "https://constructor.com/",
+      "observed_at": "2026-10-13T03:01:16.290Z",
+      "evidence_quote": "AI Ecommerce Search and Product Discovery | Constructor"
+    },
+    {
+      "account_id": 46,
+      "account_name": "TealBook",
+      "expected_native_domain": "tealbook.com",
+      "expected_native_website": "tealbook.com",
+      "domain": "supplier.io",
+      "source_url": "https://supplier.io/resources/news/supplier-io-acquires-tealbook",
+      "observed_at": "2026-10-13T03:08:02.484Z",
+      "evidence_quote": "Supplier.io Acquires TealBook"
+    },
+    {
+      "account_id": 98,
+      "account_name": "xpertSea",
+      "expected_native_domain": "xpertsea.com",
+      "expected_native_website": "xpertsea.com",
+      "domain": "bekampi.com",
+      "source_url": "https://bekampi.com/en/privacy-policy/",
+      "observed_at": "2026-10-13T03:03:38.219Z",
+      "evidence_quote": "XpertSea Solution Inc. and KAMPI AQUA SOLUTIONS S.A"
+    },
+    {
+      "account_id": 121,
+      "account_name": "Exiger",
+      "expected_native_domain": "exiger.ai",
+      "expected_native_website": "https://exiger.ai",
+      "domain": "exiger.com",
+      "source_url": "https://www.exiger.com/",
+      "observed_at": "2026-10-13T03:01:17.754Z",
+      "evidence_quote": "One platform for end-to-end visibility into your entire supply chain and risk - Exiger"
+    },
+    {
+      "account_id": 124,
+      "account_name": "Portside",
+      "expected_native_domain": "portside.aero",
+      "expected_native_website": "https://portside.aero",
+      "domain": "portside.co",
+      "source_url": "https://portside.co/",
+      "observed_at": "2026-10-13T03:08:02.729Z",
+      "evidence_quote": "Portside | Aviation Management Software"
+    },
+    {
+      "account_id": 133,
+      "account_name": "Red Canary",
+      "expected_native_domain": "redcanary.com",
+      "expected_native_website": "https://redcanary.com",
+      "domain": "zscaler.com",
+      "source_url": "https://www.zscaler.com/products-and-solutions/managed-detection-and-response",
+      "observed_at": "2026-10-13T03:01:18.475Z",
+      "evidence_quote": "Red Canary is now part of Zscaler"
+    },
+    {
+      "account_id": 138,
+      "account_name": "LogRhythm",
+      "expected_native_domain": "logrhythm.com",
+      "expected_native_website": "https://logrhythm.com",
+      "domain": "exabeam.com",
+      "source_url": "https://www.exabeam.com/resources/briefs/exabeam-and-logrhythm-merge-becoming-a-pure-play-secops-leader/",
+      "observed_at": "2026-10-13T03:08:36.216Z",
+      "evidence_quote": "On July 17, 2024, Exabeam and LogRhythm completed their merger, creating a new company named Exabeam."
+    },
+    {
+      "account_id": 182,
+      "account_name": "mx51",
+      "expected_native_domain": "mx51.io",
+      "expected_native_website": "https://mx51.io",
+      "domain": "mx51.com",
+      "source_url": "https://mx51.com/",
+      "observed_at": "2026-10-13T03:01:20.926Z",
+      "evidence_quote": "Understand more about working at mx51, our values and what we can offer you."
+    },
+    {
+      "account_id": 201,
+      "account_name": "ServiceMax",
+      "expected_native_domain": "servicemax.com",
+      "expected_native_website": "https://servicemax.com",
+      "domain": "ptc.com",
+      "source_url": "https://www.ptc.com/en/products/servicemax",
+      "observed_at": "2026-10-13T03:01:18.413Z",
+      "evidence_quote": "ServiceMax: Asset-Centric Field Service Management | PTC"
+    },
+    {
+      "account_id": 223,
+      "account_name": "Koch Industries",
+      "expected_native_domain": "kochind.com",
+      "expected_native_website": "kochind.com",
+      "domain": "kochinc.com",
+      "source_url": "https://www.kochinc.com/media-resources/koch%E2%80%99s-continual-transformation",
+      "observed_at": "2026-10-13T03:08:36.222Z",
+      "evidence_quote": "Koch Companies, LLC, will hold Koch Industries, and the subsidiaries historically owned by Koch Industries."
+    },
+    {
+      "account_id": 270,
+      "account_name": "AssetMark",
+      "expected_native_domain": "assetmark.com",
+      "expected_native_website": "assetmark.com",
+      "domain": "assetmark.com",
+      "source_url": "https://www.assetmark.com/",
+      "observed_at": "2026-10-13T03:00:31.921Z",
+      "evidence_quote": "AssetMark | Wealth Management"
+    },
+    {
+      "account_id": 294,
+      "account_name": "22nd Century Technologies",
+      "expected_native_domain": "tscti.com",
+      "expected_native_website": "tscti.com",
+      "domain": "tscti.com",
+      "source_url": "https://www.tscti.com/",
+      "observed_at": "2026-10-13T03:00:32.645Z",
+      "evidence_quote": "Leading Managed Services Providers (MSPs) | 22nd Century Technologies Inc."
+    },
+    {
+      "account_id": 313,
+      "account_name": "CURO Financial Technologies Corp",
+      "expected_native_domain": "curo.com",
+      "expected_native_website": "curo.com",
+      "domain": "attainfinance.com",
+      "source_url": "https://www.attainfinance.com/news/Rebrand-Attain-Finance",
+      "observed_at": "2026-10-13T03:03:38.359Z",
+      "evidence_quote": "Curo Group Rebrands as Attain Finance"
+    },
+    {
+      "account_id": 317,
+      "account_name": "Hulu",
+      "expected_native_domain": "hulu.com",
+      "expected_native_website": "hulu.com",
+      "domain": "hulu.com",
+      "source_url": "https://www.hulu.com/welcome",
+      "observed_at": "2026-10-13T03:00:32.506Z",
+      "evidence_quote": "Stream TV and Movies Live and Online | Hulu"
+    },
+    {
+      "account_id": 336,
+      "account_name": "Byrider",
+      "expected_native_domain": "byrider.com",
+      "expected_native_website": "byrider.com",
+      "domain": "byrider.com",
+      "source_url": "https://www.byrider.com/",
+      "observed_at": "2026-10-13T03:00:32.030Z",
+      "evidence_quote": "Used Cars, Trucks, SUVs and Vans for Sale \u2013 Buy and Finance | Byrider"
+    },
+    {
+      "account_id": 366,
+      "account_name": "Clearwater Analytics",
+      "expected_native_domain": "clearwateranalytics.com",
+      "expected_native_website": "clearwateranalytics.com",
+      "domain": "cwan.com",
+      "source_url": "https://cwan.com/press-releases/clearwater-analytics-announces-first-quarter-2026-financial-results/",
+      "observed_at": "2026-10-13T03:08:02.777Z",
+      "evidence_quote": "Clearwater Analytics Announces First Quarter 2026 Financial Results - Clearwater"
+    },
+    {
+      "account_id": 581,
+      "account_name": "Verizonmedia",
+      "expected_native_domain": "verizonmedia.com",
+      "expected_native_website": "https://verizonmedia.com",
+      "domain": "yahooinc.com",
+      "source_url": "https://www.yahooinc.com/press/introducing-verizon-media",
+      "observed_at": "2026-10-13T03:03:37.915Z",
+      "evidence_quote": "Verizon Media is now known as Yahoo"
+    },
+    {
+      "account_id": 582,
+      "account_name": "Pure Storage",
+      "expected_native_domain": "purestorage.com",
+      "expected_native_website": "https://purestorage.com",
+      "domain": "blog.everpuredata.com",
+      "source_url": "https://blog.everpuredata.com/news-events/faq-pure-storage-to-become-everpure/",
+      "observed_at": "2026-10-13T03:03:37.910Z",
+      "evidence_quote": "our company name has changed from Pure Storage to Everpure"
+    },
+    {
+      "account_id": 583,
+      "account_name": "Alphawave Semi",
+      "expected_native_domain": "awavesemi.com",
+      "expected_native_website": "https://awavesemi.com",
+      "domain": "qualcomm.com",
+      "source_url": "https://www.qualcomm.com/news/releases/2025/12/qualcomm-completes-acquisition-of-alphawave-semi",
+      "observed_at": "2026-10-13T03:03:37.915Z",
+      "evidence_quote": "Qualcomm Completes Acquisition of Alphawave Semi"
+    },
+    {
+      "account_id": 673,
+      "account_name": "Hatch",
+      "expected_native_domain": "usehatch.ai",
+      "expected_native_website": "https://www.usehatch.ai",
+      "domain": "usehatchapp.com",
+      "source_url": "https://www.usehatchapp.com/",
+      "observed_at": "2026-10-13T03:01:16.604Z",
+      "evidence_quote": "Hatch AI Communications Platform, Powered by GPT-Live-1"
+    },
+    {
+      "account_id": 676,
+      "account_name": "Rumble",
+      "expected_native_domain": "corp.rumble.com",
+      "expected_native_website": "https://corp.rumble.com/",
+      "domain": "rum.group",
+      "source_url": "https://www.rum.group/blog/rum-group-inc-reports-record-second-quarter-2026-results/",
+      "observed_at": "2026-10-13T03:08:36.222Z",
+      "evidence_quote": "Re-named parent company RUM Group Inc. and announced a corporate realignment with two business units: Rumble"
+    },
+    {
+      "account_id": 783,
+      "account_name": "FreeWheel",
+      "expected_native_domain": "freewheel.com",
+      "expected_native_website": "https://freewheel.com",
+      "domain": "freewheel.com",
+      "source_url": "https://www.freewheel.com/",
+      "observed_at": "2026-10-13T03:00:31.388Z",
+      "evidence_quote": "Direct Connections to Streaming Video Inventory | FreeWheel"
+    },
+    {
+      "account_id": 843,
+      "account_name": "Keyfactor",
+      "expected_native_domain": "keyfactor.com",
+      "expected_native_website": "https://keyfactor.com",
+      "domain": "keyfactor.com",
+      "source_url": "https://www.keyfactor.com/",
+      "observed_at": "2026-10-13T03:00:31.455Z",
+      "evidence_quote": "Trust Infrastructure for AI & Machines - Keyfactor"
+    },
+    {
+      "account_id": 845,
+      "account_name": "DDN",
+      "expected_native_domain": "ddn.com",
+      "expected_native_website": "https://ddn.com",
+      "domain": "ddn.com",
+      "source_url": "https://www.ddn.com/about-us/",
+      "observed_at": "2026-10-13T03:08:02.487Z",
+      "evidence_quote": "DDN is the overall market leader in AI and HPC at Scale"
+    },
+    {
+      "account_id": 877,
+      "account_name": "Disperse",
+      "expected_native_domain": "disperse.io",
+      "expected_native_website": "https://disperse.io",
+      "domain": "openspace.ai",
+      "source_url": "https://www.openspace.ai/press-releases/openspace-acquires-disperse/",
+      "observed_at": "2026-10-13T03:03:37.915Z",
+      "evidence_quote": "OpenSpace Acquires Construction Progress Tracking Leader Disperse"
+    },
+    {
+      "account_id": 996,
+      "account_name": "LoopMe",
+      "expected_native_domain": "loopme.com",
+      "expected_native_website": "https://loopme.com",
+      "domain": "loopme.ai",
+      "source_url": "https://loopme.ai/",
+      "observed_at": "2026-10-13T03:01:17.340Z",
+      "evidence_quote": "Home - LoopMe | Bringing Brands into Apps"
+    },
+    {
+      "account_id": 1001,
+      "account_name": "Kaltura",
+      "expected_native_domain": "kaltura.com",
+      "expected_native_website": "https://kaltura.com",
+      "domain": "corp.kaltura.com",
+      "source_url": "https://corp.kaltura.com/",
+      "observed_at": "2026-10-13T03:00:32.552Z",
+      "evidence_quote": "Kaltura - Agentic Video & AI Avatar Platform for Enterprise"
+    },
+    {
+      "account_id": 1062,
+      "account_name": "Zest AI",
+      "expected_native_domain": "zest.ai",
+      "expected_native_website": "https://zest.ai",
+      "domain": "zest.ai",
+      "source_url": "https://www.zest.ai/",
+      "observed_at": "2026-10-13T03:00:31.575Z",
+      "evidence_quote": "Zest AI named one of CNBC\u2019s 2025 World\u2019s Top FinTech Companies"
+    },
+    {
+      "account_id": 1094,
+      "account_name": "Rimes",
+      "expected_native_domain": "rimes.com",
+      "expected_native_website": "https://rimes.com",
+      "domain": "rimes.com",
+      "source_url": "https://www.rimes.com/",
+      "observed_at": "2026-10-13T03:00:31.703Z",
+      "evidence_quote": "Rimes | Enterprise Data Management Solutions"
+    },
+    {
+      "account_id": 1095,
+      "account_name": "H1",
+      "expected_native_domain": "h1.co",
+      "expected_native_website": "https://h1.co",
+      "domain": "h1.com",
+      "source_url": "https://h1.com/",
+      "observed_at": "2026-10-13T03:01:17.473Z",
+      "evidence_quote": "Creating a Healthier Future | H1"
+    }
+  ]
+}

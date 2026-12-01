@@ -92,6 +92,25 @@ async function pinAddress(url, resolveImpl) {
     .sort((a, b) => a.family - b.family || a.address.localeCompare(b.address))[0];
 }
 
+// Preserve a precise, non-sensitive cause for policy rejections. A generic
+// fetch code must not hide a denied redirect and accidentally schedule retries.
+export function classifyPublicFetchError(error) {
+  if (error?.name === 'AbortError') return 'public_get_timeout';
+  if (typeof error?.public_code === 'string') return error.public_code;
+  const detail = `${error?.code || ''} ${error?.message || ''}`;
+  if (/off-company/i.test(detail)) return 'public_off_company_redirect';
+  if (/HTTPS downgrade/i.test(detail)) return 'public_https_downgrade';
+  if (/credential|invalid public URL|public company HTTP/i.test(detail)) return 'public_url_rejected';
+  if (/redirect limit|redirect lacks/i.test(detail)) return 'public_redirect_limit';
+  if (/no usable public company text/i.test(detail)) return 'public_no_usable_text';
+  if (/ENOTFOUND/i.test(detail)) return 'public_dns_not_found';
+  if (/EAI_AGAIN/i.test(detail)) return 'public_dns_temporary_failure';
+  if (/ECONNRESET/i.test(detail)) return 'public_connection_reset';
+  if (/ECONNREFUSED/i.test(detail)) return 'public_connection_refused';
+  if (/CERT_|certificate|SSL|TLS|EPROTO/i.test(detail)) return 'public_tls_rejected';
+  return 'public_get_failed';
+}
+
 function publicFetchError(code, message, status = null) {
   return Object.assign(new Error(message), { public_code: code, http_status: Number.isInteger(status) ? status : null });
 }
@@ -186,7 +205,7 @@ function pinnedGet(url, { pinnedAddress, signal }) {
   });
 }
 const header = (response, name) => response.headers?.get?.(name) || response.headers?.[name] || '';
-async function getPage(start, rootHost, { fetchImpl = pinnedGet, resolveImpl = dns.lookup, timeoutMs = TIMEOUT_MS } = {}) {
+async function getPage(start, rootHost, { fetchImpl = pinnedGet, resolveImpl = dns.lookup, timeoutMs = TIMEOUT_MS, approvedSourceUrl } = {}) {
   let url = validateUrl(start, rootHost);
   let httpStatus = null;
   const controller = new AbortController();
@@ -203,6 +222,7 @@ async function getPage(start, rootHost, { fetchImpl = pinnedGet, resolveImpl = d
         if (!location) throw new Error('Redirect lacks a destination');
         const next = validateUrl(new URL(location, url).href, rootHost);
         if (url.protocol === 'https:' && next.protocol !== 'https:') throw new Error('HTTPS downgrade redirect rejected');
+        if (approvedSourceUrl && next.href !== approvedSourceUrl) throw publicFetchError('public_source_scope_rejected', 'Verified source redirect changed the approved URL', response.status);
         url = next; continue;
       }
       const encoding = contentEncoding(response);
@@ -294,13 +314,17 @@ export async function collectPublicEvidence({ account = {}, maxPages = 3, fetchI
       } catch { /* Rejected metadata never reaches DNS or an HTTP socket. */ }
     }
     const queue = [...new Set([...preferred, start.href])], seen = new Set();
-    const limit = Math.max(1, Math.min(3, Math.floor(Number(maxPages) || 3)));
+    // Source corrections may target a subsidiary/product on a parent domain.
+    // Fetch only the explicitly verified page, never discover broader pages.
+    const limit = account.domain_qualification === 'research_only_verified_source_override'
+      ? 1 : Math.max(1, Math.min(3, Math.floor(Number(maxPages) || 3)));
     while (queue.length && seen.size < limit) {
       const target = queue.shift();
       if (seen.has(target)) continue;
       seen.add(target);
       try {
-        const page = await getPage(target, rootHost, { fetchImpl, resolveImpl, timeoutMs });
+        const page = await getPage(target, rootHost, { fetchImpl, resolveImpl, timeoutMs,
+          approvedSourceUrl: account.domain_qualification === 'research_only_verified_source_override' ? start.href : undefined });
         const pageText = readable(page.html).slice(0, 20_000).trim();
         if (pageText.length < 30) throw new Error('No usable public company text');
         const fetchedAt = new Date().toISOString();
@@ -310,7 +334,7 @@ export async function collectPublicEvidence({ account = {}, maxPages = 3, fetchI
         for (const link of discoveryLinks(page.html, page.url, rootHost)) if (!seen.has(link.url) && !queue.includes(link.url)) queue.push(link.url);
       } catch (error) { errors.push({ url: error.public_url || target,
         error: error.name === 'AbortError' ? 'Public GET timed out' : String(error.message).slice(0, 180),
-        code: error.name === 'AbortError' ? 'public_get_timeout' : error.public_code || 'public_get_failed',
+        code: classifyPublicFetchError(error),
         http_status: Number.isInteger(error.http_status) ? error.http_status : null }); }
     }
     return { state: sources.length ? 'ready' : 'held', sources, reason: sources.length ? null : 'No usable first-party public evidence', errors };
